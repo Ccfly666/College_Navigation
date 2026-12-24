@@ -1,4 +1,4 @@
-# 高考志愿填报平台（College Navigation）
+# 智能高考志愿填报平台（College Navigation）
 
 基于 Spring Boot 的 Java 后端实习项目：以真实 2025 年高考录取历史数据为基础，提供院校/专业查询、3+1+2 选科匹配、智能志愿推荐、AI 志愿助手（Function Calling + Memory + RAG）、情感分析与演示商城。
 
