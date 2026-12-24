@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="../../JS/alert.js"></script>
+  <script src="../../JS/axios-0.18.0.js"></script>
+</head>
+<body>
+<aside style="position:relative;z-index:9999;padding:10px 18px;background:#eef3fb;color:#24436c">开发测试示例 · 不写入正式业务数据 · <a href="../index.html">返回正式首页</a></aside>
+    
+<p>此页为原有请求测试占位页，尚未实现请求面板。</p></body>
+<script>
+      axios.post("/get_comment", {
+                name: "计算机",
+            }).then((result) => {
+      console.log(result.data);
+      })
+</script>
+</html>

@@ -1,0 +1,5 @@
+Additional monochrome school emblems: lovefc / china_school_badge (Apache-2.0).
+https://github.com/lovefc/china_school_badge
+Exact font glyphs rasterized as 256px transparent PNG for local school identification.
+Copyright and trademark rights of universities remain with their owners. No endorsement.
+No permission to reproduce gaokao.cn images is inferred.

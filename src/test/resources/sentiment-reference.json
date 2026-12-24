@@ -1,0 +1,1317 @@
+[
+  {
+    "text": "这个专业非常好，就业前景优秀",
+    "normalized": "好就业前景优秀",
+    "prediction": 0
+  },
+  {
+    "text": "天坑专业，不推荐",
+    "normalized": "天坑专业不推荐",
+    "prediction": 0
+  },
+  {
+    "text": "很喜欢这个专业",
+    "normalized": "很喜欢",
+    "prediction": 0
+  },
+  {
+    "text": "这个专业不好就业",
+    "normalized": "不好就业",
+    "prediction": 0
+  },
+  {
+    "text": "老师教学认真负责",
+    "normalized": "老师教学认真负责",
+    "prediction": 0
+  },
+  {
+    "text": "非常垃圾，后悔报考",
+    "normalized": "垃圾后悔报考",
+    "prediction": 0
+  },
+  {
+    "text": "不是很好",
+    "normalized": "不是很好",
+    "prediction": 0
+  },
+  {
+    "text": "不喜欢",
+    "normalized": "不喜欢",
+    "prediction": 0
+  },
+  {
+    "text": "好",
+    "normalized": "好",
+    "prediction": 0
+  },
+  {
+    "text": "优秀",
+    "normalized": "优秀",
+    "prediction": 1
+  },
+  {
+    "text": "hello world",
+    "normalized": "helloworld",
+    "prediction": 0
+  },
+  {
+    "text": "😊👍",
+    "normalized": "",
+    "prediction": 0
+  },
+  {
+    "text": "这个专业很好，这个专业很好",
+    "normalized": "很好很好",
+    "prediction": 0
+  },
+  {
+    "text": "一本学校二本专业",
+    "normalized": "一本学校二本",
+    "prediction": 1
+  },
+  {
+    "text": "厌恶至死",
+    "normalized": "厌恶至死",
+    "prediction": 0
+  },
+  {
+    "text": "薪资待遇高，地位高",
+    "normalized": "薪资待遇高地位高",
+    "prediction": 1
+  },
+  {
+    "text": "研究深入",
+    "normalized": "研究",
+    "prediction": 1
+  },
+  {
+    "text": "准确无误",
+    "normalized": "准确无误",
+    "prediction": 1
+  },
+  {
+    "text": "感觉这个专业的课程设置过于拥挤，没有留出足够的自我提升时间",
+    "normalized": "课程设置拥挤留出足够自我提升时间",
+    "prediction": 0
+  },
+  {
+    "text": "专业衔接度高",
+    "normalized": "衔接度高",
+    "prediction": 1
+  },
+  {
+    "text": "专业课程更新速度慢，无法及时引入最新的研究成果和行业动态。",
+    "normalized": "专业课程更新速度慢引入最新研究成果行业动态",
+    "prediction": 0
+  },
+  {
+    "text": "累",
+    "normalized": "累",
+    "prediction": 0
+  },
+  {
+    "text": "热爱创意写作与编剧专业，用笔尖书写精彩纷呈的故事世界。",
+    "normalized": "热爱创意写作编剧用笔尖书写精彩纷呈故事世界",
+    "prediction": 1
+  },
+  {
+    "text": "好评",
+    "normalized": "好评",
+    "prediction": 1
+  },
+  {
+    "text": "不够先进",
+    "normalized": "先进",
+    "prediction": 1
+  },
+  {
+    "text": "谅解",
+    "normalized": "谅解",
+    "prediction": 1
+  },
+  {
+    "text": "欣慰",
+    "normalized": "欣慰",
+    "prediction": 0
+  },
+  {
+    "text": "激烈",
+    "normalized": "激烈",
+    "prediction": 0
+  },
+  {
+    "text": "教授们都是各自领域的专家，他们的经验和教导让我获益匪浅",
+    "normalized": "教授领域专家经验教导获益匪浅",
+    "prediction": 1
+  },
+  {
+    "text": "学费昂贵",
+    "normalized": "学费昂贵",
+    "prediction": 0
+  },
+  {
+    "text": "死胡同专业",
+    "normalized": "死胡同",
+    "prediction": 0
+  },
+  {
+    "text": "压根不想碰这个专业",
+    "normalized": "压根不想碰",
+    "prediction": 0
+  },
+  {
+    "text": "薪资待遇高，地位高",
+    "normalized": "薪资待遇高地位高",
+    "prediction": 1
+  },
+  {
+    "text": "升起",
+    "normalized": "升起",
+    "prediction": 0
+  },
+  {
+    "text": "教学设备老化",
+    "normalized": "教学设备老化",
+    "prediction": 0
+  },
+  {
+    "text": "累",
+    "normalized": "累",
+    "prediction": 0
+  },
+  {
+    "text": "不符合",
+    "normalized": "不符合",
+    "prediction": 0
+  },
+  {
+    "text": "与其他高校相比，这个专业的竞争力非常强，很受业界认可",
+    "normalized": "高校相比竞争力强受业界认可",
+    "prediction": 1
+  },
+  {
+    "text": "不够透明",
+    "normalized": "透明",
+    "prediction": 0
+  },
+  {
+    "text": "差评",
+    "normalized": "差评",
+    "prediction": 0
+  },
+  {
+    "text": "系统集成能力强",
+    "normalized": "系统集成能力强",
+    "prediction": 1
+  },
+  {
+    "text": "好多感受不能用语言表达，世界很糟糕也很美好，坚持才有希望",
+    "normalized": "好多感受用语言表达世界糟糕美好希望",
+    "prediction": 1
+  },
+  {
+    "text": "具有独特优势",
+    "normalized": "独特优势",
+    "prediction": 1
+  },
+  {
+    "text": "不够安全",
+    "normalized": "",
+    "prediction": 0
+  },
+  {
+    "text": "不适合市场",
+    "normalized": "不适合市场",
+    "prediction": 0
+  },
+  {
+    "text": "决策明智",
+    "normalized": "决策明智",
+    "prediction": 1
+  },
+  {
+    "text": "杰出",
+    "normalized": "杰出",
+    "prediction": 1
+  },
+  {
+    "text": "无论是理论学习还是实践操作，这个专业都给予了我充足的支持和指导",
+    "normalized": "无论是理论学习实践操作给予充足支持指导",
+    "prediction": 1
+  },
+  {
+    "text": "不够预见性",
+    "normalized": "预见性",
+    "prediction": 0
+  },
+  {
+    "text": "学校对该专业的就业指导不够到位，毕业后就业迷茫。",
+    "normalized": "学校就业指导到位毕业就业迷茫",
+    "prediction": 0
+  },
+  {
+    "text": "激烈",
+    "normalized": "激烈",
+    "prediction": 0
+  },
+  {
+    "text": "棒极了",
+    "normalized": "棒极了",
+    "prediction": 1
+  },
+  {
+    "text": "竞争",
+    "normalized": "竞争",
+    "prediction": 0
+  },
+  {
+    "text": "不好",
+    "normalized": "不好",
+    "prediction": 0
+  },
+  {
+    "text": "不够时效性",
+    "normalized": "时效性",
+    "prediction": 0
+  },
+  {
+    "text": "容易挂科",
+    "normalized": "挂科",
+    "prediction": 0
+  },
+  {
+    "text": "法律意识强烈",
+    "normalized": "法律意识",
+    "prediction": 1
+  },
+  {
+    "text": "勇往直前",
+    "normalized": "勇往直前",
+    "prediction": 1
+  },
+  {
+    "text": "无明显优势",
+    "normalized": "优势",
+    "prediction": 0
+  },
+  {
+    "text": "优势 实力 卓越 标准 赋能 表扬 赞美 团结 经典启发 领导 包容 准备 蜕变",
+    "normalized": "优势实力卓越标准赋能表扬赞美团结经典启发领导包容蜕变",
+    "prediction": 1
+  },
+  {
+    "text": "好",
+    "normalized": "好",
+    "prediction": 0
+  },
+  {
+    "text": "知名品牌",
+    "normalized": "知名品牌",
+    "prediction": 1
+  },
+  {
+    "text": "热爱历史专业，徜徉在古今中外的历史长河中，收获颇丰。",
+    "normalized": "热爱历史徜徉古今中外历史长河中收获颇丰",
+    "prediction": 1
+  },
+  {
+    "text": "男女不平衡",
+    "normalized": "男女不平衡",
+    "prediction": 0
+  },
+  {
+    "text": "高信誉度",
+    "normalized": "高信誉度",
+    "prediction": 1
+  },
+  {
+    "text": "无语",
+    "normalized": "无语",
+    "prediction": 0
+  },
+  {
+    "text": "天坑专业",
+    "normalized": "天坑专业",
+    "prediction": 0
+  },
+  {
+    "text": "差劲",
+    "normalized": "差劲",
+    "prediction": 0
+  },
+  {
+    "text": "充能",
+    "normalized": "充能",
+    "prediction": 1
+  },
+  {
+    "text": "学生缺乏创新能力",
+    "normalized": "学生缺乏创新能力",
+    "prediction": 0
+  },
+  {
+    "text": "SPOC",
+    "normalized": "SPOC",
+    "prediction": 1
+  },
+  {
+    "text": "大展宏图",
+    "normalized": "大展宏图",
+    "prediction": 1
+  },
+  {
+    "text": "个别老师授课质量不高，甚至出现照本宣科的现象",
+    "normalized": "老师授课质量不高照本宣科现象",
+    "prediction": 0
+  },
+  {
+    "text": "深刻",
+    "normalized": "深刻",
+    "prediction": 1
+  },
+  {
+    "text": "数学专业让我领略到了严谨之美，推导过程如同解开智力谜题。",
+    "normalized": "数学领略到严谨之美推导过程解开智力谜题",
+    "prediction": 1
+  },
+  {
+    "text": "学费昂贵",
+    "normalized": "学费昂贵",
+    "prediction": 0
+  },
+  {
+    "text": "学校对该专业的投入和支持力度不够，感觉像是后妈的孩子。",
+    "normalized": "学校投入支持力度像是后妈孩子",
+    "prediction": 0
+  },
+  {
+    "text": "精彩",
+    "normalized": "精彩",
+    "prediction": 1
+  },
+  {
+    "text": "专业认证权威",
+    "normalized": "认证权威",
+    "prediction": 1
+  },
+  {
+    "text": "不达标",
+    "normalized": "不达标",
+    "prediction": 0
+  },
+  {
+    "text": "时代的狂工科的王",
+    "normalized": "时代狂工科王",
+    "prediction": 1
+  },
+  {
+    "text": "不好",
+    "normalized": "不好",
+    "prediction": 0
+  },
+  {
+    "text": "设施先进",
+    "normalized": "设施先进",
+    "prediction": 1
+  },
+  {
+    "text": "紧密配合",
+    "normalized": "紧密配合",
+    "prediction": 1
+  },
+  {
+    "text": "差劲",
+    "normalized": "差劲",
+    "prediction": 0
+  },
+  {
+    "text": "帅哥多",
+    "normalized": "帅哥",
+    "prediction": 1
+  },
+  {
+    "text": "持久耐久",
+    "normalized": "持久耐久",
+    "prediction": 1
+  },
+  {
+    "text": "憎恶诅咒",
+    "normalized": "憎恶诅咒",
+    "prediction": 0
+  },
+  {
+    "text": "我很笨根本学不懂",
+    "normalized": "笨学不懂",
+    "prediction": 0
+  },
+  {
+    "text": "举起你们的双手，让我看看你们挥舞的扳手",
+    "normalized": "举起双手挥舞扳手",
+    "prediction": 0
+  },
+  {
+    "text": "课程设置合理",
+    "normalized": "课程设置",
+    "prediction": 1
+  },
+  {
+    "text": "温暖 共情 同理 反思 感恩 希望 勇敢 自由 民主 喜爱 支持 归属 舒适 诚恳",
+    "normalized": "温暖共情同理反思感恩希望勇敢自由民主喜爱支持归属舒适诚恳",
+    "prediction": 1
+  },
+  {
+    "text": "杰出",
+    "normalized": "杰出",
+    "prediction": 1
+  },
+  {
+    "text": "理论与实践相结合",
+    "normalized": "理论实践相结合",
+    "prediction": 1
+  },
+  {
+    "text": "不够可持续性",
+    "normalized": "可持续性",
+    "prediction": 0
+  },
+  {
+    "text": "杰出",
+    "normalized": "杰出",
+    "prediction": 1
+  },
+  {
+    "text": "创新",
+    "normalized": "创新",
+    "prediction": 0
+  },
+  {
+    "text": "985",
+    "normalized": "",
+    "prediction": 0
+  },
+  {
+    "text": "死 死亡",
+    "normalized": "死死亡",
+    "prediction": 0
+  },
+  {
+    "text": "课程内容与时俱进，让我们始终走在行业发展的前沿",
+    "normalized": "课程内容与时俱进始终走行业发展前沿",
+    "prediction": 1
+  },
+  {
+    "text": "不够精确度",
+    "normalized": "精确度",
+    "prediction": 0
+  },
+  {
+    "text": "痛恨",
+    "normalized": "痛恨",
+    "prediction": 0
+  },
+  {
+    "text": "我对这个专业的师资力量并不满意，有些老师教学方法过于传统",
+    "normalized": "师资力量不满意老师教学方法传统",
+    "prediction": 0
+  },
+  {
+    "text": "善良",
+    "normalized": "善良",
+    "prediction": 1
+  },
+  {
+    "text": "高瞻远瞩",
+    "normalized": "高瞻远瞩",
+    "prediction": 1
+  },
+  {
+    "text": "强大实力",
+    "normalized": "强大实力",
+    "prediction": 1
+  },
+  {
+    "text": "强大的创新能力",
+    "normalized": "强大创新能力",
+    "prediction": 1
+  },
+  {
+    "text": "二本",
+    "normalized": "二本",
+    "prediction": 0
+  },
+  {
+    "text": "校园设施一流，专业设备先进，让我实实在在感受到了学习的价值",
+    "normalized": "校园设施一流设备先进实实在在感受学习价值",
+    "prediction": 1
+  },
+  {
+    "text": "激发",
+    "normalized": "激发",
+    "prediction": 1
+  },
+  {
+    "text": "科学性强",
+    "normalized": "科学性强",
+    "prediction": 1
+  },
+  {
+    "text": "通过这个专业的学习，我获得了扎实的基础知识和出色的综合素质",
+    "normalized": "学习扎实基础知识出色综合素质",
+    "prediction": 1
+  },
+  {
+    "text": "过分炒作",
+    "normalized": "过分炒作",
+    "prediction": 0
+  },
+  {
+    "text": "体验良好",
+    "normalized": "体验",
+    "prediction": 1
+  },
+  {
+    "text": "本硕连读",
+    "normalized": "本硕连读",
+    "prediction": 1
+  },
+  {
+    "text": "缺乏前瞻性",
+    "normalized": "缺乏前瞻性",
+    "prediction": 0
+  },
+  {
+    "text": "教学质量优良",
+    "normalized": "教学质量优良",
+    "prediction": 1
+  },
+  {
+    "text": "行动迅速",
+    "normalized": "",
+    "prediction": 0
+  },
+  {
+    "text": "显著成效",
+    "normalized": "成效",
+    "prediction": 1
+  },
+  {
+    "text": "艺术",
+    "normalized": "艺术",
+    "prediction": 1
+  },
+  {
+    "text": "快乐 喜爱 标致 努力 勤奋 阳光 可爱 信任 精彩幸福 感动 高兴 好玩 欢迎",
+    "normalized": "快乐喜爱标致努力勤奋阳光可爱信任精彩幸福感动高兴好玩",
+    "prediction": 1
+  },
+  {
+    "text": "竞争优势明显",
+    "normalized": "竞争优势",
+    "prediction": 1
+  },
+  {
+    "text": "危机",
+    "normalized": "危机",
+    "prediction": 0
+  },
+  {
+    "text": "缺陷",
+    "normalized": "缺陷",
+    "prediction": 0
+  },
+  {
+    "text": "光明",
+    "normalized": "光明",
+    "prediction": 1
+  },
+  {
+    "text": "高回报率",
+    "normalized": "高回报率",
+    "prediction": 1
+  },
+  {
+    "text": "差劲",
+    "normalized": "差劲",
+    "prediction": 0
+  },
+  {
+    "text": "在这个专业里，我遇到了一群志同道合的朋友，大家一起学习进步，真的很开心",
+    "normalized": "里一群志同道合朋友学习真的开心",
+    "prediction": 1
+  },
+  {
+    "text": "专业特色鲜明",
+    "normalized": "特色鲜明",
+    "prediction": 1
+  },
+  {
+    "text": "大众误区",
+    "normalized": "大众误区",
+    "prediction": 0
+  },
+  {
+    "text": "失落之地",
+    "normalized": "失落之地",
+    "prediction": 0
+  },
+  {
+    "text": "激烈",
+    "normalized": "激烈",
+    "prediction": 0
+  },
+  {
+    "text": "踌躇满志",
+    "normalized": "踌躇满志",
+    "prediction": 0
+  },
+  {
+    "text": "恶心难耐",
+    "normalized": "恶心难耐",
+    "prediction": 0
+  },
+  {
+    "text": "有利于个人成长",
+    "normalized": "有利于个人成长",
+    "prediction": 1
+  },
+  {
+    "text": "只能考公务员了",
+    "normalized": "只能考公务员",
+    "prediction": 0
+  },
+  {
+    "text": "培养创新能力",
+    "normalized": "培养创新能力",
+    "prediction": 1
+  },
+  {
+    "text": "不够智能化",
+    "normalized": "智能化",
+    "prediction": 0
+  },
+  {
+    "text": "强 强大 高 高大",
+    "normalized": "强强大高高大",
+    "prediction": 1
+  },
+  {
+    "text": "恼火万分",
+    "normalized": "恼火万分",
+    "prediction": 0
+  },
+  {
+    "text": "高端大气",
+    "normalized": "高端大气",
+    "prediction": 1
+  },
+  {
+    "text": "明确目标",
+    "normalized": "目标",
+    "prediction": 1
+  },
+  {
+    "text": "强 强大 高 高大",
+    "normalized": "强强大高高大",
+    "prediction": 1
+  },
+  {
+    "text": "不匹配",
+    "normalized": "不匹配",
+    "prediction": 0
+  },
+  {
+    "text": "傻逼",
+    "normalized": "傻逼",
+    "prediction": 0
+  },
+  {
+    "text": "临床经验丰富",
+    "normalized": "临床经验",
+    "prediction": 1
+  },
+  {
+    "text": "计算机是人学的吗？",
+    "normalized": "人学",
+    "prediction": 0
+  },
+  {
+    "text": " 在社会工作专业实践中找到了自己的价值，帮助他人实现改变的乐趣无比巨大",
+    "normalized": "社会工作实践中找到价值改变乐趣无比",
+    "prediction": 1
+  },
+  {
+    "text": "憎恨耻辱",
+    "normalized": "憎恨耻辱",
+    "prediction": 0
+  },
+  {
+    "text": "修养 谦卑 平底 羡慕 谨言 慎行 甜美 优美 优雅 精致 接纳 服务 奉献 力量",
+    "normalized": "修养谦卑平底羡慕谨言慎行甜美优美优雅精致接纳服务奉献力量",
+    "prediction": 1
+  },
+  {
+    "text": "诚实守信",
+    "normalized": "诚实守信",
+    "prediction": 1
+  },
+  {
+    "text": "硕士点",
+    "normalized": "硕士点",
+    "prediction": 1
+  },
+  {
+    "text": "没有发展前景",
+    "normalized": "发展前景",
+    "prediction": 0
+  },
+  {
+    "text": "恶心不堪",
+    "normalized": "恶心不堪",
+    "prediction": 0
+  },
+  {
+    "text": "高度满意",
+    "normalized": "高度满意",
+    "prediction": 1
+  },
+  {
+    "text": "无关紧要",
+    "normalized": "无关紧要",
+    "prediction": 0
+  },
+  {
+    "text": "科研成果丰硕",
+    "normalized": "科研成果丰硕",
+    "prediction": 1
+  },
+  {
+    "text": "落后",
+    "normalized": "落后",
+    "prediction": 0
+  },
+  {
+    "text": "电气工程及其自动化专业，在智能化时代背景下，无论是工业控制还是新能源领域都有着广阔的发展空间。",
+    "normalized": "电气工程自动化智能化时代背景无论是工业控制新能源领域广阔发展空间",
+    "prediction": 1
+  },
+  {
+    "text": "教育理念先进",
+    "normalized": "教育理念先进",
+    "prediction": 1
+  },
+  {
+    "text": "低端竞争",
+    "normalized": "低端竞争",
+    "prediction": 0
+  },
+  {
+    "text": "毕业后难找到满意工作",
+    "normalized": "毕业后难找到满意工作",
+    "prediction": 0
+  },
+  {
+    "text": "竞争激烈难立足",
+    "normalized": "竞争激烈难立足",
+    "prediction": 0
+  },
+  {
+    "text": "疏远",
+    "normalized": "疏远",
+    "prediction": 0
+  },
+  {
+    "text": "考研卷，就业差",
+    "normalized": "考研卷就业差",
+    "prediction": 0
+  },
+  {
+    "text": "完整",
+    "normalized": "完整",
+    "prediction": 1
+  },
+  {
+    "text": "二本学校一本专业",
+    "normalized": "二本学校一本",
+    "prediction": 1
+  },
+  {
+    "text": "毕业后挺吃香的",
+    "normalized": "毕业挺吃香",
+    "prediction": 1
+  },
+  {
+    "text": "课程更新滞后",
+    "normalized": "课程更新滞后",
+    "prediction": 0
+  },
+  {
+    "text": "易于落地",
+    "normalized": "易于落地",
+    "prediction": 1
+  },
+  {
+    "text": "杰出",
+    "normalized": "杰出",
+    "prediction": 1
+  },
+  {
+    "text": "仁慈 效率 自信 幸运 天使 价值 美妙",
+    "normalized": "仁慈效率自信幸运天使价值美妙",
+    "prediction": 1
+  },
+  {
+    "text": "捡漏",
+    "normalized": "捡漏",
+    "prediction": 1
+  },
+  {
+    "text": "计算机科学与技术专业课程设置紧跟时代潮流，教授的编程语言和算法知识都很实用，实验室设施完备，有很多实践机会，就业前景非常好。",
+    "normalized": "计算机科学技术专业课程设置紧跟时代潮流教授编程语言算法知识实用实验室设施完备实践机会就业前景好",
+    "prediction": 1
+  },
+  {
+    "text": "我讨厌这个专业，根本学不懂",
+    "normalized": "讨厌学不懂",
+    "prediction": 0
+  },
+  {
+    "text": "不够协同性",
+    "normalized": "协同性",
+    "prediction": 0
+  },
+  {
+    "text": "被替代风险大",
+    "normalized": "风险",
+    "prediction": 0
+  },
+  {
+    "text": " 学学前教育，每周都要去幼儿园实习，看着孩子们的成长进步，幸福感爆棚。",
+    "normalized": "学学前教育每周幼儿园实习看着孩子成长幸福感爆棚",
+    "prediction": 1
+  },
+  {
+    "text": "憎恶唾弃",
+    "normalized": "憎恶唾弃",
+    "prediction": 0
+  },
+  {
+    "text": "不好",
+    "normalized": "不好",
+    "prediction": 0
+  },
+  {
+    "text": "得体",
+    "normalized": "得体",
+    "prediction": 1
+  },
+  {
+    "text": "少",
+    "normalized": "少",
+    "prediction": 0
+  },
+  {
+    "text": "985",
+    "normalized": "",
+    "prediction": 0
+  },
+  {
+    "text": "少",
+    "normalized": "少",
+    "prediction": 0
+  },
+  {
+    "text": "享受",
+    "normalized": "享受",
+    "prediction": 1
+  },
+  {
+    "text": "对广告学专业的兴趣源于对品牌传播与创意表达的热爱。",
+    "normalized": "广告学兴趣源于品牌传播创意表达热爱",
+    "prediction": 1
+  },
+  {
+    "text": "没有发展空间",
+    "normalized": "发展空间",
+    "prediction": 0
+  },
+  {
+    "text": "校企合作",
+    "normalized": "校企合作",
+    "prediction": 1
+  },
+  {
+    "text": "喜欢这个专业，它给了我很大的帮助，让我有了自给自足的技术",
+    "normalized": "喜欢很大自给自足技术",
+    "prediction": 1
+  },
+  {
+    "text": "好",
+    "normalized": "好",
+    "prediction": 0
+  },
+  {
+    "text": "好",
+    "normalized": "好",
+    "prediction": 0
+  },
+  {
+    "text": "不够用户友好",
+    "normalized": "用户友好",
+    "prediction": 1
+  },
+  {
+    "text": "男女不平衡",
+    "normalized": "男女不平衡",
+    "prediction": 0
+  },
+  {
+    "text": "有利于个人成长",
+    "normalized": "有利于个人成长",
+    "prediction": 1
+  },
+  {
+    "text": "品质出众",
+    "normalized": "品质出众",
+    "prediction": 1
+  },
+  {
+    "text": "卧槽",
+    "normalized": "卧槽",
+    "prediction": 1
+  },
+  {
+    "text": "难啊 难上手",
+    "normalized": "难难手",
+    "prediction": 0
+  },
+  {
+    "text": "不够深入",
+    "normalized": "",
+    "prediction": 0
+  },
+  {
+    "text": "我觉得这个专业最大的优点就是注重实践，让我们提前积累了工作经验",
+    "normalized": "优点注重实践提前积累工作经验",
+    "prediction": 1
+  },
+  {
+    "text": "明确 回家 干净 健康 爱意 责任 理想",
+    "normalized": "回家干净健康爱意责任理想",
+    "prediction": 1
+  },
+  {
+    "text": "教学模式僵化",
+    "normalized": "教学模式僵化",
+    "prediction": 0
+  },
+  {
+    "text": "突出",
+    "normalized": "",
+    "prediction": 0
+  },
+  {
+    "text": "精益求精",
+    "normalized": "精益求精",
+    "prediction": 1
+  },
+  {
+    "text": "与时俱进",
+    "normalized": "与时俱进",
+    "prediction": 1
+  },
+  {
+    "text": "不够满意度",
+    "normalized": "满意度",
+    "prediction": 0
+  },
+  {
+    "text": "无人问津",
+    "normalized": "无人问津",
+    "prediction": 0
+  },
+  {
+    "text": "不够与时俱进",
+    "normalized": "与时俱进",
+    "prediction": 1
+  },
+  {
+    "text": "就业率低",
+    "normalized": "就业率低",
+    "prediction": 0
+  },
+  {
+    "text": "执行力强",
+    "normalized": "执行力强",
+    "prediction": 1
+  },
+  {
+    "text": "课程考核方式过于单一，容易导致学生死记硬背",
+    "normalized": "课程考核方式单一导致学生死记硬背",
+    "prediction": 0
+  },
+  {
+    "text": "极度不满",
+    "normalized": "",
+    "prediction": 0
+  },
+  {
+    "text": "使用不便",
+    "normalized": "不便",
+    "prediction": 0
+  },
+  {
+    "text": "计算机可以发家致富啊",
+    "normalized": "发家致富",
+    "prediction": 1
+  },
+  {
+    "text": "滚",
+    "normalized": "滚",
+    "prediction": 0
+  },
+  {
+    "text": "计算机是人学的吗？",
+    "normalized": "人学",
+    "prediction": 0
+  },
+  {
+    "text": "学生太多，老师难以照顾到每个人，学习体验很差",
+    "normalized": "学生太老师难以照顾学习体验很差",
+    "prediction": 0
+  },
+  {
+    "text": "好评",
+    "normalized": "好评",
+    "prediction": 1
+  },
+  {
+    "text": "这个专业有很多外出参观、实习的机会，让我深入了解了行业现状",
+    "normalized": "外出参观实习机会行业现状",
+    "prediction": 1
+  },
+  {
+    "text": "计算机可以发家致富啊",
+    "normalized": "发家致富",
+    "prediction": 1
+  },
+  {
+    "text": "心生恐惧",
+    "normalized": "心生恐惧",
+    "prediction": 0
+  },
+  {
+    "text": "确实赚钱",
+    "normalized": "确实赚钱",
+    "prediction": 1
+  },
+  {
+    "text": "硕士点",
+    "normalized": "硕士点",
+    "prediction": 1
+  },
+  {
+    "text": "感觉这个专业的课程设置过于老旧，跟不上现在的社会发展",
+    "normalized": "课程设置老旧跟不上社会发展",
+    "prediction": 0
+  },
+  {
+    "text": "软科世界大学学术排名",
+    "normalized": "软科世界大学学术排名",
+    "prediction": 1
+  },
+  {
+    "text": "信任",
+    "normalized": "信任",
+    "prediction": 1
+  },
+  {
+    "text": "没有发展前景",
+    "normalized": "发展前景",
+    "prediction": 0
+  },
+  {
+    "text": "避犹不及",
+    "normalized": "避犹不及",
+    "prediction": 0
+  },
+  {
+    "text": "灾难",
+    "normalized": "灾难",
+    "prediction": 0
+  },
+  {
+    "text": "少",
+    "normalized": "少",
+    "prediction": 0
+  },
+  {
+    "text": "跨界整合能力",
+    "normalized": "跨界整合能力",
+    "prediction": 1
+  },
+  {
+    "text": "偏离主流",
+    "normalized": "偏离主流",
+    "prediction": 0
+  },
+  {
+    "text": "真心喜欢这个专业，老师们都很负责任，教学资源也非常丰富",
+    "normalized": "真心喜欢老师负责教学资源",
+    "prediction": 1
+  },
+  {
+    "text": "专业特色鲜明",
+    "normalized": "特色鲜明",
+    "prediction": 1
+  },
+  {
+    "text": "优雅",
+    "normalized": "优雅",
+    "prediction": 1
+  },
+  {
+    "text": "乐趣",
+    "normalized": "乐趣",
+    "prediction": 0
+  },
+  {
+    "text": "不够互动",
+    "normalized": "互动",
+    "prediction": 0
+  },
+  {
+    "text": "差",
+    "normalized": "差",
+    "prediction": 0
+  },
+  {
+    "text": "不够美观",
+    "normalized": "美观",
+    "prediction": 0
+  },
+  {
+    "text": "问题频出",
+    "normalized": "频出",
+    "prediction": 0
+  },
+  {
+    "text": "缺乏跨学科交流",
+    "normalized": "缺乏跨学科交流",
+    "prediction": 0
+  },
+  {
+    "text": "激烈",
+    "normalized": "激烈",
+    "prediction": 0
+  },
+  {
+    "text": "实验室设施落后，每次做实验都像是在考古现场找寻失落的技术。",
+    "normalized": "实验室设施落后每次做实验像是考古现场找寻失落技术",
+    "prediction": 0
+  },
+  {
+    "text": "使用不便",
+    "normalized": "不便",
+    "prediction": 0
+  },
+  {
+    "text": "差劲",
+    "normalized": "差劲",
+    "prediction": 0
+  },
+  {
+    "text": "不够及时",
+    "normalized": "",
+    "prediction": 0
+  },
+  {
+    "text": "不够先进性",
+    "normalized": "先进性",
+    "prediction": 0
+  },
+  {
+    "text": "不达标",
+    "normalized": "不达标",
+    "prediction": 0
+  },
+  {
+    "text": "独具慧眼",
+    "normalized": "独具慧眼",
+    "prediction": 0
+  },
+  {
+    "text": "社会学这种专业，尽头是考公。家里没矿的下层子弟不要报。",
+    "normalized": "社会学尽头考公家里没矿下层子弟报",
+    "prediction": 0
+  },
+  {
+    "text": "上了这个专业才知道，原来理想与现实差距如此之大，有点后悔当初的选择。",
+    "normalized": "理想现实差距之大后悔当初选择",
+    "prediction": 0
+  },
+  {
+    "text": "全日制",
+    "normalized": "全日制",
+    "prediction": 1
+  },
+  {
+    "text": "精确执行",
+    "normalized": "精确执行",
+    "prediction": 1
+  },
+  {
+    "text": "不安全",
+    "normalized": "不",
+    "prediction": 0
+  },
+  {
+    "text": "看不惯",
+    "normalized": "看不惯",
+    "prediction": 0
+  },
+  {
+    "text": "可持续发展",
+    "normalized": "持续发展",
+    "prediction": 0
+  },
+  {
+    "text": "学生就业地域限制大",
+    "normalized": "学生就业地域",
+    "prediction": 0
+  },
+  {
+    "text": "教学方法传统",
+    "normalized": "教学方法传统",
+    "prediction": 0
+  },
+  {
+    "text": "明确 回家 干净 健康 爱意 责任 理想",
+    "normalized": "回家干净健康爱意责任理想",
+    "prediction": 1
+  },
+  {
+    "text": "不够清晰",
+    "normalized": "清晰",
+    "prediction": 1
+  },
+  {
+    "text": "掌握行业领先技术",
+    "normalized": "行业领先技术",
+    "prediction": 1
+  },
+  {
+    "text": "专业设置过于狭窄",
+    "normalized": "设置狭窄",
+    "prediction": 0
+  },
+  {
+    "text": "不够口碑",
+    "normalized": "口碑",
+    "prediction": 1
+  },
+  {
+    "text": "团队协作佳",
+    "normalized": "团队协作佳",
+    "prediction": 1
+  }
+]

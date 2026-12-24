@@ -1,0 +1,52 @@
+/* Management workspace */
+.admin-app .top-bar { border:0; border-bottom:1px solid var(--line); box-shadow:none; padding:0 20px; height:64px; }
+.admin-app .logo { display:flex; align-items:center; gap:8px; margin:0; color:var(--ink); }
+.admin-app .logo img { position:static; width:34px; height:34px; border-radius:7px; }
+.admin-app .sidebar { flex:0 0 165px; padding:15px 10px; display:flex; flex-direction:column; gap:5px; }
+.admin-app .sidebar-item { width:100%; margin:0; text-align:left; white-space:nowrap; background:transparent; border:0; font:15px/1.5 var(--ui-font); }
+.admin-app .sidebar-item:is(.active,:hover) { color:var(--blue); background:var(--blue-soft); font-weight:650; }
+.admin-app .manage { flex:1; width:0; min-width:0; max-width:1440px; padding:21px; margin:0 auto; }
+.admin-app .stats-container { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.admin-app .stats-container .card { height:auto; min-width:0; box-shadow:none; background:white; border:1px solid var(--line); border-radius:10px; padding:13px; }
+.admin-app .card_title { display:flex; gap:7px; flex-wrap:wrap; margin:0; align-items:center; }
+.admin-app .card_title img { width:23px; height:23px; }
+.admin-app .card_title_text { font-size:13px; color:var(--muted); }
+.admin-app .stats-container .data p { color:var(--ink) !important; margin:8px 0 0; font-size:27px; line-height:1.25; }
+.admin-app .charts-container { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; margin-top:14px; }
+.admin-app .chart-box { width:100%; max-width:none; min-width:0; min-height:280px; border:1px solid var(--line); box-shadow:none; }
+.admin-app .filter-area { display:flex; flex-wrap:wrap; align-items:end; padding:11px; margin:0 0 13px; background:#fff; border:1px solid var(--line); border-radius:10px; gap:8px; }
+.admin-app .filter-item { display:flex; flex-direction:column; align-items:flex-start; gap:4px; color:var(--muted); }
+.admin-app :is(.filter-item input,.filter-item select) { max-width:100%; min-height:40px; }
+.admin-app .action-btn { width:auto; margin:0; background:var(--blue); border-radius:8px; }
+.admin-app .batch-delete { color:var(--danger); background:#fff; border:1px solid #f1c7c1; }
+.admin-app .admin-table-wrap { max-width:100%; overflow:auto; border:1px solid var(--line); border-radius:10px; background:#fff; }
+.admin-app .admin-table-wrap table { margin:0; width:100%; min-width:715px; border-collapse:collapse; font-size:14px; }
+.admin-app .classmanage table { min-width:875px; }
+.admin-app .admin-table-wrap :is(th,td) { padding:8px 9px; border-color:var(--line); text-align:left; }
+.admin-app .admin-table-wrap th { color:var(--ink); background:#f1f5fb; white-space:nowrap; }
+.admin-app .admin-table-wrap td:last-child,.admin-app .usermanage td:nth-child(5) { white-space:nowrap; }
+.admin-app .admin-email { overflow-wrap:anywhere; }
+.admin-app .admin-comment-text { min-width:280px; overflow-wrap:anywhere; }
+.admin-comment-text p { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin:0; }
+.admin-app .admin-cover { width:46px; height:53px; object-fit:contain; }
+.admin-app .admin-price { white-space:nowrap; text-align:right; }
+.admin-app .table-action-btn { border:0; background:transparent; padding:5px; font-size:14px; }
+.admin-app .table-action-btn.edit { color:var(--blue); }
+.admin-app .table-action-btn.delete { color:var(--danger); }
+.admin-app .pagination { display:flex; flex-wrap:wrap; align-items:center; gap:7px; }
+.admin-app .pagination span { white-space:nowrap; }
+.admin-app :is(.add-user-box,.editBox,.confirm-box) { position:fixed; inset:50% auto auto 50%; transform:translate(-50%,-50%); max-width:none; width:min(580px,calc(100vw - 28px)); max-height:calc(100dvh - 30px); overflow:auto; border-radius:12px; padding:17px; }
+.admin-app .confirm-box { width:min(420px,calc(100vw - 28px)); }
+.admin-app .confirm-btn { background:var(--danger); color:white; }
+.admin-app :is(.add-user-box,.editBox) form { margin:0; }
+.admin-app :is(.editBox,.add-user-box) :is(.button-group,.buttons,.form-buttons) { position:sticky; bottom:0; background:white; border-top:1px solid var(--line); padding:8px 0; }
+@media(max-width:900px) { .admin-app .stats-container { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:767px) {
+    .admin-app .top-bar { padding:0 12px; }
+    .admin-app .logo { font-size:16px; }
+    .admin-app .container { display:block; }
+    .admin-app .sidebar { display:flex; flex-direction:row; flex-wrap:wrap; padding:8px; width:100%; gap:4px; }
+    .admin-app .sidebar-item { width:auto; min-height:42px; padding:7px 8px; font-size:13px; }
+    .admin-app .manage { width:100%; padding:12px; }
+    .admin-app .charts-container { grid-template-columns:1fr; }
+}

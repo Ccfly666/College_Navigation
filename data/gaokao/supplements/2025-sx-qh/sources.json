@@ -1,0 +1,129 @@
+{
+  "version": "gaokao-2025-sx-qh-20261210-v1",
+  "files": [
+    {
+      "url": "https://zs.njupt.edu.cn/",
+      "file": "njupt-index.html",
+      "bytes": 33527,
+      "sha256": "ec43326b73ad58dd4774cc68693e5b8afc9fecf169b8e630d611b632c94bbb40"
+    },
+    {
+      "url": "https://zs.njupt.edu.cn/_upload/article/files/e8/e0/65c9f09941bb9a3086417b138570/9e680ed7-3cee-49cc-b69b-54177ec31881.xlsx",
+      "file": "njupt-2025.xlsx",
+      "bytes": 80211,
+      "sha256": "aaa808cb4e6e9cd686697de45d5ae64fcb1c20899b64a988887636bb5f713d23"
+    },
+    {
+      "url": "https://zb.ujs.edu.cn/lnfs.htm",
+      "file": "ujs-index.html",
+      "bytes": 20294,
+      "sha256": "f5305031c54f67d027c24af1e1f8c156e118e0d1749b7ffb7580afe39399c3a6"
+    },
+    {
+      "url": "https://zb.ujs.edu.cn/list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1139",
+      "file": "ujs-list-山西.html",
+      "bytes": 25943,
+      "sha256": "9fdc6eb025a24ad9870eb08aa2288693372c9c5ea45f5ee9712a324968c52b6d"
+    },
+    {
+      "url": "https://zb.ujs.edu.cn/info/1139/15328.htm",
+      "file": "ujs-山西.html",
+      "bytes": 116607,
+      "sha256": "1efecc1cdf858e1d9694e59f88add99adffbd8a048a75c30cb46189f3fec9219"
+    },
+    {
+      "url": "https://zb.ujs.edu.cn/list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1126",
+      "file": "ujs-list-青海.html",
+      "bytes": 25946,
+      "sha256": "0799c2f517f87cc7b3a665cb5c0efd656441e5657743cc63a3b9c98e41be37d8"
+    },
+    {
+      "url": "https://zb.ujs.edu.cn/info/1126/15318.htm",
+      "file": "ujs-青海.html",
+      "bytes": 50299,
+      "sha256": "bece0b95ae04b8411dd5e3f9b1be3a3113047033cb3df5c32be3778f9b24fe31"
+    },
+    {
+      "url": "https://bm.bsu.edu.cn/lscj/index.aspx?pprov=14&type=1&year=2025",
+      "file": "bsu-14.html",
+      "bytes": 10156,
+      "sha256": "cafb28c732beb117fc3d75e858ebb54955fd656cdfdd1d476910bf4c88fc0435"
+    },
+    {
+      "url": "https://zsb.fdzcxy.edu.cn/main/query/lnlqfs/nf/2025/kslx/1/kldm/5/sf/14.html",
+      "file": "fdzc-14.html",
+      "bytes": 46295,
+      "sha256": "925bb1548a5ae7d087355556a93d0a2c408211c87c90fa01747cc05cb5fb1432"
+    },
+    {
+      "url": "https://bm.bsu.edu.cn/lscj/index.aspx?pprov=63&type=1&year=2025",
+      "file": "bsu-63.html",
+      "bytes": 8169,
+      "sha256": "6edfdc94424d6411f1008055050fdbdfb9da8810131ee37792f350f300b54a48"
+    },
+    {
+      "url": "https://zsb.fdzcxy.edu.cn/main/query/lnlqfs/nf/2025/kslx/1/kldm/5/sf/63.html",
+      "file": "fdzc-63.html",
+      "bytes": 27828,
+      "sha256": "15dfd218d877bbb184a6eafe75af510e25548359f5b381e364274a353de925c6"
+    },
+    {
+      "url": "https://zsb.xujc.com/2025/1127/c2719a163160/pagem.htm",
+      "file": "xujc-山西.html",
+      "bytes": 30231,
+      "sha256": "b81544a71816b8dbc5c7afef7b47d89b985448c96d9ead1d5dc540cc181e1cc6"
+    },
+    {
+      "url": "https://zsb.xujc.com/2025/0728/c2719a161246/page.htm",
+      "file": "xujc-青海.html",
+      "bytes": 65346,
+      "sha256": "9ff1e2659e43942263cfb366408ecc6a22cc16bac67356b9da5f1edb0f97fa81"
+    }
+  ],
+  "raw_bytes": 540852,
+  "records": 184,
+  "schools": 5,
+  "school_counts": {
+    "南京邮电大学": 37,
+    "江苏大学": 48,
+    "北京体育大学": 28,
+    "福州大学至诚学院": 12,
+    "厦门大学嘉庚学院": 59
+  },
+  "province_track": {
+    "山西 | 2025 | PHYSICS": 92,
+    "青海 | 2025 | PHYSICS": 47,
+    "山西 | 2025 | HISTORY": 30,
+    "青海 | 2025 | HISTORY": 15
+  },
+  "issues": [],
+  "robots": {
+    "zs.njupt.edu.cn": {
+      "url": "https://zs.njupt.edu.cn/robots.txt",
+      "status": 404,
+      "allowed": true
+    },
+    "zb.ujs.edu.cn": {
+      "url": "https://zb.ujs.edu.cn/robots.txt",
+      "status": 404,
+      "allowed": true
+    },
+    "bm.bsu.edu.cn": {
+      "url": "https://bm.bsu.edu.cn/robots.txt",
+      "status": 404,
+      "allowed": true
+    },
+    "zsb.fdzcxy.edu.cn": {
+      "url": "https://zsb.fdzcxy.edu.cn/robots.txt",
+      "status": "read",
+      "text": "User-agent: *\nDisallow:\n",
+      "allowed": true
+    },
+    "zsb.xujc.com": {
+      "url": "https://zsb.xujc.com/robots.txt",
+      "status": 404,
+      "allowed": true
+    }
+  },
+  "rights": "Public university numerical admissions facts with source attribution for private educational demonstration; no blanket relicense of source HTML/PDF, logos or site content. No login, payment, WAF, CAPTCHA, signatures or access-control bypass."
+}

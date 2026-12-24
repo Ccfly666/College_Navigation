@@ -1,0 +1,6 @@
+{
+  "model": "bge-small-zh-v1.5-int8:75c43b069aac4d136ba6bc1122f995fedcfd2781",
+  "documents": 51,
+  "chunks": 701,
+  "dimensions": 512
+}

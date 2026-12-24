@@ -1,0 +1,1034 @@
+{
+  "version": "gaokao-2026-supplement-20261210-v1",
+  "files": [
+    {
+      "url": "https://zs.njupt.edu.cn/_upload/article/files/e5/33/28b7f96a4937a2fee78a944b71a4/1aaba4ce-f6bb-47b4-8491-229867620553.xlsx",
+      "file": "njupt-2026.xlsx",
+      "bytes": 80698,
+      "sha256": "4f058d1e2f2fdd8b1740c76ba42b2143f0283a5fe02629e62479389c5079883c"
+    },
+    {
+      "url": "https://zsb.ecust.edu.cn/2026/0929/c2308a193875/page.htm",
+      "file": "ecust-index.html",
+      "bytes": 21112,
+      "sha256": "d053579168c2dbba2d6c77dc095b8d44b42a3a09ab58c7cda5049508a6e88610"
+    },
+    {
+      "url": "https://zsb.ecust.edu.cn/_upload/article/files/52/3a/544d26b249bd93540a7499b496fe/09118daf-8a82-453a-8b7c-82a52388c508.pdf",
+      "file": "ecust-0.pdf",
+      "bytes": 107426,
+      "sha256": "3171b9e4d41a3f5bfd951ae4336f9a5dfe8ee1a3db2cbd224c7cf305ac113741"
+    },
+    {
+      "url": "https://zsb.ecust.edu.cn/_upload/article/files/52/3a/544d26b249bd93540a7499b496fe/d6166e60-3f50-459e-9baa-2ba2c2ac39fb.pdf",
+      "file": "ecust-15.pdf",
+      "bytes": 96767,
+      "sha256": "82ff016fc06e193215a862ad1e52dae78ecc7619fc43d4d6a5d9d1a7e5faf334"
+    },
+    {
+      "url": "https://zsb.ecust.edu.cn/_upload/article/files/52/3a/544d26b249bd93540a7499b496fe/32f0e275-027d-4b2d-8180-3ab0788855cd.pdf",
+      "file": "ecust-16.pdf",
+      "bytes": 106069,
+      "sha256": "f7fa5e044b9a9cc5d5880ffa332873dbc4e1d4a286fe14a71aade4f1eea666c4"
+    },
+    {
+      "url": "https://zsb.ecust.edu.cn/_upload/article/files/52/3a/544d26b249bd93540a7499b496fe/3f1557ce-846d-405f-a199-b25c69937485.pdf",
+      "file": "ecust-2.pdf",
+      "bytes": 133944,
+      "sha256": "edab0cc1ed4f09100bddb84b0539c7ce44e7bb50f4cb66599e13cde15a6afc12"
+    },
+    {
+      "url": "https://zsb.ecust.edu.cn/_upload/article/files/52/3a/544d26b249bd93540a7499b496fe/e4d14e43-9bfc-41f3-86cf-d5443d346ef7.pdf",
+      "file": "ecust-10.pdf",
+      "bytes": 135184,
+      "sha256": "905ab232856ddd9403180635ce01a8afa7f7ed1a6f2312ca66919a17ee46dd11"
+    },
+    {
+      "url": "https://zsb.ecust.edu.cn/_upload/article/files/52/3a/544d26b249bd93540a7499b496fe/ba9fba61-d15a-4e92-9562-7336cc86838b.pdf",
+      "file": "ecust-3.pdf",
+      "bytes": 103655,
+      "sha256": "5ef81e930df63fb9a35ba95056c938efdab60039ed846a39375d44681a955bbf"
+    },
+    {
+      "url": "https://zsb.ecust.edu.cn/_upload/article/files/52/3a/544d26b249bd93540a7499b496fe/b3d3e62d-865c-4399-a915-e46d43ab4034.pdf",
+      "file": "ecust-11.pdf",
+      "bytes": 112279,
+      "sha256": "f4d95b053fb6e8249a7d8758c65ed44d09da5406b1cf88085bc26faa12bc3b01"
+    },
+    {
+      "url": "https://zsb.ecust.edu.cn/_upload/article/files/52/3a/544d26b249bd93540a7499b496fe/423d58c8-c994-42bb-93a5-05fdc6ad7565.pdf",
+      "file": "ecust-6.pdf",
+      "bytes": 98859,
+      "sha256": "c96688826c09148a3c283ad3d24b22f679380e0d7ebf1f122603a2e2ccd202d0"
+    },
+    {
+      "url": "https://zsb.ecust.edu.cn/_upload/article/files/52/3a/544d26b249bd93540a7499b496fe/560480c2-176b-486f-94da-9c203c4a5a6e.pdf",
+      "file": "ecust-13.pdf",
+      "bytes": 98598,
+      "sha256": "1eee81d4ca7809ee96fe47c6c205c69d213a0c3e6b1fbd934f50191d5859166b"
+    },
+    {
+      "url": "https://zsb.ecust.edu.cn/_upload/article/files/52/3a/544d26b249bd93540a7499b496fe/580a52ac-563c-488e-9fdf-7127ad8408f4.pdf",
+      "file": "ecust-17.pdf",
+      "bytes": 139659,
+      "sha256": "64a660554e3e931506b02c96d3ba4f05ce4273a3be3e6fa88b7ad7ba323fcb19"
+    },
+    {
+      "url": "https://zsb.ecust.edu.cn/_upload/article/files/52/3a/544d26b249bd93540a7499b496fe/78276bde-5458-4e4c-a1d7-b609d00a1dcc.pdf",
+      "file": "ecust-4.pdf",
+      "bytes": 130301,
+      "sha256": "74a5199113384e297012a9e79b02cf239742d5a88383513272f1fd533bff914a"
+    },
+    {
+      "url": "https://zsb.ecust.edu.cn/_upload/article/files/52/3a/544d26b249bd93540a7499b496fe/2af709c1-fd45-4195-96e6-47e5ea2d4818.pdf",
+      "file": "ecust-5.pdf",
+      "bytes": 131100,
+      "sha256": "910858ffdc3f69c985a3ef2321bd7d1b48c514d6780a372e8a87f5ab4bf5ab65"
+    },
+    {
+      "url": "https://zsb.ecust.edu.cn/_upload/article/files/52/3a/544d26b249bd93540a7499b496fe/a732c9ab-5f2a-4317-a800-a19159eb119e.pdf",
+      "file": "ecust-20.pdf",
+      "bytes": 129125,
+      "sha256": "19a43743d0d201d0b2636b773b74f0fd7c6a64a073f3ef4c3c446457a4c0c55f"
+    },
+    {
+      "url": "https://zsb.ecust.edu.cn/_upload/article/files/52/3a/544d26b249bd93540a7499b496fe/55877583-e485-4f16-adf9-a1f7490cad15.pdf",
+      "file": "ecust-14.pdf",
+      "bytes": 111377,
+      "sha256": "2b6a884b6e6282bfc28a985c8e41be2bfe44f2b18f7550aaa44f0e87da452566"
+    },
+    {
+      "url": "https://zsb.ecust.edu.cn/_upload/article/files/52/3a/544d26b249bd93540a7499b496fe/75468477-0e77-435a-870a-5dc877d00ed2.pdf",
+      "file": "ecust-21.pdf",
+      "bytes": 91964,
+      "sha256": "264aa98e1e36e854f5a89363b9284668f3b6371db122a9e4b4bff7602dd3211b"
+    },
+    {
+      "url": "https://zsb.ecust.edu.cn/_upload/article/files/52/3a/544d26b249bd93540a7499b496fe/42fae130-905f-40ae-8d4e-def9c88abe50.pdf",
+      "file": "ecust-22.pdf",
+      "bytes": 86304,
+      "sha256": "e0e698a2bbef1c75cd8d7c9f1d870fbfb39a3a2fca88db9ae370b16ac6e108e3"
+    },
+    {
+      "url": "https://zsb.ecust.edu.cn/_upload/article/files/52/3a/544d26b249bd93540a7499b496fe/5604e66b-fdea-4913-9ef9-b8d55bdc6f22.pdf",
+      "file": "ecust-7.pdf",
+      "bytes": 99976,
+      "sha256": "f65ea0f5f48ead34ba0c82f01675f872cc5cb468ad7792723d4af7abf7c68d71"
+    },
+    {
+      "url": "https://zsb.ecust.edu.cn/_upload/article/files/52/3a/544d26b249bd93540a7499b496fe/2a08b6e6-95e6-493a-bde4-72cd050c3f61.pdf",
+      "file": "ecust-18.pdf",
+      "bytes": 125718,
+      "sha256": "9baf45076ac1af8ff6177afb6dbb00e621946a777eb1e5e651e0e6e65a96c718"
+    },
+    {
+      "url": "https://zsb.ecust.edu.cn/_upload/article/files/52/3a/544d26b249bd93540a7499b496fe/281ba2fa-3020-418f-a625-de8d15b04c3d.pdf",
+      "file": "ecust-12.pdf",
+      "bytes": 108933,
+      "sha256": "bf2e6b6f37cca7b9d0779581d8959d7034c71ec9daf75a817c590d4c87787e6f"
+    },
+    {
+      "url": "https://zsb.ecust.edu.cn/_upload/article/files/52/3a/544d26b249bd93540a7499b496fe/61b8e837-dec3-44cd-9a98-6f5b336dde7d.pdf",
+      "file": "ecust-19.pdf",
+      "bytes": 126382,
+      "sha256": "8129f9f37eb0cc162bbdc6a2e65598c58bca5dc7435beaf30858c1add25a4c3a"
+    },
+    {
+      "url": "https://zsb.ecust.edu.cn/_upload/article/files/52/3a/544d26b249bd93540a7499b496fe/5991701c-57ed-43e3-a526-e5d152835e97.pdf",
+      "file": "ecust-1.pdf",
+      "bytes": 100895,
+      "sha256": "19d974355f418a37579769595625520d98ff9dd1cad57c9b895da7d178489418"
+    },
+    {
+      "url": "https://zsb.ecust.edu.cn/_upload/article/files/52/3a/544d26b249bd93540a7499b496fe/583c3dd8-c3d6-46f6-9feb-cd99ce10ede2.pdf",
+      "file": "ecust-9.pdf",
+      "bytes": 99587,
+      "sha256": "21fa44f340ab322e935e1d30387f6ac9faf8a7632c02b5f988293e552b0ddbcb"
+    },
+    {
+      "url": "https://zsb.ecust.edu.cn/_upload/article/files/52/3a/544d26b249bd93540a7499b496fe/192342c3-cb7d-4082-91aa-8ea78e1ec6cf.pdf",
+      "file": "ecust-8.pdf",
+      "bytes": 98621,
+      "sha256": "06eee2f0aaff206601adc789233b188b39bc4cf8fa205c3c3bf196e99ca76c60"
+    },
+    {
+      "url": "https://www.xjtlu.edu.cn/zh/admissions/domestic/ug/2023luqushuju",
+      "file": "xjtlu-2026.html",
+      "bytes": 133134,
+      "sha256": "fbbccc3b07974deac68543ffcb7971e48d28f075f85516053cb7da341598f6ca"
+    },
+    {
+      "url": "https://zb.ujs.edu.cn/lnfs.htm",
+      "file": "ujs-index.html",
+      "bytes": 20294,
+      "sha256": "f5305031c54f67d027c24af1e1f8c156e118e0d1749b7ffb7580afe39399c3a6"
+    },
+    {
+      "url": "https://zb.ujs.edu.cn/list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1123",
+      "file": "ujs-list-7.html",
+      "bytes": 25943,
+      "sha256": "cf3368c033605d1b075d2c3be308dc3ea806cce1674ca04fbb3bf86c0c510e71"
+    },
+    {
+      "url": "https://zb.ujs.edu.cn/info/1123/19368.htm",
+      "file": "ujs-7.html",
+      "bytes": 78687,
+      "sha256": "a31c24a7df79d6da4890c911a4505c75a84a315a40eb1fec3d9afb0abf82601f"
+    },
+    {
+      "url": "https://zb.ujs.edu.cn/list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1139",
+      "file": "ujs-list-8.html",
+      "bytes": 25943,
+      "sha256": "f382e90bba0380b0b189922f393e09fdc53912fe7e94fe44bf885495357e208a"
+    },
+    {
+      "url": "https://zb.ujs.edu.cn/info/1139/19378.htm",
+      "file": "ujs-8.html",
+      "bytes": 83549,
+      "sha256": "71bcadd0a325bd985a8524ba98fd1cceb5b61c1a65ee244585b1ae805263ca2a"
+    },
+    {
+      "url": "https://zb.ujs.edu.cn/list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1119",
+      "file": "ujs-list-0.html",
+      "bytes": 25946,
+      "sha256": "b4e73ec4e208715a6b391ca4f21f6e628eca38abcffccb876f73a25883915450"
+    },
+    {
+      "url": "https://zb.ujs.edu.cn/info/1119/19408.htm",
+      "file": "ujs-0.html",
+      "bytes": 75787,
+      "sha256": "285ce1eafd6fbcb1b192c459bcb485b15b69bc92e7721f8f272e1f5f33f8c8ed"
+    },
+    {
+      "url": "https://zb.ujs.edu.cn/list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1135",
+      "file": "ujs-list-1.html",
+      "bytes": 25944,
+      "sha256": "1465979698724c78cd9db0309211348896b4e0a2b1c23dfbc9f33f4e77118dda"
+    },
+    {
+      "url": "https://zb.ujs.edu.cn/info/1135/19468.htm",
+      "file": "ujs-1.html",
+      "bytes": 101001,
+      "sha256": "f9176e5ee207fa84384f746f987cbf4b08ace9c654cea9cb652e9435d7a2181d"
+    },
+    {
+      "url": "https://zb.ujs.edu.cn/list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1140",
+      "file": "ujs-list-6.html",
+      "bytes": 25943,
+      "sha256": "ee84faf9983e170ef101ad0933b160f437df4dcd2f28f6da2e5d150a002b5424"
+    },
+    {
+      "url": "https://zb.ujs.edu.cn/info/1140/19488.htm",
+      "file": "ujs-6.html",
+      "bytes": 139224,
+      "sha256": "01a50908e9be12342262ce31d10ebe4539cf75286f308305d61e7f6cab712d04"
+    },
+    {
+      "url": "https://zb.ujs.edu.cn/list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1115",
+      "file": "ujs-list-5.html",
+      "bytes": 25947,
+      "sha256": "f3572ce06f967e590b28801ea7dd114f122828a460f9026be50c7660d5b54c5f"
+    },
+    {
+      "url": "https://zb.ujs.edu.cn/info/1115/19518.htm",
+      "file": "ujs-5.html",
+      "bytes": 62868,
+      "sha256": "9d70d8295b931c8557a101eda87048844d85d4768b2ca525bb237711d793f20d"
+    },
+    {
+      "url": "https://zb.ujs.edu.cn/list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1138",
+      "file": "ujs-list-2.html",
+      "bytes": 25946,
+      "sha256": "515ed51e79b04a158ea99fa772c91a1cd04053226fdd200915f519a73ab06adb"
+    },
+    {
+      "url": "https://zb.ujs.edu.cn/info/1138/19548.htm",
+      "file": "ujs-2.html",
+      "bytes": 88066,
+      "sha256": "5f6f37d9199925275f0dfe7dc7628e6990805820cb5f9ce3307d456093ad5448"
+    },
+    {
+      "url": "https://zb.ujs.edu.cn/list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1137",
+      "file": "ujs-list-4.html",
+      "bytes": 25947,
+      "sha256": "33e8e5cc3ff0d9b75942d9601c415331e5bbafa09056dfe3a215557e37d26581"
+    },
+    {
+      "url": "https://zb.ujs.edu.cn/info/1137/19558.htm",
+      "file": "ujs-4.html",
+      "bytes": 110211,
+      "sha256": "659a49a345323921c96811dc04a80c5524f7116bf73f4c6b9e3755e016cb9e72"
+    },
+    {
+      "url": "https://zb.ujs.edu.cn/list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1114",
+      "file": "ujs-list-3.html",
+      "bytes": 25944,
+      "sha256": "96c7a7742f431a14e7413a49bfba00b8818d5094965ab0c8cbe7a5f61e1edcb0"
+    },
+    {
+      "url": "https://zb.ujs.edu.cn/info/1114/19568.htm",
+      "file": "ujs-3.html",
+      "bytes": 112489,
+      "sha256": "dd7b57e0f7cfae5be9b6478e2ec5e7876f62b469cc59fb538d8860fafae1b675"
+    },
+    {
+      "url": "https://zb.ujs.edu.cn/list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1126",
+      "file": "ujs-list-9.html",
+      "bytes": 25946,
+      "sha256": "0799c2f517f87cc7b3a665cb5c0efd656441e5657743cc63a3b9c98e41be37d8"
+    },
+    {
+      "url": "https://zb.ujs.edu.cn/info/1126/19618.htm",
+      "file": "ujs-9.html",
+      "bytes": 43904,
+      "sha256": "69b9f25c1202330cc1697f95bca20d63e3a6c0ca585f87bd98cf7c4097e1e42f"
+    },
+    {
+      "url": "https://bm.bsu.edu.cn/lscj/index.aspx?pprov=22&type=1&year=2026",
+      "file": "bsu-22.html",
+      "bytes": 8728,
+      "sha256": "ce7b1bb4a226026582f12b01489c81a19715ef7b508e3019b594d680e1a93a57"
+    },
+    {
+      "url": "https://bm.bsu.edu.cn/lscj/index.aspx?pprov=36&type=1&year=2026",
+      "file": "bsu-36.html",
+      "bytes": 8918,
+      "sha256": "e32efb20c26ff9a8ceffd7fe0cff18e1a8b786c0dace2959a7f80b1bf58b0881"
+    },
+    {
+      "url": "https://bm.bsu.edu.cn/lscj/index.aspx?pprov=50&type=1&year=2026",
+      "file": "bsu-50.html",
+      "bytes": 7986,
+      "sha256": "d2658cd9f70ef2bb8b5ce801e5b209ae477979f4047261f3a12c197969a0c3d5"
+    },
+    {
+      "url": "https://bm.bsu.edu.cn/lscj/index.aspx?pprov=52&type=1&year=2026",
+      "file": "bsu-52.html",
+      "bytes": 7727,
+      "sha256": "b1e453e8abd4108932d29ade0f32ab55c0bd2fae03a81d99a89598fc3034b37f"
+    },
+    {
+      "url": "https://bm.bsu.edu.cn/lscj/index.aspx?pprov=51&type=1&year=2026",
+      "file": "bsu-51.html",
+      "bytes": 9002,
+      "sha256": "3fdd1e750b766568982516cb10238173bca049b0c770e78e0661f72a942704d7"
+    },
+    {
+      "url": "https://bm.bsu.edu.cn/lscj/index.aspx?pprov=44&type=1&year=2026",
+      "file": "bsu-44.html",
+      "bytes": 8510,
+      "sha256": "b7ac8401d45fb105939ccaf5be9028fa22e1c33da302beab4d42fed770825a23"
+    },
+    {
+      "url": "https://bm.bsu.edu.cn/lscj/index.aspx?pprov=41&type=1&year=2026",
+      "file": "bsu-41.html",
+      "bytes": 9032,
+      "sha256": "c37fb1bea5ac7eb8e755fd153794fd2f2adf95e1aaba167e491eafc26834354d"
+    },
+    {
+      "url": "https://bm.bsu.edu.cn/lscj/index.aspx?pprov=13&type=1&year=2026",
+      "file": "bsu-13.html",
+      "bytes": 8957,
+      "sha256": "a0a1d79ca10ffe83c39228f988ec8ce07edd4fce993ea3aeee58d17df1c08a82"
+    },
+    {
+      "url": "https://bm.bsu.edu.cn/lscj/index.aspx?pprov=14&type=1&year=2026",
+      "file": "bsu-14.html",
+      "bytes": 9930,
+      "sha256": "1076253fc810ca09ca8f6cfe67094a98cdef529a83f88df780506e580a4adfc0"
+    },
+    {
+      "url": "https://bm.bsu.edu.cn/lscj/index.aspx?pprov=63&type=1&year=2026",
+      "file": "bsu-63.html",
+      "bytes": 7943,
+      "sha256": "59428b79797bd7926adc75389fe9411ed0846799a874cf11c13c35592ed13f65"
+    },
+    {
+      "url": "https://zsb.fdzcxy.edu.cn/main/query/lnlqfs/nf/2026/kslx/1/kldm/5/sf/22.html",
+      "file": "fdzc-22.html",
+      "bytes": 38027,
+      "sha256": "45684de8666369529b24a8222b577584a3140ca6097559cd7d5e04c9ab38c735"
+    },
+    {
+      "url": "https://zsb.fdzcxy.edu.cn/main/query/lnlqfs/nf/2026/kslx/1/kldm/5/sf/36.html",
+      "file": "fdzc-36.html",
+      "bytes": 66575,
+      "sha256": "fede1f4baf8a4b8f7875948788c591c5e9eb4a180d68b3ec63be8f69bb69b6c9"
+    },
+    {
+      "url": "https://zsb.fdzcxy.edu.cn/main/query/lnlqfs/nf/2026/kslx/1/kldm/5/sf/50.html",
+      "file": "fdzc-50.html",
+      "bytes": 39258,
+      "sha256": "050443b8cb9a22b2b4d563ee3f09848a0a85092c78b7c4f4bfb8285794e981d8"
+    },
+    {
+      "url": "https://zsb.fdzcxy.edu.cn/main/query/lnlqfs/nf/2026/kslx/1/kldm/5/sf/52.html",
+      "file": "fdzc-52.html",
+      "bytes": 40476,
+      "sha256": "1d09d231d769b762fa7652e4e2d5e0a3cadede0b7779a2724d8f6cbac8ce852c"
+    },
+    {
+      "url": "https://zsb.fdzcxy.edu.cn/main/query/lnlqfs/nf/2026/kslx/1/kldm/5/sf/51.html",
+      "file": "fdzc-51.html",
+      "bytes": 52750,
+      "sha256": "ed31368677e26e897db0b92bfcc76766161a3e9feee981eebfc822ff9ed9783d"
+    },
+    {
+      "url": "https://zsb.fdzcxy.edu.cn/main/query/lnlqfs/nf/2026/kslx/1/kldm/5/sf/44.html",
+      "file": "fdzc-44.html",
+      "bytes": 62535,
+      "sha256": "b709017f6645b3300424786865312e56eef036c97bd2009ff48c963013cba482"
+    },
+    {
+      "url": "https://zsb.fdzcxy.edu.cn/main/query/lnlqfs/nf/2026/kslx/1/kldm/5/sf/41.html",
+      "file": "fdzc-41.html",
+      "bytes": 70230,
+      "sha256": "27100f73497e6eb6c4df04758c88fc3fddc69e585f51976a84f7571467e1459e"
+    },
+    {
+      "url": "https://zsb.fdzcxy.edu.cn/main/query/lnlqfs/nf/2026/kslx/1/kldm/5/sf/13.html",
+      "file": "fdzc-13.html",
+      "bytes": 70282,
+      "sha256": "6339a999ee8595cec55535339e5c14ba0a6cc4d6e7607608c4c94975db10786f"
+    },
+    {
+      "url": "https://zsb.fdzcxy.edu.cn/main/query/lnlqfs/nf/2026/kslx/1/kldm/5/sf/14.html",
+      "file": "fdzc-14.html",
+      "bytes": 46598,
+      "sha256": "a20670b73672ab8af0984ab1b549192e89c2c3132b57857f3bfc3049b3dd5e25"
+    },
+    {
+      "url": "https://zsb.fdzcxy.edu.cn/main/query/lnlqfs/nf/2026/kslx/1/kldm/5/sf/63.html",
+      "file": "fdzc-63.html",
+      "bytes": 31383,
+      "sha256": "ed6dc1c1e0bf623fb72a238c895f1e9c20ea41f7e121758d2601245e7bc794bf"
+    },
+    {
+      "url": "https://zs.cuit.edu.cn/info/1096/1742.htm",
+      "file": "cuit-sichuan.html",
+      "bytes": 178923,
+      "sha256": "3d3f3a076ab89d74241d23a958675275c37e3e00025f1e322993d94b9e2da108"
+    },
+    {
+      "url": "https://zsw.guat.edu.cn/info/1022/2049.htm",
+      "file": "guat-2049.html",
+      "bytes": 53457,
+      "sha256": "d5c4d245f2f8e1a65deb7477dfbe036d06d343f3b3ef6172eb4f134e8a2e18e6"
+    },
+    {
+      "url": "https://zsw.guat.edu.cn/info/1022/2048.htm",
+      "file": "guat-2048.html",
+      "bytes": 59898,
+      "sha256": "a585521f5c05378664eeda6d185fb5535d9ef4093f704ae16dd1c5f563eee7a9"
+    },
+    {
+      "url": "https://zsw.guat.edu.cn/info/1022/2037.htm",
+      "file": "guat-2037.html",
+      "bytes": 46459,
+      "sha256": "974386270ac775af072cd60a64c2f8b35d2c1204895b0d6d4d7ce585ee825832"
+    },
+    {
+      "url": "https://zs.hhstu.edu.cn/info/1010/6849.htm",
+      "file": "hhstu-henan.html",
+      "bytes": 55011,
+      "sha256": "5f5ca97510246d0b537bfe9e7c65284790a6e7b307793c2826847f88ff4aa39d"
+    }
+  ],
+  "raw_bytes": 4981791,
+  "records": 2136,
+  "schools": 8,
+  "school_counts": {
+    "南京邮电大学": 565,
+    "华东理工大学": 723,
+    "西交利物浦大学": 69,
+    "江苏大学": 367,
+    "北京体育大学": 118,
+    "福州大学至诚学院": 156,
+    "成都信息工程大学": 65,
+    "桂林航天工业学院": 73
+  },
+  "province_track": {
+    "河北 | 2026 | PHYSICS": 141,
+    "山西 | 2026 | PHYSICS": 85,
+    "内蒙古 | 2026 | PHYSICS": 36,
+    "辽宁 | 2026 | PHYSICS": 31,
+    "吉林 | 2026 | PHYSICS": 76,
+    "黑龙江 | 2026 | PHYSICS": 45,
+    "江苏 | 2026 | PHYSICS": 82,
+    "江苏 | 2026 | HISTORY": 21,
+    "安徽 | 2026 | PHYSICS": 71,
+    "福建 | 2026 | PHYSICS": 51,
+    "江西 | 2026 | PHYSICS": 120,
+    "河南 | 2026 | HISTORY": 32,
+    "河南 | 2026 | PHYSICS": 153,
+    "湖北 | 2026 | PHYSICS": 57,
+    "湖南 | 2026 | PHYSICS": 54,
+    "广东 | 2026 | PHYSICS": 90,
+    "广西 | 2026 | PHYSICS": 59,
+    "重庆 | 2026 | PHYSICS": 73,
+    "四川 | 2026 | PHYSICS": 175,
+    "四川 | 2026 | HISTORY": 48,
+    "贵州 | 2026 | PHYSICS": 142,
+    "贵州 | 2026 | HISTORY": 34,
+    "云南 | 2026 | PHYSICS": 54,
+    "陕西 | 2026 | PHYSICS": 70,
+    "甘肃 | 2026 | HISTORY": 9,
+    "甘肃 | 2026 | PHYSICS": 64,
+    "青海 | 2026 | PHYSICS": 44,
+    "宁夏 | 2026 | PHYSICS": 28,
+    "河北 | 2026 | HISTORY": 30,
+    "山西 | 2026 | HISTORY": 20,
+    "内蒙古 | 2026 | HISTORY": 6,
+    "安徽 | 2026 | HISTORY": 12,
+    "福建 | 2026 | HISTORY": 6,
+    "江西 | 2026 | HISTORY": 28,
+    "广东 | 2026 | HISTORY": 17,
+    "广西 | 2026 | HISTORY": 3,
+    "湖北 | 2026 | HISTORY": 4,
+    "湖南 | 2026 | HISTORY": 7,
+    "陕西 | 2026 | HISTORY": 7,
+    "青海 | 2026 | HISTORY": 10,
+    "重庆 | 2026 | HISTORY": 9,
+    "云南 | 2026 | HISTORY": 6,
+    "辽宁 | 2026 | HISTORY": 7,
+    "吉林 | 2026 | HISTORY": 17,
+    "黑龙江 | 2026 | HISTORY": 1,
+    "宁夏 | 2026 | HISTORY": 1
+  },
+  "issues": [
+    {
+      "source": "ujs-2.html",
+      "row": 6,
+      "school": "江苏大学",
+      "province": "重庆",
+      "year": 2026,
+      "major": "法学",
+      "requirement": "不提科目要求",
+      "score": "585",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "ujs-2.html",
+      "row": 7,
+      "school": "江苏大学",
+      "province": "重庆",
+      "year": 2026,
+      "major": "金融学",
+      "requirement": "不提科目要求",
+      "score": "576",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "ujs-2.html",
+      "row": 8,
+      "school": "江苏大学",
+      "province": "重庆",
+      "year": 2026,
+      "major": "人力资源管理",
+      "requirement": "不提科目要求",
+      "score": "568",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "ujs-2.html",
+      "row": 9,
+      "school": "江苏大学",
+      "province": "重庆",
+      "year": 2026,
+      "major": "英语(师范)",
+      "requirement": "不提科目要求",
+      "score": "573",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "ujs-2.html",
+      "row": 5,
+      "school": "江苏大学",
+      "province": "重庆",
+      "year": 2026,
+      "major": "法学",
+      "requirement": "不提科目要求",
+      "score": "585",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "ujs-2.html",
+      "row": 6,
+      "school": "江苏大学",
+      "province": "重庆",
+      "year": 2026,
+      "major": "金融学",
+      "requirement": "不提科目要求",
+      "score": "576",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "ujs-2.html",
+      "row": 7,
+      "school": "江苏大学",
+      "province": "重庆",
+      "year": 2026,
+      "major": "人力资源管理",
+      "requirement": "不提科目要求",
+      "score": "568",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "ujs-2.html",
+      "row": 8,
+      "school": "江苏大学",
+      "province": "重庆",
+      "year": 2026,
+      "major": "英语(师范)",
+      "requirement": "不提科目要求",
+      "score": "573",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2049.html",
+      "row": 6,
+      "school": "桂林航天工业学院",
+      "province": "贵州",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "历史类",
+      "score": "517",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2049.html",
+      "row": 10,
+      "school": "桂林航天工业学院",
+      "province": "贵州",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理+不限科目",
+      "score": "502",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2049.html",
+      "row": 26,
+      "school": "桂林航天工业学院",
+      "province": "贵州",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理+化学",
+      "score": "494",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2049.html",
+      "row": 28,
+      "school": "桂林航天工业学院",
+      "province": "贵州",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理+化学",
+      "score": "453",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2049.html",
+      "row": 31,
+      "school": "桂林航天工业学院",
+      "province": "贵州",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理+化学",
+      "score": "534",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2049.html",
+      "row": 34,
+      "school": "桂林航天工业学院",
+      "province": "贵州",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理+化学",
+      "score": "514",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2049.html",
+      "row": 3,
+      "school": "桂林航天工业学院",
+      "province": "贵州",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "历史类",
+      "score": "517",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2049.html",
+      "row": 7,
+      "school": "桂林航天工业学院",
+      "province": "贵州",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理+不限科目",
+      "score": "502",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2049.html",
+      "row": 23,
+      "school": "桂林航天工业学院",
+      "province": "贵州",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理+化学",
+      "score": "494",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2049.html",
+      "row": 25,
+      "school": "桂林航天工业学院",
+      "province": "贵州",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理+化学",
+      "score": "453",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2049.html",
+      "row": 28,
+      "school": "桂林航天工业学院",
+      "province": "贵州",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理+化学",
+      "score": "534",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2049.html",
+      "row": 31,
+      "school": "桂林航天工业学院",
+      "province": "贵州",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理+化学",
+      "score": "514",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2048.html",
+      "row": 9,
+      "school": "桂林航天工业学院",
+      "province": "河北",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "历史类",
+      "score": "533",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2048.html",
+      "row": 12,
+      "school": "桂林航天工业学院",
+      "province": "河北",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理+不限科目",
+      "score": "523",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2048.html",
+      "row": 29,
+      "school": "桂林航天工业学院",
+      "province": "河北",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理+化学",
+      "score": "538",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2048.html",
+      "row": 31,
+      "school": "桂林航天工业学院",
+      "province": "河北",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理+化学",
+      "score": "523",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2048.html",
+      "row": 33,
+      "school": "桂林航天工业学院",
+      "province": "河北",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理类",
+      "score": "519",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2048.html",
+      "row": 36,
+      "school": "桂林航天工业学院",
+      "province": "河北",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理+化学",
+      "score": "556",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2048.html",
+      "row": 39,
+      "school": "桂林航天工业学院",
+      "province": "河北",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理+化学",
+      "score": "548",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2048.html",
+      "row": 6,
+      "school": "桂林航天工业学院",
+      "province": "河北",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "历史类",
+      "score": "533",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2048.html",
+      "row": 9,
+      "school": "桂林航天工业学院",
+      "province": "河北",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理+不限科目",
+      "score": "523",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2048.html",
+      "row": 26,
+      "school": "桂林航天工业学院",
+      "province": "河北",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理+化学",
+      "score": "538",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2048.html",
+      "row": 28,
+      "school": "桂林航天工业学院",
+      "province": "河北",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理+化学",
+      "score": "523",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2048.html",
+      "row": 30,
+      "school": "桂林航天工业学院",
+      "province": "河北",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理类",
+      "score": "519",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2048.html",
+      "row": 33,
+      "school": "桂林航天工业学院",
+      "province": "河北",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理+化学",
+      "score": "556",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2048.html",
+      "row": 36,
+      "school": "桂林航天工业学院",
+      "province": "河北",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理+化学",
+      "score": "548",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2037.html",
+      "row": 7,
+      "school": "桂林航天工业学院",
+      "province": "陕西",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "历史类",
+      "score": "469",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2037.html",
+      "row": 10,
+      "school": "桂林航天工业学院",
+      "province": "陕西",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理+不限科目",
+      "score": "477",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2037.html",
+      "row": 24,
+      "school": "桂林航天工业学院",
+      "province": "陕西",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理+化学",
+      "score": "497",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2037.html",
+      "row": 27,
+      "school": "桂林航天工业学院",
+      "province": "陕西",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理类",
+      "score": "474",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2037.html",
+      "row": 30,
+      "school": "桂林航天工业学院",
+      "province": "陕西",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理+化学",
+      "score": "508",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2037.html",
+      "row": 4,
+      "school": "桂林航天工业学院",
+      "province": "陕西",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "历史类",
+      "score": "469",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2037.html",
+      "row": 7,
+      "school": "桂林航天工业学院",
+      "province": "陕西",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理+不限科目",
+      "score": "477",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2037.html",
+      "row": 21,
+      "school": "桂林航天工业学院",
+      "province": "陕西",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理+化学",
+      "score": "497",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2037.html",
+      "row": 24,
+      "school": "桂林航天工业学院",
+      "province": "陕西",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理类",
+      "score": "474",
+      "reason": "not_major_level"
+    },
+    {
+      "source": "guat-2037.html",
+      "row": 27,
+      "school": "桂林航天工业学院",
+      "province": "陕西",
+      "year": 2026,
+      "major": "最低分",
+      "requirement": "物理+化学",
+      "score": "508",
+      "reason": "not_major_level"
+    }
+  ],
+  "robots": {
+    "zs.njupt.edu.cn": {
+      "url": "https://zs.njupt.edu.cn/robots.txt",
+      "status": 404,
+      "allowed": true
+    },
+    "zsb.ecust.edu.cn": {
+      "url": "https://zsb.ecust.edu.cn/robots.txt",
+      "status": 404,
+      "allowed": true
+    },
+    "www.xjtlu.edu.cn": {
+      "url": "https://www.xjtlu.edu.cn/robots.txt",
+      "status": "read",
+      "text": "# START YOAST BLOCK\n# ---------------------------\nUser-agent: *\nDisallow:\n\nSitemap: https://www.xjtlu.edu.cn/sitemap_index.xml\n# ---------------------------\n# END YOAST BLOCK\nSitemap: https://www.xjtlu.edu.cn/zh/sitemap.xml\nSitemap: https://www.xjtlu.edu.cn/zh/sitemap.html\n",
+      "allowed": true
+    },
+    "zb.ujs.edu.cn": {
+      "url": "https://zb.ujs.edu.cn/robots.txt",
+      "status": 404,
+      "allowed": true
+    },
+    "bm.bsu.edu.cn": {
+      "url": "https://bm.bsu.edu.cn/robots.txt",
+      "status": 404,
+      "allowed": true
+    },
+    "zsb.fdzcxy.edu.cn": {
+      "url": "https://zsb.fdzcxy.edu.cn/robots.txt",
+      "status": "read",
+      "text": "User-agent: *\nDisallow:\n",
+      "allowed": true
+    },
+    "zs.cuit.edu.cn": {
+      "url": "https://zs.cuit.edu.cn/robots.txt",
+      "status": 404,
+      "allowed": true
+    },
+    "zsw.guat.edu.cn": {
+      "url": "https://zsw.guat.edu.cn/robots.txt",
+      "status": 404,
+      "allowed": true
+    },
+    "zs.hhstu.edu.cn": {
+      "url": "https://zs.hhstu.edu.cn/robots.txt",
+      "status": 404,
+      "allowed": true
+    }
+  },
+  "rights": "Public university numerical admissions facts with source attribution for private educational demonstration; no blanket relicense of source HTML/PDF, logos or site content. No login, payment, WAF, CAPTCHA, signatures or access-control bypass."
+}

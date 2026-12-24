@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>确认删除弹窗</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+        }
+
+        /* 遮罩层 */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+
+        /* 确认删除弹窗 */
+        .confirm-box {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 1001;
+            width: 300px;
+            text-align: center;
+        }
+
+        .confirm-box h2 {
+            font-size: 18px;
+            color: #1e293b;
+            margin-bottom: 20px;
+        }
+
+        .confirm-box .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .confirm-box button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .confirm-box .cancel-btn {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .confirm-box .cancel-btn:hover {
+            background: #cbd5e1;
+        }
+
+        .confirm-box .confirm-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .confirm-box .confirm-btn:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+<aside style="position:relative;z-index:9999;padding:10px 18px;background:#eef3fb;color:#24436c">开发测试示例 · 不写入正式业务数据 · <a href="../index.html">返回正式首页</a></aside>
+    <!-- 遮罩层 -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- 确认删除弹窗 -->
+    <div class="confirm-box" id="confirmBox">
+        <h2>是否确认删除？</h2>
+        <div class="button-group">
+            <button class="cancel-btn" id="cancelBtn">取消</button>
+            <button class="confirm-btn" id="confirmBtn">确定</button>
+        </div>
+    </div>
+
+    <!-- 触发按钮 -->
+    <button onclick="openConfirmBox()" style="margin: 20px; padding: 10px 20px; background: #2563eb; color: white; border: none; border-radius: 8px; cursor: pointer;">
+        打开确认删除弹窗
+    </button>
+
+    <script>
+        // 打开确认删除弹窗
+        function openConfirmBox() {
+            document.getElementById('overlay').style.display = 'block';
+            document.getElementById('confirmBox').style.display = 'block';
+        }
+
+        // 关闭确认删除弹窗
+        function closeConfirmBox() {
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('confirmBox').style.display = 'none';
+        }
+
+        // 绑定取消按钮事件
+        document.getElementById('cancelBtn').addEventListener('click', closeConfirmBox);
+
+        // 绑定确定按钮事件
+        document.getElementById('confirmBtn').addEventListener('click', function () {
+            alert('示例确认成功，未删除业务数据'); // 这里可以替换为实际的删除逻辑
+            closeConfirmBox();
+        });
+    </script>   
+</body>
+</html>

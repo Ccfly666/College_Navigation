@@ -1,0 +1,14 @@
+
+.admin-app{background:#f5f8fd;color:#14233f;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+.admin-app .sidebar-item{border-radius:10px;margin:8px 10px}
+.admin-app .sidebar-item.active{background:#eaf1ff;color:#2459d9}
+.admin-app .stats-container .card{position:relative;border-radius:18px;box-shadow:none;border:1px solid #e2e9f3}
+.admin-app .stats-container .card:nth-child(1){background:linear-gradient(120deg,#e4eeff,#f0f5ff)}
+.admin-app .stats-container .card:nth-child(2){background:linear-gradient(120deg,#d9f6ed,#effaf4)}
+.admin-app .stats-container .card:nth-child(3){background:linear-gradient(120deg,#ffeed4,#fff7e9)}
+.admin-app .stats-container .card:nth-child(4){background:linear-gradient(120deg,#efe6fe,#f8f4ff)}
+.admin-app .stats-container .card .data p{color:#172849!important;font-size:32px;font-weight:750}
+.admin-app .stats-container .card_title_text{font-size:14px;color:#566681}
+.admin-app .chart-box{border:1px solid #e4eaf3;border-radius:18px;box-shadow:none;background:#fff}
+.admin-app .filter-area,.admin-app .table-container{border-radius:15px;border-color:#e4eaf3}
+.admin-app .add-user-box,.admin-app .edit-box{border-radius:18px}

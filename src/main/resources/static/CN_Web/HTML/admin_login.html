@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>后台登录</title><link rel="icon" href="../img/index_logo.png"><link rel="stylesheet" href="../CSS/ui.css"><link rel="stylesheet" href="../CSS/admin_login.css">
+<body><main class="admin-login ui-card">
+  <header><img src="../img/index_logo.png" alt=""><p>智报未来</p><h1>管理员登录</h1></header>
+  <form id="form">
+    <label for="username">管理员账号<input id="username" required autocomplete="username"></label>
+    <label for="password">密码<input id="password" type="password" required autocomplete="current-password"></label>
+    <p id="error" role="alert"></p><button class="ui-button primary">登录后台</button>
+  </form>
+  <a href="index.html">返回首页</a>
+</main><script src="../JS/auth.js"></script><script>
+document.getElementById('form').onsubmit=async function(event){event.preventDefault();const error=document.getElementById('error');error.textContent='';try{const response=await fetch('/identify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:document.getElementById('username').value,password:document.getElementById('password').value})});const result=await response.json();if(result.code!==1)throw Error('账号或密码错误');CollegeAuth.save(result.data);const user=await fetch('/getusername').then(r=>r.json());if(user.identify!=='管理员')throw Error('该账号没有管理员权限');location.href='admin.html';}catch(e){error.textContent=e.message;}};
+</script></body></html>

@@ -1,0 +1,19 @@
+{
+  "model": "Xenova/bge-small-zh-v1.5",
+  "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+  "pooling": "cls",
+  "normalization": "l2",
+  "queryPrefix": "为这个句子生成表示以用于检索相关文章：",
+  "files": {
+    "model.onnx": {
+      "bytes": 24010842,
+      "sha256": "15b717c382bcb518ba457b93ea6850ede7f4f1cd8937454aa06972366cd19bcc",
+      "upstream": "onnx/model_quantized.onnx"
+    },
+    "vocab.txt": {
+      "bytes": 109540,
+      "sha256": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+      "upstream": "vocab.txt"
+    }
+  }
+}

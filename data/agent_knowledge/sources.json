@@ -1,0 +1,426 @@
+[
+  {
+    "id": "guizhou-university",
+    "school": "贵州大学",
+    "province": "贵州",
+    "url": "https://rso.gzu.edu.cn/2025/0513/c23586a277615/page.htm",
+    "sourceType": "高校官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "uestc",
+    "school": "电子科技大学",
+    "province": "四川",
+    "url": "https://zs.uestc.edu.cn/view/1914.html",
+    "sourceType": "高校官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "gmc",
+    "school": "贵州医科大学",
+    "province": "贵州",
+    "url": "https://zkb.gmc.edu.cn/info/1027/4773.htm",
+    "sourceType": "高校官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "gufe",
+    "school": "贵州财经大学",
+    "province": "贵州",
+    "url": "https://zsw.gufe.edu.cn/info/1226/1352.htm",
+    "sourceType": "高校官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "bfsu",
+    "school": "北京外国语大学",
+    "province": "北京",
+    "url": "https://joinus.bfsu.edu.cn/info/1033/9494.htm",
+    "sourceType": "高校官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "cqu",
+    "school": "重庆大学",
+    "province": "重庆",
+    "url": "https://zhaosheng.cqu.edu.cn/pub/desktopend/contentpage/1164",
+    "sourceType": "高校官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "cqupt",
+    "school": "重庆邮电大学",
+    "province": "重庆",
+    "url": "https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/jy1/jyzt/qggk/zkdt/202506/t20250609_14694255.html",
+    "sourceType": "政府官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "cquet",
+    "school": "重庆电子科技职业大学",
+    "province": "重庆",
+    "url": "https://admin.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/jy1/jyzt/qggk/zkdt/202506/t20250609_14695048.html",
+    "sourceType": "政府官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "hust",
+    "school": "华中科技大学",
+    "province": "湖北",
+    "url": "https://zsb.hust.edu.cn/info/1217/2843.htm",
+    "sourceType": "高校官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "hnu",
+    "school": "湖南大学",
+    "province": "湖南",
+    "url": "https://admi.hnu.edu.cn/info/1187/7167.htm",
+    "sourceType": "高校官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "hnu-pdf",
+    "school": "湖南大学",
+    "province": "湖南",
+    "url": "https://xxgk.hnu.edu.cn/__local/8/36/31/599C137045878734E4518F6E752_77828E95_7D646.pdf",
+    "sourceType": "高校官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "xtu",
+    "school": "湘潭大学",
+    "province": "湖南",
+    "url": "https://business.xtu.edu.cn/index.jsp?ac=view&cc=czhaoshengjy&cd=news&id=8937",
+    "sourceType": "高校官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "sdu",
+    "school": "山东大学",
+    "province": "山东",
+    "url": "https://www.bkzs.sdu.edu.cn/info/1028/2490.htm",
+    "sourceType": "高校官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "bupt",
+    "school": "北京邮电大学",
+    "province": "北京",
+    "url": "https://xxgk.bupt.edu.cn/__local/E/C1/0F/DE97B5C9D067521EF31A4F99F18_0483E890_2CCD5.pdf",
+    "sourceType": "高校官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "cdutcm",
+    "school": "成都中医药大学",
+    "province": "四川",
+    "url": "https://zs.cdutcm.edu.cn/Homecdutcm/Detail?id=1781",
+    "sourceType": "高校官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "smu",
+    "school": "南方医科大学",
+    "province": "广东",
+    "url": "https://portal.smu.edu.cn/bkzs/info/1022/4354.htm",
+    "sourceType": "高校官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "cuc",
+    "school": "中国传媒大学",
+    "province": "北京",
+    "url": "https://zhaosheng.cuc.edu.cn/ptlzs/list.htm",
+    "sourceType": "高校官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "whut",
+    "school": "武汉理工大学",
+    "province": "湖北",
+    "url": "https://zs.whut.edu.cn/zc/zszc/",
+    "sourceType": "高校官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "neepu",
+    "school": "东北电力大学",
+    "province": "吉林",
+    "url": "https://zs.neepu.edu.cn/bkzn1.htm",
+    "sourceType": "高校官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "sxmu",
+    "school": "山西医科大学",
+    "province": "山西",
+    "url": "https://www.sxum.edu.cn/bkszs/zszc.htm",
+    "sourceType": "高校官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "fjmu",
+    "school": "福建医科大学",
+    "province": "福建",
+    "url": "https://www.fjmu.edu.cn/zs/4186/list.psp",
+    "sourceType": "高校官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "suibe",
+    "school": "上海对外经贸大学",
+    "province": "上海",
+    "url": "https://www.suibe.edu.cn/xxgk/1182/list.htm",
+    "sourceType": "高校官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "moe-admission",
+    "school": "",
+    "province": "",
+    "url": "https://www.moe.gov.cn/srcsite/A15/moe_776/s3258/202502/t20250219_1179639.html",
+    "sourceType": "教育部",
+    "category": "招生政策"
+  },
+  {
+    "id": "moe-invalid",
+    "school": "",
+    "province": "",
+    "url": "https://www.moe.gov.cn/jyb_xwfb/xw_zt/moe_357/2025/2025_zt10/wd/gkwd_tbcl/202506/t20250604_1192923.html",
+    "sourceType": "教育部",
+    "category": "招生政策"
+  },
+  {
+    "id": "moe-service",
+    "school": "",
+    "province": "",
+    "url": "https://www.moe.gov.cn/jyb_xwfb/xw_zt/moe_357/2025/2025_zt10/ykjn/202506/t20250604_1193004.html",
+    "sourceType": "教育部",
+    "category": "招生政策"
+  },
+  {
+    "id": "moe-safety",
+    "school": "",
+    "province": "",
+    "url": "https://www.moe.gov.cn/jyb_xwfb/xw_zt/moe_357/2025/2025_zt10/yw/202506/t20250627_1195766.html",
+    "sourceType": "教育部",
+    "category": "招生政策"
+  },
+  {
+    "id": "gz-rules",
+    "school": "",
+    "province": "贵州",
+    "url": "https://www.gyzkzx.cn/html/2025-06/26/content_938424.htm",
+    "sourceType": "贵阳市招考网",
+    "category": "招生政策"
+  },
+  {
+    "id": "gz-faq",
+    "school": "",
+    "province": "贵州",
+    "url": "https://www.gyzkzx.cn/html/2025-06/20/content_938286.htm",
+    "sourceType": "贵阳市招考网",
+    "category": "招生政策"
+  },
+  {
+    "id": "gz-time",
+    "school": "",
+    "province": "贵州",
+    "url": "https://www.gyzkzx.cn/html/2025-06/25/content_938420.htm",
+    "sourceType": "贵阳市招考网",
+    "category": "招生政策"
+  },
+  {
+    "id": "gz-tool",
+    "school": "",
+    "province": "贵州",
+    "url": "https://www.gyzkzx.cn/html/2025-06/10/content_938201.htm",
+    "sourceType": "贵阳市招考网",
+    "category": "招生政策"
+  },
+  {
+    "id": "gz-portal",
+    "school": "",
+    "province": "贵州",
+    "url": "https://www.gyzkzx.cn/html/2025-06/12/content_938237.htm",
+    "sourceType": "贵阳市招考网",
+    "category": "招生政策"
+  },
+  {
+    "id": "gz-advice",
+    "school": "",
+    "province": "贵州",
+    "url": "https://www.gyzkzx.cn/html/2025-06/12/content_938238.htm",
+    "sourceType": "贵阳市招考网",
+    "category": "招生政策"
+  },
+  {
+    "id": "gz-score",
+    "school": "",
+    "province": "贵州",
+    "url": "https://www.gyzkzx.cn/html/2025-06/25/content_938408.htm",
+    "sourceType": "贵阳市招考网",
+    "category": "招生政策"
+  },
+  {
+    "id": "gz-supplement",
+    "school": "",
+    "province": "贵州",
+    "url": "https://www.gyzkzx.cn/html/2025-07/29/content_938560.htm",
+    "sourceType": "贵阳市招考网",
+    "category": "招生政策"
+  },
+  {
+    "id": "sc-implementation",
+    "school": "",
+    "province": "四川",
+    "url": "https://www.sceea.cn/Html/202501/Newsdetail_4130.html",
+    "sourceType": "四川省教育考试院",
+    "category": "招生政策"
+  },
+  {
+    "id": "sc-explained",
+    "school": "",
+    "province": "四川",
+    "url": "https://www.sceea.cn/Html/202501/Newsdetail_4131.html",
+    "sourceType": "四川省教育考试院",
+    "category": "招生政策"
+  },
+  {
+    "id": "sc-admission",
+    "school": "",
+    "province": "四川",
+    "url": "https://www.sceea.cn/Html/202505/Newsdetail_4261.html",
+    "sourceType": "四川省教育考试院",
+    "category": "招生政策"
+  },
+  {
+    "id": "sc-register",
+    "school": "",
+    "province": "四川",
+    "url": "https://www.sceea.cn/Html/202410/Newsdetail_3938.html",
+    "sourceType": "四川省教育考试院",
+    "category": "招生政策"
+  },
+  {
+    "id": "cq-plan",
+    "school": "",
+    "province": "重庆",
+    "url": "https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/jy1/jyzt/qggk/zkdt/202505/t20250529_14668419.html",
+    "sourceType": "重庆市人民政府",
+    "category": "招生政策"
+  },
+  {
+    "id": "cq-explained",
+    "school": "",
+    "province": "重庆",
+    "url": "https://www.cq.gov.cn/ywdt/jrcq/202505/t20250513_14603243_app.html",
+    "sourceType": "重庆市人民政府",
+    "category": "招生政策"
+  },
+  {
+    "id": "cq-progress",
+    "school": "",
+    "province": "重庆",
+    "url": "https://www.cq.gov.cn/ywdt/jrcq/202507/t20250723_14838201.html",
+    "sourceType": "重庆市人民政府",
+    "category": "招生政策"
+  },
+  {
+    "id": "gd-rules",
+    "school": "",
+    "province": "广东",
+    "url": "https://eea.gd.gov.cn/attachment/0/579/579760/4708786.pdf",
+    "sourceType": "广东省教育考试院",
+    "category": "招生政策"
+  },
+  {
+    "id": "gd-confirm",
+    "school": "",
+    "province": "广东",
+    "url": "https://gzzk.gz.gov.cn/attachment/7/7836/7836498/10328058.pdf",
+    "sourceType": "广州市招考网",
+    "category": "招生政策"
+  },
+  {
+    "id": "nx-guide",
+    "school": "",
+    "province": "宁夏",
+    "url": "https://gaokao.chsi.com.cn/news/file.do?attach=true&hist=false&id=2293385235&method=downFile",
+    "sourceType": "阳光高考",
+    "category": "招生政策"
+  },
+  {
+    "id": "swufe",
+    "school": "西南财经大学",
+    "province": "四川",
+    "url": "https://zb.swufe.edu.cn/info/2581/8331.htm",
+    "sourceType": "高校官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "swjtu",
+    "school": "西南交通大学",
+    "province": "四川",
+    "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2619.htm",
+    "sourceType": "高校官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "hainanu",
+    "school": "海南大学",
+    "province": "海南",
+    "url": "https://bkzs.hainanu.edu.cn/info/1005/5087.htm",
+    "sourceType": "高校官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "ynu",
+    "school": "云南大学",
+    "province": "云南",
+    "url": "https://zsb.ynu.edu.cn/info/1049/3163.htm",
+    "sourceType": "高校官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "gxu",
+    "school": "广西大学",
+    "province": "广西",
+    "url": "https://zs.gxu.edu.cn/info/1234/2042.htm",
+    "sourceType": "高校官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "gxnu",
+    "school": "广西师范大学",
+    "province": "广西",
+    "url": "https://bkzs.gxnu.edu.cn/2025/0607/c1667a317241/page.htm",
+    "sourceType": "高校官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "hunnu",
+    "school": "湖南师范大学",
+    "province": "湖南",
+    "url": "https://zsjy.hunnu.edu.cn/info/2010/4639.htm",
+    "sourceType": "高校官网",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "cqmu",
+    "school": "重庆医科大学",
+    "province": "重庆",
+    "url": "https://admin.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/jy1/jyzt/qggk/zkdt/202506/t20250609_14694367.html",
+    "sourceType": "重庆市人民政府",
+    "category": "高校招生章程"
+  },
+  {
+    "id": "hn-policy",
+    "school": "",
+    "province": "湖南",
+    "url": "https://www.hunan.gov.cn/hnszf/hnyw/zwdt/202505/t20250531_33688502.html",
+    "sourceType": "湖南省人民政府",
+    "category": "招生政策"
+  }
+]

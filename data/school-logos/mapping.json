@@ -1,0 +1,2236 @@
+{
+  "applied": true,
+  "participants": 481,
+  "missing_before": 178,
+  "added": 11,
+  "bytes": 222506,
+  "still_missing": 167,
+  "mapping": [
+    {
+      "id": 47,
+      "school_name": "中华女子学院",
+      "school_icon": "47.png",
+      "province_name": "北京",
+      "national_school_code": "4111011149",
+      "gaokao_ids": [
+        "568"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "filename": "openbadge-47.png",
+      "source_url": "https://raw.githubusercontent.com/lovefc/china_school_badge/master/css/font/xiaohui.ttf",
+      "source_sha256": "634f31d784188321b01e6bfda86c83bd61bd177ee694facdb99b8c362f26f9cb",
+      "name_mapping_source": "https://raw.githubusercontent.com/lovefc/china_school_badge/master/css/fcicon.css",
+      "glyph": "cwu",
+      "codepoint": "e0e4",
+      "license": "Apache-2.0; author lovefc; university names/emblems remain their respective identifiers, no endorsement or trademark grant",
+      "sha256": "b5d592c7d861555089e4d23e6d38d83821a576cb9d20cfc86392f3d905627849",
+      "bytes": 20761
+    },
+    {
+      "id": 302,
+      "school_name": "哈尔滨医科大学",
+      "school_icon": "302.png",
+      "province_name": "吉林",
+      "national_school_code": "4123010226",
+      "gaokao_ids": [
+        "429"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "filename": "openbadge-302.png",
+      "source_url": "https://raw.githubusercontent.com/lovefc/china_school_badge/master/css/font/xiaohui.ttf",
+      "source_sha256": "634f31d784188321b01e6bfda86c83bd61bd177ee694facdb99b8c362f26f9cb",
+      "name_mapping_source": "https://raw.githubusercontent.com/lovefc/china_school_badge/master/css/fcicon.css",
+      "glyph": "hrbmu",
+      "codepoint": "e06b",
+      "license": "Apache-2.0; author lovefc; university names/emblems remain their respective identifiers, no endorsement or trademark grant",
+      "sha256": "6add84f84ad0539b48c1b564ec3fe3cc4ba6d24b32b80ca522d9564c9dd9f0c1",
+      "bytes": 19606
+    },
+    {
+      "id": 456,
+      "school_name": "温州大学",
+      "school_icon": "456.png",
+      "province_name": "浙江",
+      "national_school_code": "4133010351",
+      "gaokao_ids": [
+        "256"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "filename": "openbadge-456.png",
+      "source_url": "https://raw.githubusercontent.com/lovefc/china_school_badge/master/css/font/xiaohui.ttf",
+      "source_sha256": "634f31d784188321b01e6bfda86c83bd61bd177ee694facdb99b8c362f26f9cb",
+      "name_mapping_source": "https://raw.githubusercontent.com/lovefc/china_school_badge/master/css/fcicon.css",
+      "glyph": "wzu",
+      "codepoint": "e0c5",
+      "license": "Apache-2.0; author lovefc; university names/emblems remain their respective identifiers, no endorsement or trademark grant",
+      "sha256": "c7831194a8821335ac6188c42aa213123abe14450ab89d23fb5cf3572099d14d",
+      "bytes": 23036
+    },
+    {
+      "id": 1036,
+      "school_name": "五邑大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "广东",
+      "national_school_code": "4144011349",
+      "gaokao_ids": [
+        "285"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "filename": "openbadge-1036.png",
+      "source_url": "https://raw.githubusercontent.com/lovefc/china_school_badge/master/css/font/xiaohui.ttf",
+      "source_sha256": "634f31d784188321b01e6bfda86c83bd61bd177ee694facdb99b8c362f26f9cb",
+      "name_mapping_source": "https://raw.githubusercontent.com/lovefc/china_school_badge/master/css/fcicon.css",
+      "glyph": "wyu",
+      "codepoint": "e10c",
+      "license": "Apache-2.0; author lovefc; university names/emblems remain their respective identifiers, no endorsement or trademark grant",
+      "sha256": "ef53f8657fcf2b4c591c18ad84a996eb7e67134b3226f64e147693dda12007eb",
+      "bytes": 18535
+    },
+    {
+      "id": 1043,
+      "school_name": "北京林业大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "北京",
+      "national_school_code": "4111010022",
+      "gaokao_ids": [
+        "43"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "filename": "openbadge-1043.png",
+      "source_url": "https://raw.githubusercontent.com/lovefc/china_school_badge/master/css/font/xiaohui.ttf",
+      "source_sha256": "634f31d784188321b01e6bfda86c83bd61bd177ee694facdb99b8c362f26f9cb",
+      "name_mapping_source": "https://raw.githubusercontent.com/lovefc/china_school_badge/master/css/fcicon.css",
+      "glyph": "bjfu",
+      "codepoint": "e05e",
+      "license": "Apache-2.0; author lovefc; university names/emblems remain their respective identifiers, no endorsement or trademark grant",
+      "sha256": "30d04d2ebf341d57d5e48c9d253608758a693822a4d55dedad591260501c42cf",
+      "bytes": 19852
+    },
+    {
+      "id": 1046,
+      "school_name": "华中师范大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "湖北",
+      "national_school_code": "4142010511",
+      "gaokao_ids": [
+        "420"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "filename": "openbadge-1046.png",
+      "source_url": "https://raw.githubusercontent.com/lovefc/china_school_badge/master/css/font/xiaohui.ttf",
+      "source_sha256": "634f31d784188321b01e6bfda86c83bd61bd177ee694facdb99b8c362f26f9cb",
+      "name_mapping_source": "https://raw.githubusercontent.com/lovefc/china_school_badge/master/css/fcicon.css",
+      "glyph": "ccnu",
+      "codepoint": "e045",
+      "license": "Apache-2.0; author lovefc; university names/emblems remain their respective identifiers, no endorsement or trademark grant",
+      "sha256": "6f7c9458bf549a6f6303a6f94ea04353147457b01a3ffdd29a29522786fe0ac3",
+      "bytes": 19728
+    },
+    {
+      "id": 1069,
+      "school_name": "大连医科大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "辽宁",
+      "national_school_code": "4121010161",
+      "gaokao_ids": [
+        "219"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "filename": "openbadge-1069.png",
+      "source_url": "https://raw.githubusercontent.com/lovefc/china_school_badge/master/css/font/xiaohui.ttf",
+      "source_sha256": "634f31d784188321b01e6bfda86c83bd61bd177ee694facdb99b8c362f26f9cb",
+      "name_mapping_source": "https://raw.githubusercontent.com/lovefc/china_school_badge/master/css/fcicon.css",
+      "glyph": "dmu",
+      "codepoint": "e0b1",
+      "license": "Apache-2.0; author lovefc; university names/emblems remain their respective identifiers, no endorsement or trademark grant",
+      "sha256": "f0a541771b16f99da32a8882c24d145526f7107e8a55447b0675de9aee2be86e",
+      "bytes": 21023
+    },
+    {
+      "id": 1078,
+      "school_name": "安徽师范大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "安徽",
+      "national_school_code": "4134010370",
+      "gaokao_ids": [
+        "314"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "filename": "openbadge-1078.png",
+      "source_url": "https://raw.githubusercontent.com/lovefc/china_school_badge/master/css/font/xiaohui.ttf",
+      "source_sha256": "634f31d784188321b01e6bfda86c83bd61bd177ee694facdb99b8c362f26f9cb",
+      "name_mapping_source": "https://raw.githubusercontent.com/lovefc/china_school_badge/master/css/fcicon.css",
+      "glyph": "ahnu",
+      "codepoint": "e084",
+      "license": "Apache-2.0; author lovefc; university names/emblems remain their respective identifiers, no endorsement or trademark grant",
+      "sha256": "72b77d7549430661895e4c0156d8710f95eddfb3eac91e5e8d90df3cea899632",
+      "bytes": 18786
+    },
+    {
+      "id": 1095,
+      "school_name": "曲阜师范大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "山东",
+      "national_school_code": "4137010446",
+      "gaokao_ids": [
+        "510"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "filename": "openbadge-1095.png",
+      "source_url": "https://raw.githubusercontent.com/lovefc/china_school_badge/master/css/font/xiaohui.ttf",
+      "source_sha256": "634f31d784188321b01e6bfda86c83bd61bd177ee694facdb99b8c362f26f9cb",
+      "name_mapping_source": "https://raw.githubusercontent.com/lovefc/china_school_badge/master/css/fcicon.css",
+      "glyph": "qfnu",
+      "codepoint": "e0a7",
+      "license": "Apache-2.0; author lovefc; university names/emblems remain their respective identifiers, no endorsement or trademark grant",
+      "sha256": "ebce206387e630272d565cd1839b09062efdaa1fd33eff9268a8be8a5eb7158e",
+      "bytes": 22062
+    },
+    {
+      "id": 1122,
+      "school_name": "浙江中医药大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "浙江",
+      "national_school_code": "4133010344",
+      "gaokao_ids": [
+        "250"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "filename": "openbadge-1122.png",
+      "source_url": "https://raw.githubusercontent.com/lovefc/china_school_badge/master/css/font/xiaohui.ttf",
+      "source_sha256": "634f31d784188321b01e6bfda86c83bd61bd177ee694facdb99b8c362f26f9cb",
+      "name_mapping_source": "https://raw.githubusercontent.com/lovefc/china_school_badge/master/css/fcicon.css",
+      "glyph": "zcmu",
+      "codepoint": "e133",
+      "license": "Apache-2.0; author lovefc; university names/emblems remain their respective identifiers, no endorsement or trademark grant",
+      "sha256": "2bfa5cd36f6c9c398f3c621893749c3c4603f34e65d69b67253090376925d1f7",
+      "bytes": 22785
+    },
+    {
+      "id": 1189,
+      "school_name": "首都经济贸易大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "北京",
+      "national_school_code": "4111010038",
+      "gaokao_ids": [
+        "875"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "filename": "openbadge-1189.png",
+      "source_url": "https://raw.githubusercontent.com/lovefc/china_school_badge/master/css/font/xiaohui.ttf",
+      "source_sha256": "634f31d784188321b01e6bfda86c83bd61bd177ee694facdb99b8c362f26f9cb",
+      "name_mapping_source": "https://raw.githubusercontent.com/lovefc/china_school_badge/master/css/fcicon.css",
+      "glyph": "cueb",
+      "codepoint": "e0c3",
+      "license": "Apache-2.0; author lovefc; university names/emblems remain their respective identifiers, no endorsement or trademark grant",
+      "sha256": "eb3d03ef4753356d990e0725cf253137015cd4f7c48cb3b6de7dda42eae6ee89",
+      "bytes": 16332
+    }
+  ],
+  "failures": [
+    {
+      "id": 842,
+      "school_name": "重庆财经学院",
+      "school_icon": "842.png",
+      "province_name": "重庆",
+      "national_school_code": "4150013590",
+      "gaokao_ids": [
+        "1475"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 914,
+      "school_name": "昆明医科大学",
+      "school_icon": "914.png",
+      "province_name": "云南",
+      "national_school_code": "4153010678",
+      "gaokao_ids": [
+        "347"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1024,
+      "school_name": "三亚护理职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "海南",
+      "national_school_code": "4146014893",
+      "gaokao_ids": [
+        "3739"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1025,
+      "school_name": "三亚航空旅游职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "海南",
+      "national_school_code": "4146013931",
+      "gaokao_ids": [
+        "2293"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1026,
+      "school_name": "上海工商职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "上海",
+      "national_school_code": "4131010852",
+      "gaokao_ids": [
+        "685"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1027,
+      "school_name": "上海旅游高等专科学校",
+      "school_icon": "placeholder.svg",
+      "province_name": "上海",
+      "national_school_code": "4131010275",
+      "gaokao_ids": [
+        "2362"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1028,
+      "school_name": "上海邦德职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "上海",
+      "national_school_code": "4131012913",
+      "gaokao_ids": [
+        "662"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1029,
+      "school_name": "上海震旦职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "上海",
+      "national_school_code": "4131012583",
+      "gaokao_ids": [
+        "668"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1030,
+      "school_name": "东华理工大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "江西",
+      "national_school_code": "4136010405",
+      "gaokao_ids": [
+        "176"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1031,
+      "school_name": "中原工学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "河南",
+      "national_school_code": "4141010465",
+      "gaokao_ids": [
+        "481"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1032,
+      "school_name": "中国民用航空飞行学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "四川",
+      "national_school_code": "4151010624",
+      "gaokao_ids": [
+        "267"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1033,
+      "school_name": "临汾职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "山西",
+      "national_school_code": "4114013171",
+      "gaokao_ids": [
+        "1651"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1034,
+      "school_name": "云南医药健康职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "云南",
+      "national_school_code": "4153014649",
+      "gaokao_ids": [
+        "3413"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1035,
+      "school_name": "云南林业职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "云南",
+      "national_school_code": "4153013758",
+      "gaokao_ids": [
+        "2179"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1037,
+      "school_name": "伊春职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "黑龙江",
+      "national_school_code": "4123010872",
+      "gaokao_ids": [
+        "768"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1038,
+      "school_name": "信阳职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "河南",
+      "national_school_code": "4141013784",
+      "gaokao_ids": [
+        "1933"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1039,
+      "school_name": "克拉玛依职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "新疆",
+      "national_school_code": "4165012482",
+      "gaokao_ids": [
+        "2071"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1040,
+      "school_name": "兰州石化职业技术大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "甘肃",
+      "national_school_code": "4162016209",
+      "gaokao_ids": [
+        "1710"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1041,
+      "school_name": "兰州资源环境职业技术大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "甘肃",
+      "national_school_code": "4162016208",
+      "gaokao_ids": [
+        "1720"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1042,
+      "school_name": "兴安职业技术大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "内蒙古",
+      "national_school_code": "4115012443",
+      "gaokao_ids": [
+        "1625"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1044,
+      "school_name": "北京物资学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "北京",
+      "national_school_code": "4111010037",
+      "gaokao_ids": [
+        "586"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1045,
+      "school_name": "北华航天工业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "河北",
+      "national_school_code": "4113011629",
+      "gaokao_ids": [
+        "687"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1047,
+      "school_name": "南京机电职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "江苏",
+      "national_school_code": "4132014056",
+      "gaokao_ids": [
+        "2220"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1048,
+      "school_name": "南京铁道职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "江苏",
+      "national_school_code": "4132013106",
+      "gaokao_ids": [
+        "1141"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1049,
+      "school_name": "南昌医学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "江西",
+      "national_school_code": "4136013437",
+      "gaokao_ids": [
+        "2434"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1050,
+      "school_name": "南昌工学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "江西",
+      "national_school_code": "4136013421",
+      "gaokao_ids": [
+        "2843"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1051,
+      "school_name": "南昌航空大学科技学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "江西",
+      "national_school_code": "4136013433",
+      "gaokao_ids": [
+        "2433"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1052,
+      "school_name": "厦门城市职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "福建",
+      "national_school_code": "4135013973",
+      "gaokao_ids": [
+        "1881"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1053,
+      "school_name": "厦门大学嘉庚学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "福建",
+      "national_school_code": "4135013469",
+      "gaokao_ids": [
+        "1888"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1054,
+      "school_name": "可克达拉职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "新疆",
+      "national_school_code": "4165014826",
+      "gaokao_ids": [
+        "3640"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1055,
+      "school_name": "右江民族医学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "广西",
+      "national_school_code": "4145010599",
+      "gaokao_ids": [
+        "1033"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1056,
+      "school_name": "呼和浩特职业技术大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "内蒙古",
+      "national_school_code": "4115012670",
+      "gaokao_ids": [
+        "1626"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1057,
+      "school_name": "和田职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "新疆",
+      "national_school_code": "4165014652",
+      "gaokao_ids": [
+        "3454"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1058,
+      "school_name": "哈尔滨幼儿师范高等专科学校",
+      "school_icon": "placeholder.svg",
+      "province_name": "黑龙江",
+      "national_school_code": "4123014425",
+      "gaokao_ids": [
+        "3052"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1059,
+      "school_name": "唐山幼儿师范高等专科学校",
+      "school_icon": "placeholder.svg",
+      "province_name": "河北",
+      "national_school_code": "4113014586",
+      "gaokao_ids": [
+        "3334"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1060,
+      "school_name": "商丘工学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "河南",
+      "national_school_code": "4141013500",
+      "gaokao_ids": [
+        "1161"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1061,
+      "school_name": "喀什职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "新疆",
+      "national_school_code": "4165014677",
+      "gaokao_ids": [
+        "3438"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1062,
+      "school_name": "四川华新现代职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "四川",
+      "national_school_code": "4151014005",
+      "gaokao_ids": [
+        "2091"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1063,
+      "school_name": "四川国际标榜职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "四川",
+      "national_school_code": "4151012964",
+      "gaokao_ids": [
+        "781"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1064,
+      "school_name": "四川工程职业技术大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "四川",
+      "national_school_code": "4151012763",
+      "gaokao_ids": [
+        "795"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1065,
+      "school_name": "四川旅游学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "四川",
+      "national_school_code": "4151011552",
+      "gaokao_ids": [
+        "782"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1066,
+      "school_name": "四川电力职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "四川",
+      "national_school_code": "4151012065",
+      "gaokao_ids": [
+        "779"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1067,
+      "school_name": "四川西南航空职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "四川",
+      "national_school_code": "4151014515",
+      "gaokao_ids": [
+        "3200"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1068,
+      "school_name": "大兴安岭职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "黑龙江",
+      "national_school_code": "4123012908",
+      "gaokao_ids": [
+        "709"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1070,
+      "school_name": "大连职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "辽宁",
+      "national_school_code": "4121010845",
+      "gaokao_ids": [
+        "1678"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1071,
+      "school_name": "天水师范大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "甘肃",
+      "national_school_code": "4162010739",
+      "gaokao_ids": [
+        "1095"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1072,
+      "school_name": "天津医科大学临床医学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "天津",
+      "national_school_code": "4112013661",
+      "gaokao_ids": [
+        "2299"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1073,
+      "school_name": "威海职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "山东",
+      "national_school_code": "4137012326",
+      "gaokao_ids": [
+        "2099"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1074,
+      "school_name": "宁夏师范大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "宁夏",
+      "national_school_code": "4164010753",
+      "gaokao_ids": [
+        "1241"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1075,
+      "school_name": "宁夏职业技术大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "宁夏",
+      "national_school_code": "4164013086",
+      "gaokao_ids": [
+        "2283"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1076,
+      "school_name": "安康学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "陕西",
+      "national_school_code": "4161011397",
+      "gaokao_ids": [
+        "1263"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1077,
+      "school_name": "安徽中医药高等专科学校",
+      "school_icon": "placeholder.svg",
+      "province_name": "安徽",
+      "national_school_code": "4134012924",
+      "gaokao_ids": [
+        "1802"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1079,
+      "school_name": "安阳职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "河南",
+      "national_school_code": "4141014243",
+      "gaokao_ids": [
+        "2445"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1080,
+      "school_name": "宜春职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "江西",
+      "national_school_code": "4136013424",
+      "gaokao_ids": [
+        "908"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1081,
+      "school_name": "山东政法学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "山东",
+      "national_school_code": "4137014100",
+      "gaokao_ids": [
+        "1279"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1082,
+      "school_name": "山东石油化工学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "山东",
+      "national_school_code": "4137013386",
+      "gaokao_ids": [
+        "2132"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1083,
+      "school_name": "山西工程技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "山西",
+      "national_school_code": "4114014527",
+      "gaokao_ids": [
+        "1650"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1084,
+      "school_name": "川北医学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "四川",
+      "national_school_code": "4151010634",
+      "gaokao_ids": [
+        "276"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1085,
+      "school_name": "广州民航职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "广东",
+      "national_school_code": "4144012040",
+      "gaokao_ids": [
+        "635"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1086,
+      "school_name": "广州铁路职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "广东",
+      "national_school_code": "4144013943",
+      "gaokao_ids": [
+        "638"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1087,
+      "school_name": "广西中医药大学赛恩斯新医药学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "广西",
+      "national_school_code": "4145013643",
+      "gaokao_ids": [
+        "2372"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1088,
+      "school_name": "忻州师范学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "山西",
+      "national_school_code": "4114010124",
+      "gaokao_ids": [
+        "280"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1089,
+      "school_name": "成都银杏酒店管理学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "四川",
+      "national_school_code": "4151013670",
+      "gaokao_ids": [
+        "2495"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1090,
+      "school_name": "抚州医药学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "江西",
+      "national_school_code": "4136013775",
+      "gaokao_ids": [
+        "870"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1091,
+      "school_name": "新乡工程学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "河南",
+      "national_school_code": "4141013506",
+      "gaokao_ids": [
+        "2449"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1092,
+      "school_name": "新疆农业职业技术大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "新疆",
+      "national_school_code": "4165010995",
+      "gaokao_ids": [
+        "1333"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1093,
+      "school_name": "新疆和田学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "新疆",
+      "national_school_code": "4165010765",
+      "gaokao_ids": [
+        "3705"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1094,
+      "school_name": "昆明医科大学海源学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "云南",
+      "national_school_code": "4153013332",
+      "gaokao_ids": [
+        "1277"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1096,
+      "school_name": "曲靖健康医学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "云南",
+      "national_school_code": "4153014012",
+      "gaokao_ids": [
+        "2161"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1097,
+      "school_name": "枣庄职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "山东",
+      "national_school_code": "4137014196",
+      "gaokao_ids": [
+        "2510"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1098,
+      "school_name": "株洲科技职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "湖南",
+      "national_school_code": "4143014903",
+      "gaokao_ids": [
+        "3757"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1099,
+      "school_name": "桂林医科大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "广西",
+      "national_school_code": "4145010601",
+      "gaokao_ids": [
+        "538"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1100,
+      "school_name": "桂林师范学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "广西",
+      "national_school_code": "4145011671",
+      "gaokao_ids": [
+        "1730"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1101,
+      "school_name": "桂林旅游学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "广西",
+      "national_school_code": "4145011837",
+      "gaokao_ids": [
+        "1732"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1102,
+      "school_name": "楚雄医药高等专科学校",
+      "school_icon": "placeholder.svg",
+      "province_name": "云南",
+      "national_school_code": "4153014013",
+      "gaokao_ids": [
+        "1399"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1103,
+      "school_name": "武汉华夏理工学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "湖北",
+      "national_school_code": "4142013666",
+      "gaokao_ids": [
+        "1099"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1104,
+      "school_name": "武汉工商学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "湖北",
+      "national_school_code": "4142013242",
+      "gaokao_ids": [
+        "1964"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1105,
+      "school_name": "武汉工程大学邮电与信息工程学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "湖北",
+      "national_school_code": "4142013239",
+      "gaokao_ids": [
+        "1968"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1106,
+      "school_name": "武汉民政职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "湖北",
+      "national_school_code": "4142013796",
+      "gaokao_ids": [
+        "915"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1107,
+      "school_name": "武汉生物工程学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "湖北",
+      "national_school_code": "4142012362",
+      "gaokao_ids": [
+        "1975"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1108,
+      "school_name": "毕节职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "贵州",
+      "national_school_code": "4152014198",
+      "gaokao_ids": [
+        "2568"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1109,
+      "school_name": "汉江师范学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "湖北",
+      "national_school_code": "4142010518",
+      "gaokao_ids": [
+        "817"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1110,
+      "school_name": "江苏城市职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "江苏",
+      "national_school_code": "4132014000",
+      "gaokao_ids": [
+        "1543"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1111,
+      "school_name": "江苏电子信息职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "江苏",
+      "national_school_code": "4132012805",
+      "gaokao_ids": [
+        "2210"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1112,
+      "school_name": "江西医学高等专科学校",
+      "school_icon": "placeholder.svg",
+      "province_name": "江西",
+      "national_school_code": "4136010888",
+      "gaokao_ids": [
+        "2891"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1113,
+      "school_name": "江西应用技术职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "江西",
+      "national_school_code": "4136012942",
+      "gaokao_ids": [
+        "948"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1114,
+      "school_name": "江西机电职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "江西",
+      "national_school_code": "4136012976",
+      "gaokao_ids": [
+        "943"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1115,
+      "school_name": "江西水利电力大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "江西",
+      "national_school_code": "4136011319",
+      "gaokao_ids": [
+        "867"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1116,
+      "school_name": "江西科技学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "江西",
+      "national_school_code": "4136010846",
+      "gaokao_ids": [
+        "869"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1117,
+      "school_name": "江西航空职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "江西",
+      "national_school_code": "4136013871",
+      "gaokao_ids": [
+        "953"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1118,
+      "school_name": "河北交通职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "河北",
+      "national_school_code": "4113013071",
+      "gaokao_ids": [
+        "729"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1119,
+      "school_name": "河北化工医药职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "河北",
+      "national_school_code": "4113013072",
+      "gaokao_ids": [
+        "693"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1120,
+      "school_name": "河北环境工程学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "河北",
+      "national_school_code": "4213051721",
+      "gaokao_ids": [
+        "2855"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1121,
+      "school_name": "河北轨道运输职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "河北",
+      "national_school_code": "4113014396",
+      "gaokao_ids": [
+        "2858"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1123,
+      "school_name": "浙江商业职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "浙江",
+      "national_school_code": "4133012865",
+      "gaokao_ids": [
+        "1341"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1124,
+      "school_name": "浙江建设职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "浙江",
+      "national_school_code": "4133012862",
+      "gaokao_ids": [
+        "1349"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1125,
+      "school_name": "浙江机电职业技术大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "浙江",
+      "national_school_code": "4133012861",
+      "gaokao_ids": [
+        "1355"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1126,
+      "school_name": "浙江科技大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "浙江",
+      "national_school_code": "4133011057",
+      "gaokao_ids": [
+        "246"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1127,
+      "school_name": "浙江经贸职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "浙江",
+      "national_school_code": "4133012864",
+      "gaokao_ids": [
+        "1350"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1128,
+      "school_name": "浙江警官职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "浙江",
+      "national_school_code": "4133012869",
+      "gaokao_ids": [
+        "1778"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1129,
+      "school_name": "海南医科大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "海南",
+      "national_school_code": "4146011810",
+      "gaokao_ids": [
+        "512"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1130,
+      "school_name": "海南外国语职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "海南",
+      "national_school_code": "4146013577",
+      "gaokao_ids": [
+        "2291"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1131,
+      "school_name": "海南比勒费尔德应用科学大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "海南",
+      "national_school_code": "4146014829",
+      "gaokao_ids": [
+        "3645"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1132,
+      "school_name": "海南科技职业大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "海南",
+      "national_school_code": "4146014172",
+      "gaokao_ids": [
+        "1432"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1133,
+      "school_name": "深圳技术大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "广东",
+      "national_school_code": "4144014655",
+      "gaokao_ids": [
+        "3281"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1134,
+      "school_name": "渤海船舶职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "辽宁",
+      "national_school_code": "4121012931",
+      "gaokao_ids": [
+        "1693"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1135,
+      "school_name": "渭南师范学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "陕西",
+      "national_school_code": "4161010723",
+      "gaokao_ids": [
+        "368"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1136,
+      "school_name": "湖北职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "湖北",
+      "national_school_code": "4142012051",
+      "gaokao_ids": [
+        "810"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1137,
+      "school_name": "湖南汽车工程职业大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "湖南",
+      "national_school_code": "4143013937",
+      "gaokao_ids": [
+        "2030"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1138,
+      "school_name": "湖南科技学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "湖南",
+      "national_school_code": "4143010551",
+      "gaokao_ids": [
+        "409"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1139,
+      "school_name": "滇池学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "云南",
+      "national_school_code": "4153013326",
+      "gaokao_ids": [
+        "2523"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1140,
+      "school_name": "漳州职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "福建",
+      "national_school_code": "4135011314",
+      "gaokao_ids": [
+        "1865"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1141,
+      "school_name": "牡丹江医科大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "黑龙江",
+      "national_school_code": "4123010229",
+      "gaokao_ids": [
+        "453"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1142,
+      "school_name": "盘锦职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "辽宁",
+      "national_school_code": "4121012063",
+      "gaokao_ids": [
+        "1682"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1143,
+      "school_name": "石家庄人民医学高等专科学校",
+      "school_icon": "placeholder.svg",
+      "province_name": "河北",
+      "national_school_code": "4113014158",
+      "gaokao_ids": [
+        "2309"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1144,
+      "school_name": "石家庄医学高等专科学校",
+      "school_icon": "placeholder.svg",
+      "province_name": "河北",
+      "national_school_code": "4113014018",
+      "gaokao_ids": [
+        "1445"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1145,
+      "school_name": "石家庄幼儿师范高等专科学校",
+      "school_icon": "placeholder.svg",
+      "province_name": "河北",
+      "national_school_code": "4113014328",
+      "gaokao_ids": [
+        "2857"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1146,
+      "school_name": "福州墨尔本理工职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "福建",
+      "national_school_code": "4135016411",
+      "gaokao_ids": [
+        "3259"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1147,
+      "school_name": "福建卫生职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "福建",
+      "national_school_code": "4135012633",
+      "gaokao_ids": [
+        "1873"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1148,
+      "school_name": "福建福耀科技大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "福建",
+      "national_school_code": "4135014896",
+      "gaokao_ids": [
+        "3746"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1149,
+      "school_name": "绥化学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "黑龙江",
+      "national_school_code": "4123010236",
+      "gaokao_ids": [
+        "1063"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1150,
+      "school_name": "肇庆医学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "广东",
+      "national_school_code": "4144013810",
+      "gaokao_ids": [
+        "968"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1151,
+      "school_name": "苏州工学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "江苏",
+      "national_school_code": "4132010333",
+      "gaokao_ids": [
+        "1182"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1152,
+      "school_name": "苏州百年职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "江苏",
+      "national_school_code": "4132013962",
+      "gaokao_ids": [
+        "1097"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1153,
+      "school_name": "苏州科技大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "江苏",
+      "national_school_code": "4132010332",
+      "gaokao_ids": [
+        "163"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1154,
+      "school_name": "西南财经大学天府学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "四川",
+      "national_school_code": "4151014037",
+      "gaokao_ids": [
+        "2502"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1155,
+      "school_name": "西安信息职业大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "陕西",
+      "national_school_code": "4161014030",
+      "gaokao_ids": [
+        "2259"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1156,
+      "school_name": "西安医学高等专科学校",
+      "school_icon": "placeholder.svg",
+      "province_name": "陕西",
+      "national_school_code": "4161014222",
+      "gaokao_ids": [
+        "2565"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1157,
+      "school_name": "西安城市建设职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "陕西",
+      "national_school_code": "4161013124",
+      "gaokao_ids": [
+        "2263"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1158,
+      "school_name": "西安明德理工学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "陕西",
+      "national_school_code": "4161013894",
+      "gaokao_ids": [
+        "2562"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1159,
+      "school_name": "西安汽车职业大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "陕西",
+      "national_school_code": "4161013738",
+      "gaokao_ids": [
+        "2257"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1160,
+      "school_name": "西藏职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "西藏",
+      "national_school_code": "4154014085",
+      "gaokao_ids": [
+        "1918"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1161,
+      "school_name": "豫北医学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "河南",
+      "national_school_code": "4141013505",
+      "gaokao_ids": [
+        "1941"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1162,
+      "school_name": "贵阳职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "贵州",
+      "national_school_code": "4152014129",
+      "gaokao_ids": [
+        "1590"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1163,
+      "school_name": "赣南卫生健康职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "江西",
+      "national_school_code": "4136014569",
+      "gaokao_ids": [
+        "3358"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1164,
+      "school_name": "赤峰应用技术职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "内蒙古",
+      "national_school_code": "4115014699",
+      "gaokao_ids": [
+        "3499"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1165,
+      "school_name": "辽宁中医药大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "辽宁",
+      "national_school_code": "4121010162",
+      "gaokao_ids": [
+        "205"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1166,
+      "school_name": "辽宁民族师范高等专科学校",
+      "school_icon": "placeholder.svg",
+      "province_name": "辽宁",
+      "national_school_code": "4121014464",
+      "gaokao_ids": [
+        "3228"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1167,
+      "school_name": "辽宁生态工程职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "辽宁",
+      "national_school_code": "4121012593",
+      "gaokao_ids": [
+        "3416"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1168,
+      "school_name": "辽宁铁道职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "辽宁",
+      "national_school_code": "4121014188",
+      "gaokao_ids": [
+        "2333"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1169,
+      "school_name": "连云港师范学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "江苏",
+      "national_school_code": "4132011585",
+      "gaokao_ids": [
+        "1542"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1170,
+      "school_name": "连云港职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "江苏",
+      "national_school_code": "4132011050",
+      "gaokao_ids": [
+        "2203"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1171,
+      "school_name": "郑州工程技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "河南",
+      "national_school_code": "4141011068",
+      "gaokao_ids": [
+        "1922"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1172,
+      "school_name": "郑州旅游职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "河南",
+      "national_school_code": "4141013791",
+      "gaokao_ids": [
+        "1334"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1173,
+      "school_name": "郑州智能科技职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "河南",
+      "national_school_code": "4141014797",
+      "gaokao_ids": [
+        "3671"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1174,
+      "school_name": "重庆医药高等专科学校",
+      "school_icon": "placeholder.svg",
+      "province_name": "重庆",
+      "national_school_code": "4150014009",
+      "gaokao_ids": [
+        "1491"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1175,
+      "school_name": "重庆建筑科技职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "重庆",
+      "national_school_code": "4150012820",
+      "gaokao_ids": [
+        "2081"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1176,
+      "school_name": "重庆护理职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "重庆",
+      "national_school_code": "4150014576",
+      "gaokao_ids": [
+        "3310"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1177,
+      "school_name": "重庆财经职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "重庆",
+      "national_school_code": "4150014128",
+      "gaokao_ids": [
+        "1483"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1178,
+      "school_name": "重庆轻工职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "重庆",
+      "national_school_code": "4150014368",
+      "gaokao_ids": [
+        "2916"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1179,
+      "school_name": "钦州幼儿师范高等专科学校",
+      "school_icon": "placeholder.svg",
+      "province_name": "广西",
+      "national_school_code": "4145014693",
+      "gaokao_ids": [
+        "3493"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1180,
+      "school_name": "铜仁职业技术大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "贵州",
+      "national_school_code": "4152013055",
+      "gaokao_ids": [
+        "1565"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1181,
+      "school_name": "镇江市高等专科学校",
+      "school_icon": "placeholder.svg",
+      "province_name": "江苏",
+      "national_school_code": "4132011051",
+      "gaokao_ids": [
+        "2201"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1182,
+      "school_name": "长春健康职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "吉林",
+      "national_school_code": "4122014603",
+      "gaokao_ids": [
+        "3260"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1183,
+      "school_name": "长春职业技术大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "吉林",
+      "national_school_code": "4122013161",
+      "gaokao_ids": [
+        "1616"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1184,
+      "school_name": "长春金融高等专科学校",
+      "school_icon": "placeholder.svg",
+      "province_name": "吉林",
+      "national_school_code": "4122011440",
+      "gaokao_ids": [
+        "1605"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1185,
+      "school_name": "长沙文创艺术职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "湖南",
+      "national_school_code": "4143014817",
+      "gaokao_ids": [
+        "3647"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1186,
+      "school_name": "长沙民政职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "湖南",
+      "national_school_code": "4143010827",
+      "gaokao_ids": [
+        "1992"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1187,
+      "school_name": "陕西学前师范学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "陕西",
+      "national_school_code": "4161014390",
+      "gaokao_ids": [
+        "2815"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1188,
+      "school_name": "集美大学诚毅学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "福建",
+      "national_school_code": "4135013471",
+      "gaokao_ids": [
+        "1214"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1190,
+      "school_name": "香港中文大学（深圳）",
+      "school_icon": "placeholder.svg",
+      "province_name": "广东",
+      "national_school_code": "4144016407",
+      "gaokao_ids": [
+        "3202"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1191,
+      "school_name": "香港城市大学（东莞）",
+      "school_icon": "placeholder.svg",
+      "province_name": "广东",
+      "national_school_code": "4144014851",
+      "gaokao_ids": [
+        "3687"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1192,
+      "school_name": "鹤壁职业技术学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "河南",
+      "national_school_code": "4141012793",
+      "gaokao_ids": [
+        "1187"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1193,
+      "school_name": "黎明职业大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "福建",
+      "national_school_code": "4135011317",
+      "gaokao_ids": [
+        "1506"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1194,
+      "school_name": "黑河学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "黑龙江",
+      "national_school_code": "4123013744",
+      "gaokao_ids": [
+        "1045"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1195,
+      "school_name": "黑龙江中医药大学",
+      "school_icon": "placeholder.svg",
+      "province_name": "黑龙江",
+      "national_school_code": "4123010228",
+      "gaokao_ids": [
+        "441"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    },
+    {
+      "id": 1196,
+      "school_name": "黑龙江农垦职业学院",
+      "school_icon": "placeholder.svg",
+      "province_name": "黑龙江",
+      "national_school_code": "4123012727",
+      "gaokao_ids": [
+        "737"
+      ],
+      "directory_source": "https://static-data.gaokao.cn/www/2.0/school/list_v2.json?a=www.gaokao.cn",
+      "reason": "no exact-name glyph in reviewed licensed collection; gaokao image reproduction permission unconfirmed"
+    }
+  ]
+}

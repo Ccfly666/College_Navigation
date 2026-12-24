@@ -1,0 +1,53 @@
+# Build output
+target/
+out/
+spark-warehouse/
+*.iml
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Runtime / local-only resources
+runtime/
+archive/
+reports/
+*.log
+*.log.*
+*.tmp
+*.pid
+
+# Private configuration and secrets
+.env
+.env.local
+local.properties
+ai-api-key.txt
+jwt-secret.key
+**/local.properties
+**/ai-api-key.txt
+**/jwt-secret.key
+
+# Local databases / backups / dumps
+database/backup/
+*.sql.gz
+*.sql.dump
+
+# Python
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+venv/
+.venv/
+
+# Large downloaded / generated data (kept locally, not in Git)
+data/models/
+data/gaokao/raw/
+data/school-logos/official-20261211/candidates/
+data/agent_knowledge/embedding-index.npz
+
+# Process documents: only README stays tracked
+*.md
+!README.md
+docs/

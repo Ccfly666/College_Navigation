@@ -1,0 +1,83 @@
+spring:
+  config:
+    import: optional:file:${college.home:${user.dir}}/runtime/config/local.properties
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/college_navigation}
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${DB_PASSWORD:}
+  redis:
+    host: ${REDIS_HOST:127.0.0.1}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD:}
+    connect-timeout: 250ms
+    timeout: 250ms
+  rabbitmq:
+    host: ${RABBIT_HOST:127.0.0.1}
+    port: ${RABBIT_PORT:5672}
+    username: ${RABBIT_USER:college}
+    password: ${RABBIT_PASSWORD:college-local-dev}
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+    connection-timeout: 2s
+    listener:
+      simple:
+        default-requeue-rejected: false
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
+
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+    map-underscore-to-camel-case: true
+
+pagehelper:
+  helper-dialect: mysql
+  reasonable: true
+  support-methods-arguments: false
+
+backend:
+  cache:
+    enabled: ${CACHE_ENABLED:true}
+  rabbit:
+    enabled: ${RABBIT_ENABLED:false}
+  order:
+    timeout-seconds: ${ORDER_TIMEOUT_SECONDS:900}
+  jobs:
+    enabled: ${BACKEND_JOBS_ENABLED:true}
+    expire:
+      enabled: ${ORDER_EXPIRATION_SCAN_ENABLED:true}
+  jwt:
+    secret: ${JWT_SECRET:}
+    secret-file: ${JWT_SECRET_FILE:${college.home:${user.dir}}/runtime/config/jwt-secret.key}
+    ttl-seconds: ${JWT_TTL_SECONDS:7200}
+  ai:
+    endpoint: ${AI_API_URL:https://open.bigmodel.cn/api/paas/v4/chat/completions}
+    model: ${AI_MODEL:glm-4-flash-250414}
+    api-key: ${AI_API_KEY:}
+    api-key-file: ${AI_API_KEY_FILE:${college.home:${user.dir}}/runtime/config/ai-api-key.txt}
+    connect-timeout-ms: ${AI_CONNECT_TIMEOUT_MS:5000}
+    read-timeout-ms: ${AI_READ_TIMEOUT_MS:45000}
+    max-tokens: ${AI_MAX_TOKENS:1024}
+    history-turns: ${AI_HISTORY_TURNS:6}
+    max-concurrent: ${AI_MAX_CONCURRENT:1}
+    disable-thinking: ${AI_DISABLE_THINKING:false}
+    core-threads: ${AI_CORE_THREADS:2}
+    max-threads: ${AI_MAX_THREADS:4}
+    queue-capacity: ${AI_QUEUE_CAPACITY:16}
+    keep-alive-seconds: ${AI_KEEP_ALIVE_SECONDS:60}
+    rate-limit: ${AI_RATE_LIMIT:5}
+    rate-window-ms: ${AI_RATE_WINDOW_MS:60000}
+  agent:
+    embedding-dir: ${BGE_MODEL_DIR:${college.home:${user.dir}}/data/models/bge-small-zh-v1.5}
+
+logging:
+  file:
+    name: ${COLLEGE_LOG_FILE:${college.home:${user.dir}}/runtime/logs/application.log}

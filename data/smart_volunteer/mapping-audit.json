@@ -1,0 +1,37 @@
+{
+  "database": "college_navigation",
+  "mappingVersion": "catalog-2025-rule-v1",
+  "classified": 899,
+  "total": 918,
+  "unmapped": [
+    "边防军人子女预科班",
+    "少数民族预科班",
+    "工科试验班",
+    "民族预科班",
+    "人文科学试验班",
+    "文科试验班类",
+    "法学试验班",
+    "医学试验班",
+    "理科试验班",
+    "预科班",
+    "口腔卫生保健",
+    "边防军人子女预科",
+    "少数民族预科",
+    "本科预科班",
+    "免费少数民族预科班",
+    "业财数据应用与管理",
+    "工科试验班类",
+    "社会科学试验班",
+    "经济管理试验班"
+  ],
+  "sources": [
+    {
+      "url": "https://www.moe.gov.cn/srcsite/A08/moe_1034/s4930/202504/W020250422312780837078.pdf",
+      "sha256": "d5cf24154bc6f48f1ea9683e959aa4e292837b2610889171ee157851a443c736"
+    },
+    {
+      "url": "https://rcjlzx.hrss.zhumadian.gov.cn/upload/20250221111318291.pdf",
+      "sha256": "3472aee5af9ca38ca5b239475cb65dbe3a04cfae2261806b6035b5f0ac72fd4e"
+    }
+  ]
+}

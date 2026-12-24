@@ -1,0 +1,87 @@
+{
+  "verifiedAt": "2026-12-10",
+  "note": "人工核验的官方资讯快照，并非实时新闻。部分报名或考试时间已过，请以原文及最新官方通知为准。",
+  "items": [
+    {
+      "title": "北京市2027年普通高等学校招生艺术类专业统一考试考试须知",
+      "publisher": "北京教育考试院",
+      "publishedAt": "2026-11-23",
+      "url": "https://www.bjeea.cn/html/gkgz/tzgg/2026/1122/88503.html",
+      "category": "艺考",
+      "summary": "汇集各艺术统考类别的考试须知，参加考试前请核对对应类别的要求。",
+      "featured": true
+    },
+    {
+      "title": "自治区2027年普通高校招生艺术类专业统一考试考前温馨提示",
+      "publisher": "新疆维吾尔自治区教育厅（来源：自治区考试院）",
+      "publishedAt": "2026-11-24",
+      "url": "https://jyt.xinjiang.gov.cn/edu/jiaoyudt/202611/09784ebd0881471d9fc84a499da3b614.shtml",
+      "category": "艺考",
+      "summary": "提示考生备齐证件，提前熟悉安检、出行和各类别考试安排。",
+      "featured": true
+    },
+    {
+      "title": "上海市2027年普通高校招生艺术类专业统考准考证网上下载即将开始",
+      "publisher": "上海市教育考试院",
+      "publishedAt": "2026-11-11",
+      "url": "https://www.shmeea.edu.cn/page/08000/20261111/20658.html",
+      "category": "艺考",
+      "summary": "按艺术统考类别公布准考证下载时段，并说明入场证件和打印要求。",
+      "featured": true
+    },
+    {
+      "title": "深圳市2027年高考报名手册",
+      "publisher": "深圳市教育局（深圳市招生考试办公室）",
+      "publishedAt": "2026-10-26",
+      "url": "https://szeb.sz.gov.cn/home/jyfw/ksfw/zkgg/content/post_13040161.html",
+      "category": "报名",
+      "summary": "整理广东高考报名条件、办理流程和常见问题；相关政策调整以最新通知为准。",
+      "featured": true
+    },
+    {
+      "title": "北京市2027年高考报名相关问题解答",
+      "publisher": "北京市人民政府门户网站（来源：首都招考）",
+      "publishedAt": "2026-10-23",
+      "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202610/t20261023_4916502.html",
+      "category": "报名",
+      "summary": "解答报名程序、考试类型、选考科目和资格确认等问题。",
+      "featured": false
+    },
+    {
+      "title": "2027年北京高考报名，10月25日开始！",
+      "publisher": "北京市人民政府门户网站",
+      "publishedAt": "2026-10-19",
+      "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202610/t20261019_4910355.html",
+      "category": "报名",
+      "summary": "介绍2027年北京高考报名环节及相关考试安排；报名时段已过，请按原文日期查阅。",
+      "featured": false
+    },
+    {
+      "title": "上海市教育考试院关于印发《2027年上海市普通高校考试招生报名实施办法》的通知（沪教考院高招〔2026〕21号）",
+      "publisher": "上海市教育考试院",
+      "publishedAt": "2026-10-16",
+      "url": "https://www.shmeea.edu.cn/page/02500/20261016/20622.html",
+      "category": "招生政策",
+      "summary": "说明报名资格、信息确认、分段缴费及后续补报名安排。",
+      "featured": false
+    },
+    {
+      "title": "福建省教育厅关于做好2027年普通高校招生艺术类专业省级统一考试工作的通知",
+      "publisher": "福建省教育厅",
+      "publishedAt": "2026-10-15",
+      "url": "https://jyt.fj.gov.cn/xxgk/zywj/202610/t20261015_7225546.htm",
+      "category": "艺考",
+      "summary": "公布考试类别、组织形式与成绩查询安排，考生应按对应类别要求参加考试。",
+      "featured": false
+    },
+    {
+      "title": "我省2027年普通高考网上报名下月启动",
+      "publisher": "芜湖市人民政府（来源：芜湖新闻网）",
+      "publishedAt": "2026-09-16",
+      "url": "https://www.wuhu.gov.cn/xwzx/zwyw/41323612.html",
+      "category": "报名",
+      "summary": "介绍安徽报名对象与资格要求；加分及优先录取材料按原文规定提交。",
+      "featured": false
+    }
+  ]
+}

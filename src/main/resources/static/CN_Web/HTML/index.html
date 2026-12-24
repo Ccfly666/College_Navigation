@@ -1,0 +1,881 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>智报未来 · 高考志愿导航</title><link rel="icon" href="../img/index_logo.png"><link rel="stylesheet" href="../CSS/platform-v2.css"><script src="../JS/alert.js"></script><script src="../JS/axios-0.18.0.js"></script><script src="../JS/auth.js"></script><script src="../JS/vue.js"></script><script src="../JS/v2-lucide.js"></script><script src="../JS/v2-icons.js"></script><script src="../JS/echarts.min.js"></script><script src="../JS/china.js"></script><script src="../JS/v2-art.js"></script><script src="../JS/v2-campus.js"></script><script src="../JS/v2-charts.js"></script><script src="../JS/v2-ability-info.js"></script><script src="../JS/smart-volunteer-view.js"></script><script src="../JS/smart-volunteer.js"></script><link rel="stylesheet" href="../CSS/smart-volunteer.css"><link rel="stylesheet" href="../CSS/volunteer-agent.css"><script src="../JS/volunteer-agent-view.js"></script><script src="../JS/volunteer-agent.js"></script><script src="../JS/platform-v2.js"></script></head><body><div id="vue_data" v-cloak @click="pop=''">
+<header class="top" >
+ <button class="mobile icon" @click="menuOpen=!menuOpen"><ico n="Menu"></ico></button>
+ <button class="brand" @click="go('home')"><img src="../img/index_logo.png">智报未来</button>
+ <div class="row tools">
+ <button class="balance" @click="visit('recharge.html')"><ico n="Wallet"></ico>¥ {{Number(money || 0).toFixed(2)}}</button>
+ <button class="icon" v-for="(n,i) in ['CirclePlus','ShoppingCart','Bell']" :title="['充值','购物车','通知'][i]" :class="{dot:i==2&&!notificationsOpen}" @click="openTool(i)"><ico :n="n"></ico></button>
+ <i></i><button v-if="!username" class="primary login" @click="visit('Login.html')">登录 / 注册</button>
+ <button v-else @click.stop="pop=pop?'':'profile'"><b class="avatar">{{username[0]}}</b>{{username}}<ico n="ChevronDown"></ico></button>
+ <div v-if="pop=='profile'" class="popover"><button @click="visit('userindex.html')">个人主页</button><button @click="visit('orders.html')">我的订单</button><button @click="logout">退出登录</button></div></div>
+</header>
+<div v-if="menuOpen" class="veil" @click="menuOpen=false"></div>
+<aside id="nav_left" aria-label="主导航" :class="{show:menuOpen}"><nav><button v-for="(n,k) in nav" :class="{active:current==k}" @click="go(k)"><ico :n="n[0]"></ico><span class="nav-label">{{n[1]}}</span><span v-if="['vol','smart','quiz','ai'].includes(k)" class="nav-star" aria-hidden="true" title="重点功能">★</span></button></nav>
+<div class="foot"><button @click="go('news')" :class="{active:page=='news'}"><ico n="Newspaper"></ico>官方资讯</button><button v-if="identify==='管理员'" @click="visit('admin.html')" :class="{active:page=='admin'}"><ico n="PanelsTopLeft"></ico>后台统计</button></div></aside>
+<main id="main" :class="{fit:['home','maj','quiz','question','ai','talk','team'].includes(page)}" @click="menuOpen=false"><div class="wrap" v-if="uiLoaded" :key="page" :class="'page-'+page"><template v-if="page=='home'">
+ <div class="homeGrid">
+ <div class="bento">
+ <button v-for="t in tiles" :class="'tile '+t[0]" @click="go(t[0])">
+  <span class="art" v-html="art[t[3]]"></span><strong v-if="t[0]=='quiz'">个性化<span>志愿测评</span></strong><strong v-else>{{t[1]}}</strong><span class="desc">{{t[2]}}</span>
+  <span v-if="t[0]=='quiz'" class="cta">开始测评 <ico n="ArrowRight"></ico></span><ico v-else class="out" n="ArrowUpRight"></ico>
+ </button></div>
+ <section class="card calendar">
+ <div class="between"><h3><ico n="AlarmClock"></ico>高考倒计时</h3><span class="label">{{year}} 届</span></div>
+ <div class="digits"><span v-for="d in days">{{d}}</span>天</div>
+ <div class="lines"></div><h3>快速查分 <small>2025 · 本科批</small></h3>
+ <div class="row lookup"><select v-model="quickProv" aria-label="选择省份"><option v-for="n in Object.keys(volunteerPolicy ? volunteerPolicy.firstExamYears : {})">{{n}}</option></select><button class="link" @click="showLine">更多分数线 <ico n="ChevronRight"></ico></button></div>
+ <div class="lookupNumbers"><div v-for="(v,k) in D.cut25[quickProv]"><small>{{k.replace('本科','')}}</small><strong>{{v}}<small> 分</small></strong></div></div>
+ </section>
+ <div class="homeLower"><section class="card"><div class="between"><h2><ico n="Newspaper"></ico>官方高考资讯</h2><button class="link" @click="go('news')">全部资讯 <ico n="ChevronRight"></ico></button></div>
+ <div class="homeNews"><button v-for="n in news2025.slice(0,5)" class="headline" @click="article=n"><span :class="['tag',n.category=='艺考'?'purple':'']">{{n.category}}</span><span>{{n.title}}</span><small>{{n.publishedAt.slice(5)}}</small></button></div></section>
+ <section class="card explore"><div class="between"><h2><ico n="BookOpen"></ico>专业速览</h2><button class="link" @click="go('maj')">更多 <ico n="ChevronRight"></ico></button></div>
+ <div><button v-for="(m,i) in majors" @click="mi=i;mt=0;go('maj')"><img :src="majorImg(i)" alt="">{{m}}类</button></div></section></div>
+ <section class="card tips"><h2><ico n="Lightbulb"></ico>填报提示</h2><b>先看位次，再参考分差</b><p>各年试卷难度不同，建议结合本省一分一段表对照往年录取位次。</p><p>录取数据覆盖部分院校，请以当地考试院和高校招生章程为准。</p><button class="link" @click="go('vol')">按分数查院校 <ico n="ArrowRight"></ico></button></section>
+ </div>
+</template>
+<template v-else-if="page=='vol'">
+<div class="heading"><h1>志愿导航</h1><span class="label">3 + 1 + 2 新高考</span></div>
+<form class="card filters volunteer-form" @submit.prevent="start_select">
+<div class="between"><h2><ico n="SlidersHorizontal"></ico>填报条件</h2><button class="muted" type="button" @click="resetVolunteerForm"><ico n="RotateCcw"></ico>重置</button></div>
+<div class="cols3"><label for="stu_city">考生省份<select id="stu_city" v-model="student_province"><option v-for="p in provinces">{{p}}</option></select></label>
+<label for="admission-year">录取年份<select id="admission-year" v-model="majorYear"><option :value="2025">2025 年</option><option :value="2026">2026 年（部分院校）</option><option value="">全部历史年份</option></select></label>
+<label for="test_score">高考分数<input id="test_score" type="number" min="0" max="750" step="1" v-model="select_score" required></label></div>
+<div class="subjectline" v-if="volunteerSupported()"><div class="choice"><b>首选科目</b><div><button type="button" v-for="s in ['物理','历史']" :class="{on:main_subject===s}" :aria-pressed="main_subject===s" @click="main_select(s)">{{s}}</button></div></div><div class="choice"><b>再选科目</b><div><button type="button" v-for="s in ['化学','生物','政治','地理']" :class="{on:second_subject.includes(s)}" :aria-pressed="second_subject.includes(s)" @click="second_select(s)">{{s}}</button></div><small>已选 {{second_subject.length}} / 2</small></div></div>
+<div class="choice"><b>院校层次</b><div><button type="button" v-for="l in levels" :class="{on:school_level===l[0]}" @click="select_school_level(l[0])">{{l[1]}}</button></div></div>
+<div class="choice lastfilter"><b>院校地区</b><select aria-label="目标院校地区" :value="school_province" @change="select_school_province($event.target.value)"><option>全部</option><option v-for="p in provinces">{{p}}</option></select><button class="primary" :disabled="!canSubmitVolunteer() || major_load!==0"><ico n="Search"></ico>{{major_load?'正在查询':'查询院校专业'}}</button></div>
+<p class="note" v-if="!volunteerSupported()" role="status">{{volunteerProvinceNotice()}} <button type="button" @click="loadVolunteerPolicy" class="link">重新加载规则</button></p>
+<p class="note" v-else-if="!canSubmitVolunteer()">{{volunteerInputHint()}}</p>
+</form>
+<section ref="volunteerResults" class="volunteer-results">
+<div v-if="majorQuery" class="between bar matchhead"><div><h2>匹配结果 <small>共 {{majorTotal}} 条专业记录</small></h2><small>{{majorQuery.score_province}}考生 · {{majorQuery.score}} 分 · {{majorQuery.dataYear||'历史年份'}} · {{[majorQuery.firstSubject,...majorQuery.secondarySubjects].join(' / ')}}</small></div>
+<select :value="majorSort" @change="setVolunteerSort($event.target.value)" :disabled="!!major_load"><option value="default">院校层次优先（默认）</option><option value="scoreAsc">最低分从低到高</option><option value="scoreDesc">最低分从高到低</option></select></div>
+<p class="card" v-if="major_load" role="status">正在读取录取记录…</p><p class="card" v-else-if="volunteerNotice" role="status">{{volunteerNotice}} <button v-if="volunteerFailed" class="link" @click="loadMajorPage(1)">重试</button></p>
+<div v-else-if="majorlist.length">
+<section class="card school" v-for="(r,i) in majorlist" :key="majorPage+'-'+i">
+<div class="schoolrow"><img :src="'../img/school_icon/'+r.school_icon" @error="schoolImageFallback" :alt="r.school_name+'校徽'" :class="{crest:r.school_icon&&r.school_icon.includes('of-')}">
+<div><h3>{{r.school_name}}</h3><small>所在地 · {{D.provinceMap[r.school_province]||r.school_province}}　{{r.school_type1}}</small><span class="tag" v-for="tag in schoolTags(r)">{{tag}}</span></div>
+<div><b>{{r.major_name}}</b><small>{{r.data_year}} 年 · 在{{r.province_name}}招生 · {{r.admission_track==='PHYSICS'?'物理':'历史'}}类</small></div>
+<div><small>最低分</small><strong>{{r.min_score}}</strong></div><div><small>最低位次</small><strong>{{rank(r)}}</strong></div>
+<div :class="difference(r)[0]"><small>录取线比我</small><b class="row"><ico :n="difference(r)[1]"></ico>{{difference(r)[2]}}</b></div><button class="link" @click="detail=detail===i?null:i">详情<ico :n="detail===i?'ChevronUp':'ChevronDown'"></ico></button></div>
+<div class="extra" v-if="detail===i"><div class="row"><button @click="favoriteManual('school',r.school_id)">收藏院校</button><button @click="favoriteManual('major',r.major_id)">收藏专业</button><button v-if="r.relation_id" @click="favoriteManual('relation',r.relation_id)">收藏招生专业</button><button @click="addManualPlan(r)">加入志愿方案</button></div><p>选科要求　{{r.subject_requirement||'按历史专业选科表筛选'}}　批次　{{r.batch||'未收录'}} {{r.major_group}}</p><p>备注　{{r.major_note||'原始记录无补充说明'}}　<a v-if="r.source_url" :href="r.source_url" target="_blank" rel="noopener">查看数据来源 ↗</a><span v-else>平台历史录取表</span></p></div>
+</section>
+<div class="paginate"><button :disabled="majorPage<=1" @click="loadMajorPage(majorPage-1,true)">上一页</button>第 {{majorPage}} / {{majorPages}} 页<button :disabled="majorPage>=majorPages" @click="loadMajorPage(majorPage+1,true)">下一页</button></div>
+</div></section><p class="note">历史录取线仅供参考，请核对高校招生章程和各省考试院最新要求。</p>
+</template><template v-else-if="page=='smart'"><smart-volunteer></smart-volunteer></template><template v-else-if="page=='data'">
+ <div class="heading"><h1>高考数据</h1><small>历史资料 · 各图按收录年份统计</small></div>
+ <div class="tabs"><button v-for="(t,i) in ['报考概览','选科与专业','历年分数线','院校分布']" :class="{chosen:dt==i}" @click="dt=i;region=''">{{t}}</button></div>
+ <div :key="dt">
+ <template v-if="dt==0||dt==3">
+ <div class="kpis"><section v-for="(a,i) in metrics" :class="'kpi k'+i"><span>{{a[0]}}</span><strong>{{a[1]}} <small>{{a[2]}}</small></strong><ico :n="a[3]"></ico></section></div>
+ <div class="split map"><section class="card"><div class="between"><h2>{{dt?'2025 收录院校分布':'2025 各省高考人数'}}</h2><span class="tag">{{region||'全国'}} {{selectedValue}}</span></div><plot :opt="mapOpt" h="356" @choose="region=$event"></plot></section>
+ <section class="card"><div class="between"><h2>地区数据</h2><small>{{dt?'所':'万人'}}</small></div><div class="ranks"><button v-for="(r,i) in ranking" @click="region=r.name" :class="{highlight:r.name==region}"><em>{{String(i+1).padStart(2,'0')}}</em>{{r.name}}<i><i :style="{width:100*r.value/ranking[0].value+'%'}"></i></i><b>{{r.value}}</b><small v-if="!dt">{{r.scope}}</small></button></div></section></div>
+ <div class="datasource" v-if="!dt">各地分别公布报名或统考人数，口径见表内标注，不宜直接加总。<details><summary>数据来源</summary><a v-for="s in statSources" :href="s[1]" target="_blank" rel="noopener">{{s[0]}} ↗</a></details></div>
+ <section class="card" v-if="!dt"><div class="between"><h2>全国高考报名趋势</h2><select v-model="span"><option value="12">近 12 年</option><option value="6">近 6 年</option></select></div><plot :opt="trend(false)" h="245"></plot><small>单位 万人 · 平台历史数据与 <a href="https://www.moe.gov.cn/jyb_xwfb/xw_zt/moe_357/2025/2025_zt10/mtbd/202506/t20250610_1193607.html" target="_blank" rel="noopener">教育部 2025 年报名公告 ↗</a></small></section>
+ <section class="card" v-else><h2>高校关注度 · 历史样例</h2><div class="cols2"><div v-for="h in heat" class="hot"><b>{{h[0]}}</b><span v-for="(n,i) in h.slice(1)"><em>{{i+1}}</em> {{n}}</span></div></div><small>热度仅保留原项目访问量图中的名次，时间范围未注明。地图按 2025 年收录录取记录中的院校所在地去重统计。</small></section>
+ </template>
+ <template v-if="dt==1"><div class="between bar"><h2>选科组合分析</h2><select v-model="comboYear"><option>2025 年</option><option>历史样本</option></select></div>
+ <div class="cols2"><section class="card" v-for="(a,i) in (comboYear=='历史样本'?['考生选科占比','专业覆盖率']:['可报专业名称数','符合选科的记录占比'])"><h2>{{a}}</h2><plot :opt="comboYear=='历史样本'?bars(i?D.coverage:D.ratio,'%',!!i):comboBars(D.combos.map(c=>({name:c.name,value:i?c.v:c.n})),i?'%':'')" h="435"></plot><small>{{comboYear=='历史样本'?'历史选科样本，年份未注明。':i?'分母为全部 2025 年录取记录，同一记录可匹配多组选科。':'按 2025 年收录记录的招生专业名称去重，未限定省份。'}}</small></section></div></template>
+ <section v-if="dt==2" class="card"><div class="between bar"><h2>省级控制线 <small>单位 分</small></h2><div class="row"><select v-model="lineProv"><option v-for="p in lineProvs">{{p}}</option></select><select v-model="lineYear"><option value="2025">2025 年</option><option v-if="provinceRows.length" value="">历史趋势</option><option v-for="y in lineYears">{{y}}</option></select></div></div>
+ <template v-if="lineYear=='2025'"><div class="cutgrid"><div v-for="(v,k) in D.cut25[lineProv]"><span>{{k}}</span><strong>{{v}} <small>分</small></strong></div></div><plot :opt="bars(Object.entries(D.cut25[lineProv]).map(a=>({name:a[0],value:a[1]})),'分',false)" :h="Math.max(170,Object.keys(D.cut25[lineProv]).length*46)"></plot>
+ <small>普通类 · <a href="https://www.xinshinet.com/ykzx/gkbk/13439.html" target="_blank" rel="noopener">2025 年各地批次线汇总 ↗</a>　具体批次与适用人群请核对各地考试院公告。</small></template>
+ <template v-else><plot v-if="lines.length" :opt="lineOpt" h="320"></plot><small>历史数据按原批次单列，缺失年份及口径不明的记录不作推算。</small></template></section>
+ </div>
+</template>
+<template v-else-if="page=='maj'">
+ <div class="heading"><h1>专业趋势</h1><small>热门专业 · 06 个领域</small></div>
+ <div class="majorGrid"><div class="majorLeft"><section class="card"><h2>热门专业</h2><div class="majorNav"><button v-for="(n,i) in majors" @click="selectMajor(i)" :class="{selected:i==mi}"><span>{{n}}类专业</span><img :src="majorImg(i)" alt=""><span class="mobileMajor">{{n}}</span></button></div></section>
+ <section class="card"><h2>男女比例 <small>项目样例</small></h2><div class="gender"><div><img src="../img/v2/man.png" alt="">男生</div><div><div class="between"><b>{{sexRate}}%</b><b>{{100-sexRate}}%</b></div><div class="sex"><i :style="{width:sexRate+'%'}"></i></div></div><div><img src="../img/v2/woman.png" alt="">女生</div></div></section></div>
+ <section class="card majorContent" :key="mi"><h1>{{majors[mi]}}类</h1><a class="link" :href="'smart.html?tab=favorites&majorSearch='+encodeURIComponent(majors[mi])">选择并收藏标准专业 →</a>
+ <div class="tabs"><button v-for="(t,i) in ['专业概况','必备能力','相关就业','用户评价']" :class="{chosen:mt==i}" @click="selectTrendTab(i)">{{t}}</button></div>
+ <div :key="mt" class="majorPane" tabindex="0" :aria-label="['专业概况','必备能力','相关就业','用户评价'][mt]">
+ <div class="reading" v-if="mt==0"><h2>专业简介</h2><p v-for="p in paras">{{p}}</p></div>
+ <template v-if="mt==1"><h3>核心能力</h3><plot :opt="radar(abilities,100)" h="285"></plot><div class="abilityDetails"><section v-for="a in abilities" :key="a.name"><h3>{{a.name}}</h3><p>{{abilityDescriptions[mi][a.name]}}</p></section></div></template>
+ <template v-if="mt==2"><h3>相关岗位与平均薪资</h3><plot :opt="bars(jobs,'',true)" h="310"></plot></template>
+ <template v-if="mt==3">
+ <div class="between reviewTitle" ref="commentsTop"><h2>评论情感分析</h2><small>共 {{commentTotal}} 条</small></div>
+ <div class="reviewStats"><div v-for="(n,i) in ['正向','中性','负向']"><span></span>{{n}} <strong>{{[good_comment,nature_comment,bad_comment][i]}}</strong></div></div>
+ <form class="row" @submit.prevent="mycomment_submit"><input v-model.trim="mycomment" maxlength="200" aria-label="评价正文" placeholder="分享你对这个专业的看法" @keydown.enter="ignoreComposingEnter"><button class="primary" :disabled="reviewBusy || !init_model_flag || !username">发表评价</button></form>
+ <p class="note" v-if="!username"><a href="Login.html">登录</a>后可发表评论或赞踩。</p>
+ <div class="comment" v-for="(text,i) in comments" :key="comment_id[i]"><img :src="'../img/head_icon/'+comment_head_src[i]+'.png'" class="avatar" alt=""><div><b>{{comment_username[i]}}</b><small>　{{comment_identify[i]}} · {{comment_time[i]}}</small><span class="reviewMood" :class="['red','green','neutral'][comment_emotion[i]]"><img :src="'../img/'+['sad2.png','fun2.png','nature2.png'][comment_emotion[i]]" alt="">{{['负向','正向','中性'][comment_emotion[i]]}}</span><p>{{text}}</p>
+ <div class="row"><button :class="{link:numflag[i]===1}" :disabled="reactionBusy[comment_id[i]]" @click="zanadd(i)"><ico n="ThumbsUp"></ico>{{comment_goodnum[i]}}</button><button :class="{link:numflag[i]===-1}" :disabled="reactionBusy[comment_id[i]]" @click="caiadd(i)"><ico n="ThumbsDown"></ico>{{comment_badnum[i]}}</button></div></div></div>
+ <div class="paginate"><button :disabled="commentPage<=1" @click="get_comment(trend_major,undefined,commentPage-1,true)">上一页</button>第 {{commentTotal?commentPage:0}} / {{commentPages}} 页<button :disabled="commentPage>=commentPages" @click="get_comment(trend_major,undefined,commentPage+1,true)">下一页</button></div></template>
+ </div></section></div>
+</template>
+<template v-else-if="page=='quiz'">
+ <div class="heading"><h1>志愿测评</h1><button v-if="identify==='管理员'" class="link admin-assessment-test" @click="test_submit_questiones()"><ico n="FileChartColumn"></ico>管理员测试 · 一键查看结果</button></div>
+ <div class="feature"><div><span class="pretit">霍兰德职业兴趣测评</span><h1>从兴趣出发，找到专业方向</h1><p>124 道选择题 · 6 项职业兴趣 · 4 项学业倾向</p><div class="progress"><i :style="{width:question_finish_num/1.24+'%'}"></i></div><small>已完成 {{question_finish_num}} / 124 题</small><br><button class="cta" @click="go('question')">{{question_finish_num?'继续测评':'开始测评'}} <ico n="ArrowRight"></ico></button><button v-if="question_finish_num==124" @click="sumbit_questiones">查看结果</button></div><div class="scene" v-html="art.campus"></div></div>
+ <div class="cols2"><section class="card hold" v-for="(a,i) in [['MBTI 人格测评','了解你的思维与决策偏好','compass'],['贝尔宾团队角色测评','探索你在团队中擅长的角色','summit']]"><div v-html="art[a[2]]"></div><div><h2>{{a[0]}}</h2><p>{{a[1]}}</p><small>暂未开放</small></div></section></div>
+</template>
+<template v-else-if="page=='question'">
+ <div v-if="question_data.sum" id="question_list"><div class="heading"><button @click="go('quiz')"><ico n="ArrowLeft"></ico>返回测评</button><b>霍兰德职业兴趣测评</b><span>{{question_finish_num}} / 124 已答</span></div>
+ <div class="progress"><i :style="{width:question_finish_num/1.24+'%'}"></i></div>
+ <div class="split question"><section class="card"><div :key="question_idx" class="animate"><b class="link">第 {{question_idx+1}} 题</b><h1>{{question_data.content[question_idx]}}</h1><button v-for="(o,i) in question_data.answer[question_idx]" class="ans" :class="{on:answer_choose[question_idx] && answer_choose[question_idx][i]===1}" @click="markQuestionAsFinished(question_idx,i)"><kbd>{{i?'B':'A'}}</kbd>{{o}}<ico n="Check" v-if="answer_choose[question_idx] && answer_choose[question_idx][i]===1"></ico></button></div>
+ <div class="between"><button :disabled="!question_idx" @click="question_idx--"><ico n="ArrowLeft"></ico>上一题</button><button v-if="question_idx<123" class="primary" @click="question_idx++">下一题 <ico n="ArrowRight"></ico></button><button v-else class="primary" @click="sumbit_questiones">查看结果</button></div></section>
+ <section class="card"><div class="between"><h2>答题卡</h2><small>剩余 {{124-question_finish_num}} 题</small></div><div class="sheet"><button v-for="i in 124" @click="question_idx=i-1" :class="{answered:question_finish[i-1]===1,on:question_idx==i-1}">{{i}}</button></div><p v-if="assessmentIncomplete&&question_finish_num<124" class="red">还有 {{124-question_finish_num}} 题未答，已定位到第一道未答题。</p><button class="secondary full" @click="sumbit_questiones">提交测评</button></section></div>
+</div></template>
+<template v-else-if="page=='report'">
+ <div class="heading"><button @click="go('quiz')"><ico n="ArrowLeft"></ico>返回测评</button><span class="label">{{assessmentDemo?'示例报告':'本次测评'}} · 霍兰德职业兴趣</span></div>
+ <div class="feature report" id="question_result"><div><span class="pretit">兴趣画像　{{resultCode}}</span><h1>{{question_result_content.type}} · {{resultTitle}}</h1><p>{{question_result_content.typeinfo}}</p><span v-for="t in resultTraits" class="tag">{{t}}</span></div><div class="scene" v-html="art.campus"></div></div>
+ <div class="cols2"><section class="card"><h2>六维职业兴趣</h2><plot :opt="radar(resultDimensions,20)" h="270"></plot><small>每个维度独立计分，满分 20 分。</small></section><section class="card"><h2>兴趣得分</h2><div v-for="(d,i) in resultDimensions" class="scorebar"><b>{{d.name}}</b><div class="progress"><i :style="{width:d.value*5+'%',background:colors[i]}"></i></div>{{d.value}} / 20</div></section></div>
+ <div class="cols2"><section class="card"><h2>学业倾向</h2><p v-for="a in question_result_content.studythink">{{a}}</p></section><section class="card"><h2>行为分析与专业建议</h2><p>{{resultBehavior}}</p><small>可探索的专业方向 · 示例建议</small><div class="row wraprow bar"><button class="secondary" v-for="i in suggestedMajorLinks" @click="mi=i;mt=0;go('maj')">{{majors[i]}}类 <ico n="ArrowUpRight"></ico></button></div></section></div>
+</template>
+<template v-else-if="page=='ai'"><volunteer-agent :username="username" :bot-art="art.bot"></volunteer-agent></template><template v-else-if="page=='team'">
+<div class="heading"><h1>团队职业规划</h1><button class="secondary" @click="openTeamChat"><ico n="MessagesSquare"></ico>我的会话</button></div>
+<div class="cols3"><section class="card teacher" v-for="(t,i) in teacher"><div :class="'portrait k'+i"><div class="portraitCrop"><img :src="'../img/v2/'+['Lee','Zhang','Yang'][i]+'.png'" :alt="chatName(t)"></div></div><div class="between"><h2>{{chatName(t)}}</h2><span class="tag">{{['专业分析','志愿咨询','职业规划'][i]}}</span></div><p>{{t.inf}}</p><b>{{['同名专业的课程有什么不同？','怎样读懂历年录取数据？','所学专业将来有哪些出路？'][i]}}</b><button class="primary full" @click="consultTeacher(t)"><ico n="MessagesSquare"></ico>发起咨询</button></section></div>
+</template>
+<template v-else-if="page=='talk'">
+<div class="heading"><h1>生涯咨询</h1><button class="link" @click="teamChatOpen=false"><ico n="ArrowLeft"></ico>返回团队</button></div>
+<div class="talkgrid"><section class="card contacts"><h2>联系人</h2><div><button v-for="person in teacher.filter(t=>t.username!==username).concat(visibleChatUsers)" :key="person.username" @click="chooseChatUser(person)" :class="{selected:chatuser&&chatuser.username===person.username}"><img :src="'../img/head_icon/'+person.src+'.png'" alt=""><div>{{chatName(person)}}<small>{{person.inf||person.identify}}</small></div></button></div></section>
+<section class="card chat"><div class="between"><h2>{{chatuser?chatName(chatuser):'选择联系人'}}</h2><small>{{chatflag===2?'已连接':'连接中'}}</small></div><div class="thread" ref="teamBox" role="log" aria-label="咨询对话"><p v-if="!chatuser" class="empty">选择一位联系人开始对话。</p><template v-else><p class="note" v-if="chatuser.identify==='教师'">你好，有什么问题可以随时咨询我。<small>示例问候</small></p><template v-for="(m,i) in chathistory_data"><div :key="i" v-if="(m.fromname===username&&m.toname===chatuser.username)||(m.toname===username&&m.fromname===chatuser.username)" :class="['msg',{mine:m.fromname===username}]"><div>{{m.content}}</div></div></template></template></div><form class="row" @submit.prevent="ws_submit"><input v-model.trim="chatinput" aria-label="咨询消息" placeholder="输入消息，Enter 发送" maxlength="2000" :disabled="!chatuser"><button class="primary" :disabled="!chatuser||chatflag!==2||!chatinput.trim()">发送<ico n="Send"></ico></button></form></section></div>
+</template><template v-else-if="page=='resources'">
+<div class="heading"><h1>资源专区</h1><div class="row"><a href="orders.html">我的订单</a><a class="secondary" href="shopcar.html"><ico n="ShoppingCart"></ico>购物车</a></div></div>
+<section class="card catalogue"><div class="between"><div class="row"><button :class="['resource_type',{primary:bookorclass===0,class_book_focus:bookorclass===0}]" @click="get_book_index">书籍</button><button :class="['resource_type',{primary:bookorclass===1,class_book_focus: bookorclass===1}]" @click="get_class_index">课程</button></div><form @submit.prevent="search_book" class="row"><input v-model.trim="book_search_text" placeholder="搜索书名或课程名" aria-label="搜索资源"><button class="link">搜索</button></form></div>
+<div class="categories"><button :class="{selected:book_select_flag===0}" @click="clearResourceFilter">全部</button><button v-for="c in categories" :class="{selected:book_select_flag===2&&book_select_category===c}" @click="filter_book(c)">{{c}}</button></div></section>
+<p v-if="resourceBusy" class="card" role="status">正在读取资源…</p><p v-else-if="resourceError" class="card" role="alert">{{resourceError}} <button class="link" @click="loadResourcePage(resourcePage)">重试</button></p>
+<div v-else class="products" :class="{courses:bookorclass===1}"><section class="card" v-for="(id,i) in book_id" :key="id"><img :src="resourceImage(i)" @error="coverFallback" :alt="book_name[i]" loading="lazy"><h3 :title="book_name[i]">{{book_name[i]}}</h3><small>{{bookorclass===0?'已售':'报名'}} {{book_sold[i]}} · {{bookorclass===0?'库存':'容量'}} {{book_resource[i]}}</small><div class="between"><b>¥{{Number(book_money[i]).toFixed(2)}}</b><div class="row"><button class="add" @click="joinshopcar(i)" title="加入购物车"><ico n="ShoppingCart"></ico></button><button class="primary" @click="buybook(i)">立即购买</button></div></div></section></div>
+<section class="card empty" v-if="!resourceBusy&&!resourceError&&!resourceTotal"><h2>暂无匹配资源</h2><button class="link" @click="clearResourceFilter">清除筛选</button></section><div class="paginate" v-if="resourceTotal"><button :disabled="resourcePage<=1||resourceBusy" @click="loadResourcePage(resourcePage-1)">上一页</button>第 {{resourcePage}} / {{resourcePages}} 页<button :disabled="resourcePage>=resourcePages||resourceBusy" @click="loadResourcePage(resourcePage+1)">下一页</button></div>
+</template><template v-else-if="page=='news'">
+ <div class="heading"><h1>官方高考资讯</h1><select v-model="edition" @change="cat='全部'"><option>2025 年</option><option>其他存档</option></select></div>
+ <section class="newsHero" @click="article=headlines[0]"><div><span class="tag">重点资讯</span><h1>{{headlines[0].title}}</h1><p>{{headlines[0].publisher}}　{{headlines[0].publishedAt}}</p><button class="link">查看详情 <ico n="ArrowRight"></ico></button></div><div v-html="art.books"></div></section>
+ <div class="tabs"><button v-for="a in newsCats" :class="{chosen:cat==a}" @click="cat=a">{{a}}</button></div>
+ <section class="card"><div v-for="n in headlines.filter(x=>cat=='全部'||x.category==cat)" class="story" @click="article=n"><time>{{n.publishedAt.slice(5)}}<small>{{n.publishedAt.slice(0,4)}}</small></time><div><h3>{{n.title}}</h3><p>{{n.summary}}</p><small>{{n.publisher}} · {{n.category}}</small></div><ico n="ArrowUpRight"></ico></div></section>
+</template>
+</div><section v-else class="card empty"><p role="status">{{uiError||'正在加载页面资料…'}}</p><button v-if="uiError" @click="loadUI">重试</button></section></main>
+<div class="veil" v-if="article||notificationsOpen" @click.self="close();notificationsOpen=false"><section class="card dialog"><div class="between"><h2>{{article?article.category:'通知'}}</h2><button class="icon" @click="close();notificationsOpen=false"><ico n="X"></ico></button></div><template v-if="article"><h2>{{article.title}}</h2><small>{{article.publisher}} · {{article.publishedAt}}</small><p>{{article.summary}}</p><p>历史资讯，请以官方最新通知为准。</p><a class="primary" :href="article.url" target="_blank" rel="noopener">查看原文 ↗</a></template><template v-else><p>请核对招生年份及高校招生章程，及时完善个人资料。</p><a href="userindex.html">前往个人主页 →</a></template></section></div>
+</div><script>
+    let AI_ws;
+    let chat_ws;
+
+    new Vue({
+        mixins: [typeof PlatformUI === "undefined" ? {} : PlatformUI],
+        el: "#vue_data",
+        data: {
+            majorPage: 1, majorPages: 0, majorTotal: 0, majorSort: 'default', majorQuery: null, majorYear: 2025,
+            volunteerPolicy: null, volunteerPolicyLoaded: false, volunteerNotice: "", volunteerFailed: false,
+            majorRequest: 0, resourcePage: 1, resourcePages: 0, resourceTotal: 0, resourceRequest: 0,
+            commentPage: 1, commentPages: 0, commentTotal: 0, commentRequest: 0,
+            user: [],
+            username: "",
+            identify: "",
+            sex: "",
+            user_icon: "",
+            student_province: "贵州",
+            main_subject: "",
+            school_province: "全部",
+            school_level: "全部",
+            second_subject: [],
+            select_score: 600,
+            majorlist: [],
+            major_leghth: 0,
+            major_flag: 0, //节流阀
+            major_load: 0,//旋转动画
+            majoralllist: [],
+            page_index: [],
+            aihistory_data: [ //存储历史数据,用于展示与AI的聊天 只要页面不关闭,那么这个变量就不会清除
+                //    {
+                //      fromname:"", 消息的发起者
+                //      message:""   消息内容
+                //    }
+            ],
+            AI_question_data: { //向AI发送问题数据包含用户名 内容
+                username: "",
+                content: ""
+            },
+            question_data: { //调查问卷的题目
+                content: [], //题目内容
+                answer: [],  //每个题目对应的选项
+                sum: 0 //题目总数
+            },
+            question_finish: [], // 初始化所有题目为未完成状态（值为-1） 用于添加end状态和 控制已选题目更改选项不加完成个数
+            answer_choose: [], //每道题的题目选项被选择的情况(每个题目有多个选项其中只有一个选项被选中) 用于记录已选择答案
+            submit_choose: [],//将题目转换为左边被选为1,右边被选为2的数组[1,2...]代替[[1,0],[0,1]...]
+            question_idx: 0, //当前题号
+            question_finish_num: 0, //记录已经完成题目的个数
+            money: 0, //登录后读取真实余额
+            flag: 1,//必须等待AI回答完问题后再提出问题
+            msg_arrive: 1, //记录发起问答后AI的消息是否送到 未送到则显示load盒子 送到则取消
+            AI_ready: false,
+            AI_last_question: "",
+            AI_requestId: "", AI_pendingIndex: -1,
+            AI_ws_flag: 0,   //每个用户只会向服务器发送依次ws协议请求
+            get_question_flag: 0, //每个用户只会申请一次调查问卷的内容
+            question_result_flag: 0, //是否显示结果图
+            question_result_content: {
+
+
+            }, //调查问卷结果
+
+            book_num: 0,//书籍总本数
+            book_src: [],
+            book_name: [],//书籍名称
+            book_id: [],//书籍id
+            book_resource: [],//书籍库存
+            book_money: [], //书籍金额
+            book_sold: [], //书籍售出
+            book_select_name: "",  //书籍查询姓名
+            book_select_category: "", //书籍查询的类别
+            book_select_flag: 0,  //书籍查询的类型 0:所有 1:根据书名 2:根据类别
+            book_index_click: 0, //第一次点击左侧列表资源专区会进行初始化 后续不会
+            class_index_click: 0,//点击课程第一次进行初始化
+            book_search_text: "", //书籍的查询文本
+            bookorclass: 0,//当前是书籍还是课程 0书籍 1课程
+            t_now: 0, //当前选择的是哪个考试
+            team_msg_history: [
+                //    {
+                //      fromname:"", 消息的发起者
+                //      message:"",   消息内容
+                //      toname:"" 消息的接受者
+                //    }
+            ],  //团队职业规划的聊天记录
+            team_msg: "", //暂时存储input发送的消息
+            teacher: //老师信息
+                [
+                    {
+                        username: "Lee",
+                        inf: "北京大学教育学硕士，深谙高校录取规则",
+                        src: "icon (Lee)",
+                        identify: "教师"
+                    },
+                    {
+                        username: "Zhang",
+                        inf: "十年高考志愿填报经验专家",
+                        src: "icon (Zhang)",
+                        identify: "教师"
+
+                    },
+                    {
+                        username: "Yang",
+                        inf: "全球职业生涯规划师认证",
+                        src: "icon (Yang)",
+                        identify: "教师"
+
+                    },
+                    // {
+                    //     name: "专家组群",
+                    //     inf: "专业团队职业规划",
+                    //     src: "../img/quntx.png"
+                    // }
+                ],
+            chatflag: 0,//是否进入过聊天室 以防多次加入在线用户
+            chathistory_data: [],// 存储历史数据
+            chatinput: "", //用户在聊天框输入的内容
+            onlineusers: [], //在线的用户
+            chatuser: "",  //当前聊天的用户
+            comment_id: [],
+
+            comment_username: [],
+            comment_identify: [],
+            comments: [],
+            comment_emotion: [],
+            resourceBusy: false, resourceError: '', teamChatOpen: false,
+            assessmentView: 'list', assessmentIncomplete: false, assessmentDemo: false,
+            compactAssessment: typeof window !== "undefined" && window.innerWidth < 768, reviewBusy: false,
+            activePanel: "home", menuOpen: false, notificationsOpen: false, newsIndex: 0,
+            newsItems: [],
+            reactionBusy: {},
+            comment_goodnum: [],
+            comment_badnum: [],
+            numflag: [],
+            comment_time: [],
+            comment_head_src: [],
+            comment_major: [],
+            good_comment: 0,
+            bad_comment: 0,
+            nature_comment: 0,
+            mycomment: "",
+            init_model_flag: 0, //是否进行初始化
+            trend_major: "计算机", //当前选择的是那个热门专业
+            all_job_ten: [
+                ["软件开发", "软件测试", "前端", "后端", "系统分析", "系统架构", "数据库管理", "网络安全", "项目经理", "UI设计师"],
+                ["临床医生", "住院医师", "药剂师", "麻醉医师", "康复医师", "影像诊断", "科研工作", "病理医师", "法医鉴定人", "医药代表"],
+                ["投资银行家", "证券分析", "基金经理", "风险管理", "金融顾问", "银行家", "会计", "产品经理", "金融交易员", "保险精算师 "],
+                ["中小学教师", "机构讲师", "幼师", "教材编写", "教育咨询", "公务员", "心理咨询师", "教研员", "教育行政", "课程设计"],
+                ["律师", "法律顾问", "法官助理", "检察官助理", "公证员", "法务专员", "司法鉴定", "产权代理人", "法律翻译", "法学教师"],
+                ["军官", "参谋人员", "教官", "技术保障人员", "军事外交官", "军事研究", "军事通信", "空军飞行员", "军事人力管理", "指挥官"]
+            ], //所有热门专业十个工作
+            now_job_ten: 0, //当前选择热门专业的十个热门工作,
+
+
+        },
+        created() {
+            axios.get('/data/news.json').then(r=>{this.newsItems=r.data.items;}).catch(()=>cocoMessage.error('资讯加载失败，请刷新重试',2000)); //登陆后获取用户信息
+            this.loadVolunteerPolicy();
+            axios.post("/getusername").then(res => {
+                this.user = res.data
+                this.username = res.data.username;
+                this.AI_question_data.username = res.data.username;
+                this.money = res.data.money;
+                this.identify = res.data.identify;
+                this.sex = res.data.sex;
+                this.user_icon = res.data.src;
+                if (new URLSearchParams(window.location.search).get('panel')==='team_plan') {
+                    this.openPanel('team_plan');
+                    this.openTeamChat();
+                }
+            }).catch(error => {
+                // A public home page also supports visitors without a login session.
+                if (!error.response || error.response.status !== 401) this.volunteerNotice = '暂时无法读取用户信息，请稍后重试。';
+            })
+        },
+        computed: {
+            visibleChatUsers() {
+                return this.user.identify==='教师' ? this.onlineusers.filter(person=>person.identify!=='教师') : [];
+            }
+        },
+        methods: {
+            ignoreComposingEnter(event) {
+                if (event.isComposing || event.keyCode===229) event.preventDefault();
+            },
+            openTeamChat() {
+                if (!this.username) { cocoMessage.info('请先登录后咨询',1600); return; }
+                this.teamChatOpen = true;
+                this.connectWebSocket();
+            },
+            chatName(person) {
+                return {Lee:'李老师',Zhang:'张老师',Yang:'杨老师'}[person.username] || person.username;
+            },
+            clearResourceFilter() {
+                this.book_select_flag = 0;
+                this.book_search_text = '';
+                this.book_select_name = '';
+                this.book_select_category = '';
+                return this.loadResourcePage(1);
+            },
+            coverFallback(event) {
+                const fallback = '../img/cover-placeholder.svg';
+                if (!event.target.src.endsWith('/cover-placeholder.svg')) event.target.src = fallback;
+            },
+
+            openPanel(panel) {
+                if (this.activePanel !== panel) {
+                    this.activePanel = panel;
+                    if (panel === 'major_trend') this.get_comment(this.trend_major, this.now_job_ten);
+                    if (panel === 'assessment') this.get_question();
+                    if (panel === 'resource') this.get_first_book_index();
+                }
+                const wasMenuOpen = this.menuOpen;
+                this.menuOpen = false;
+                this.$nextTick(() => {
+                    const main = document.getElementById('main');
+                    if (wasMenuOpen) main.focus({preventScroll:true});
+                    main.scrollTo(0,0);
+                    window.dispatchEvent(new Event('resize'));
+                });
+            },
+            scrollToSection(id) {
+                const destination = document.getElementById(id);
+                if (destination) destination.scrollIntoView({block:'start'});
+            },
+            showAssessmentResult(result, demo) {
+                this.question_result_content = result.data;
+                this.question_result_flag = 1;
+                this.assessmentDemo = demo;
+                this.assessmentView = 'result';
+                this.$nextTick(() => this.scrollToSection('question_result'));
+            },
+            closeMenu() {
+                this.menuOpen = false;
+                this.$refs.menuToggle.focus();
+            },
+            closeNotifications() {
+                this.notificationsOpen = false;
+                this.$refs.notificationToggle.focus();
+            },
+            moveNews(offset) {
+                this.newsIndex = (this.newsIndex + offset + this.newsItems.length) % this.newsItems.length;
+            },
+            volunteerInputHint() {
+                if (!this.main_subject) return '请选择物理或历史作为首选科目。';
+                if (this.second_subject.length < 2) return '还需选择 '+(2-this.second_subject.length)+' 门再选科目。';
+                return '请输入 0 到 750 之间的整数分数。';
+            },
+            editVolunteerFilters() {
+                this.$el.querySelector('.volunteer-form').scrollIntoView({block:'start'});
+                this.$el.querySelector('#stu_city').focus({preventScroll:true});
+            },
+            setVolunteerSort(sort) {
+                this.majorSort = sort;
+                return this.loadMajorPage(1,true);
+            },
+
+            //AI---Vue
+            //设置websocket初始化函数 在用户点击AI助手的时候执行
+            //async 和await搭配实现同步处理必须等待结果返回才进行下面的操作 原本这是异步处理
+            AI_init() {
+                if (this.AI_ws_flag !== 0) return;
+                this.AI_ready = false;
+                const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+                AI_ws = new WebSocket(protocol + '//' + window.location.host + '/AI_chat');
+                this.AI_ws_flag = 1;
+                const socket = AI_ws;
+                socket.onopen = () => { if (AI_ws === socket) this.AI_onOpen(); };
+                socket.onmessage = event => { if (AI_ws === socket) this.AI_onMessage(event); };
+                socket.onclose = () => { if (AI_ws === socket) this.AI_onClose(); };
+                socket.onerror = () => { if (AI_ws === socket) this.AI_onError(); };
+            },
+            submit() {
+                if (!AI_ws || AI_ws.readyState !== WebSocket.OPEN) {
+                    cocoMessage.warning('请先连接AI助手，登录失效时请重新登录', 2000);
+                    this.AI_init(); return;
+                }
+                if (!this.AI_ready) { cocoMessage.warning('AI服务尚未就绪，配置密钥后请刷新页面', 2000); return; }
+                if (this.flag === 0) { cocoMessage.warning('请等待当前回答完成', 1000); return; }
+                const question = (this.AI_question_data.content || '').trim();
+                if (!question || Array.from(question).length > 2000) { cocoMessage.warning('问题应为1至2000个字符', 2000); return; }
+                this.flag = 0; this.msg_arrive = 0; this.AI_last_question = question; this.AI_pendingIndex = -1;
+                this.AI_requestId = window.crypto && window.crypto.randomUUID ? window.crypto.randomUUID() : Date.now().toString(36) + '_' + Math.random().toString(36).slice(2);
+                try { AI_ws.send(JSON.stringify({requestId: this.AI_requestId, content: question})); }
+                catch (error) { this.AI_requestId = ''; this.flag = 1; this.msg_arrive = 1; cocoMessage.warning('发送失败，请重新连接', 2000); return; }
+                this.aihistory_data.push({fromname: 1, message: question});
+                this.AI_question_data.content = '';
+                this.$nextTick(() => this.Scroll_button());
+            },
+            AI_onOpen() { this.AI_ws_flag = 2; },
+            AI_fail(message) {
+                if (this.AI_pendingIndex >= 0) {
+                    const row = this.aihistory_data[this.AI_pendingIndex];
+                    row.message += (row.message ? '\n\n[本次回答未完成] ' : '') + message; row.status = 'error';
+                } else this.aihistory_data.push({fromname: 0, message: message, status: 'error'});
+                if (!this.AI_question_data.content) this.AI_question_data.content = this.AI_last_question;
+                this.AI_requestId = ''; this.AI_pendingIndex = -1; this.flag = 1; this.msg_arrive = 1;
+            },
+            AI_onClose() {
+                if (this.flag === 0) this.AI_fail('连接已断开，请重新连接后重试');
+                this.AI_ws_flag = 0; this.AI_ready = false; this.flag = 1; this.msg_arrive = 1;
+                this.AI_requestId = ''; this.AI_pendingIndex = -1;
+            },
+            AI_onError() {
+                if (this.flag === 0) this.AI_fail('AI连接失败，请重新连接后重试');
+                this.flag = 1; this.msg_arrive = 1; this.AI_ready = false;
+                if (this.username) cocoMessage.warning('AI连接失败，请检查网络及登录状态后重试', 2000);
+            },
+            AI_onMessage(evt) {
+                let data;
+                try { data = JSON.parse(evt.data); }
+                catch (error) { if (this.flag === 0) this.AI_fail('AI消息格式异常，请重试'); else cocoMessage.warning('AI消息格式异常，请重试', 2000); return; }
+                if (data.type === 'ready') {
+                    this.AI_ready = data.configured === true;
+                    this.aihistory_data.push({fromname: 0, message: data.message}); return;
+                }
+                if (data.requestId && data.requestId !== this.AI_requestId) return;
+                if (data.type === 'start') { this.flag = 0; this.msg_arrive = 0; }
+                else if (data.type === 'delta') {
+                    if (typeof data.content !== 'string' || !data.content) return;
+                    if (this.AI_pendingIndex < 0) {
+                        this.aihistory_data.push({fromname: 0, message: '', status: 'streaming'});
+                        this.AI_pendingIndex = this.aihistory_data.length - 1;
+                    }
+                    this.aihistory_data[this.AI_pendingIndex].message += data.content;
+                    this.msg_arrive = 1;
+                } else if (data.type === 'done') {
+                    if (this.AI_pendingIndex >= 0) this.aihistory_data[this.AI_pendingIndex].status = 'complete';
+                    this.flag = 1; this.msg_arrive = 1; this.AI_pendingIndex = -1; this.AI_requestId = '';
+                } else if (data.type === 'error') {
+                    this.AI_fail(data.message || 'AI暂时不可用，请重试');
+                    if (data.code === 'AI_NOT_CONFIGURED' || data.code === 'AUTH_REQUIRED') this.AI_ready = false;
+                } else if (data.type === 'answer' || data.output) {
+                    const answer = data.content || (data.output && data.output.choices && data.output.choices[0] && data.output.choices[0].message.content);
+                    if (typeof answer !== 'string') { this.AI_fail('AI未返回有效回答，请重试'); return; }
+                    if (this.AI_pendingIndex >= 0) this.aihistory_data[this.AI_pendingIndex].message = answer;
+                    else this.aihistory_data.push({fromname: 0, message: answer});
+                    this.flag = 1; this.msg_arrive = 1; this.AI_pendingIndex = -1; this.AI_requestId = '';
+                }
+                this.$nextTick(() => this.Scroll_button());
+            },
+            //滚动到底部
+            Scroll_button() {
+                const chatBox = this.$refs.chatBox;
+                chatBox.scrollTop = chatBox.scrollHeight;
+            },
+            get_question() {
+                if (this.get_question_flag == 0) {
+                    axios.post("/getquestiones").then((result) => {
+                        this.question_data.sum = result.data.sum;
+                        this.question_data.content = result.data.content;
+                        this.question_data.answer = result.data.answer;
+                        console.log(this.question_data);
+                        this.question_finish = Array(this.question_data.sum).fill(0)
+                        // 初始化 answer_choose 为嵌套数组结构 每个题又几个选项
+                        for (let i = 0; i < this.question_data.sum; i++) {
+                            this.answer_choose.push(Array(this.question_data.answer[i].length).fill(0));
+                            this.submit_choose.push(0);
+                        }
+                        console.log("获取调查问卷成功!" + result.data);
+                    })
+                    this.get_question_flag = 1;
+                }
+            },
+            next_question() {
+                if (this.question_idx != this.question_data.sum - 1) //question_dix代表下标 sum总数应该多1
+                    this.question_idx = this.question_idx + 1;
+            },
+            befor_question() {
+                if (this.question_idx != 0) //question_dix代表下标 sum总数应该多1
+                    this.question_idx = this.question_idx - 1;
+            },
+            markQuestionAsFinished(question_idx, choose) { //点击选项 改变右侧问题框的状态为已完成或者未完成
+                if (this.question_finish[question_idx] == 0) //如果当前选项从未被选择答案
+                {
+                    this.question_finish_num++;
+                    this.$set(this.question_finish, question_idx, 1); //样式改变
+                }
+                for (var i = 0; i < this.answer_choose[question_idx].length; i++) //这个循环是针对修改答案所设置的 一旦进行改变就先将所有选项
+                    this.answer_choose[question_idx][i] = 0;  ////设置为0 后面再向选择选项赋值1  
+                this.$set(this.answer_choose[question_idx], choose, 1); //记录该所选答案 被选择就设置为1
+                //为什么要以这样的方式去设置question_finihanwer_choose的值
+                // 因为我发现执行这个函数后发生了li的已完成样式变化延迟
+                //可能是因为Vue对于数组的监听存在限制，必须手动设置才行 这样设置后延迟就不在存在 
+            },
+            select_question(select_index) { //点击右侧题号切换题目
+                this.question_idx = select_index;
+            },
+            sumbit_questiones() {
+                if (this.question_finish_num !== this.question_data.sum) {
+                    this.assessmentIncomplete = true; this.question_idx = this.question_finish.indexOf(0);
+                    return;
+                }
+                this.submit_choose = this.answer_choose.map(answers => answers[0] === 1 ? 1 : 2);
+                return axios.post("/sumbit_questiones", {answer_choose: this.submit_choose})
+                    .then(result => { this.showAssessmentResult(result,false); if(this.username) return axios.post('/api/smart/assessment',{answers:this.submit_choose,demo:false}).catch(()=>cocoMessage.error('测评结果已生成，但画像保存失败，请重试提交',2400)); })
+                    .catch(() => cocoMessage.error('提交测评失败，请重试',2000));
+            },
+            test_submit_questiones() {
+                var user_choose2 = [2, 1, 1, 1, 1, 1, 2, 1, 2, 1, 1, 2, 1, 2, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 2, 1, 1, 2, 1, 2, 2, 2, 2, 2, 2, 1, 1, 2, 2, 2, 2, 2, 1, 2, 1, 1, 1, 2, 2, 1, 1, 1, 1, 2, 2, 2, 1, 2, 1, 1, 1, 1, 1, 2, 1, 2, 2, 1, 2, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1, 2, 2, 2, 1, 2, 1, 2]
+                return axios.post("/sumbit_questiones", {answer_choose:user_choose2})
+                    .then(result => this.showAssessmentResult(result,true))
+                    .catch(() => cocoMessage.error('演示测评加载失败，请重试',2000));
+            },
+            //资源专区---vue
+            get_bookdata() {
+                this.bookorclass = 0; return this.loadResourcePage(1);
+            },
+            get_classdata() {
+                this.bookorclass = 1; return this.loadResourcePage(1);
+            },
+            loadResourcePage(page) {
+                const request = ++this.resourceRequest;
+                this.resourceBusy = true; this.resourceError = "";
+                const endpoint = this.bookorclass === 0 ? '/get_bookdata' : '/get_classdata';
+                return axios.post(endpoint, {name: this.book_select_name, category: this.book_select_category,
+                    flag: this.book_select_flag, pageNum: Math.max(1, page), pageSize: 10}).then(result => {
+                    if (request !== this.resourceRequest) return;
+                    const data = result.data.data, rows = data.records;
+                    this.resourcePage = data.pageNum; this.resourcePages = data.pages; this.resourceTotal = data.total;
+                    this.book_num = data.total;
+                    this.book_src = rows.map(item => item.src); this.book_name = rows.map(item => item.name); this.book_id = rows.map(item => item.id);
+                    this.book_money = rows.map(item => item.money); this.book_sold = rows.map(item => item.sold);
+                    this.book_resource = rows.map(item => item.resource);
+                }).catch(() => { if (request === this.resourceRequest) this.resourceError = '获取资源失败，请重试。'; })
+                    .finally(() => { if (request === this.resourceRequest) this.resourceBusy = false; });
+            },
+            get_first_book_index() {  //初始化界面获取一次全部书籍
+                if (this.book_index_click == 0) {
+                    this.book_index_click = 1;
+                    this.book_select_flag = 0;
+                    this.bookorclass = 0;
+                    this.get_bookdata();
+                }
+            },
+            get_book_index() {  //初始化界面获取一次全部书籍
+                this.book_select_flag = 0; this.book_select_category = '';
+                this.bookorclass = 0;
+                this.get_bookdata();
+            },
+            get_class_index() {
+                if (true) {
+                    this.book_select_flag = 0;
+                    this.bookorclass = 1;
+                    this.get_classdata();
+                }
+            },
+            resourceImage(index) {
+                const src = this.book_src[index] || '';
+                return '../img/' + (this.bookorclass===0 ? 'book_img/' : 'class_img/') + src + (/\.[a-z0-9]+$/i.test(src) ? '' : '.png');
+            },
+            buybook(index) {
+                const productId = this.book_id[index];
+                const storageKey = 'pending_direct_' + productId;
+                let key = sessionStorage.getItem(storageKey);
+                if (!key) {key = 'direct_' + Date.now() + '_' + Math.random().toString(36).slice(2);sessionStorage.setItem(storageKey,key);}
+                axios.post('/api/orders', {requestKey:key,items:[{productId:productId,quantity:1}]})
+                    .then(() => { sessionStorage.removeItem(storageKey);window.location.href='orders.html'; })
+                    .catch(error => cocoMessage.error(error.response && error.response.status===401 ? '请先登录' : '下单失败，请检查库存后重试',2000));
+            },
+            joinshopcar(index) {
+                if (index<0) return;
+                axios.post('/api/cart/items', {productId:this.book_id[index],quantity:1})
+                    .then(() => cocoMessage.success('已加入购物车',1000))
+                    .catch(error => cocoMessage.error(error.response && error.response.status===401 ? '请先登录' : '加入购物车失败',1500));
+            },
+
+
+            search_book() { //搜索功能
+                this.book_select_name = this.book_search_text;
+                this.book_select_flag = 1;
+                if (this.bookorclass == 0)
+                    this.get_bookdata();
+                else
+                    this.get_classdata();
+            },
+            filter_book(category) {//分类查询
+                if (this.$refs && this.$refs.resourceFilter) this.$refs.resourceFilter.open = false;
+                this.book_select_category = category;
+                this.book_select_flag = 2;
+                if (this.bookorclass == 0)
+                    this.get_bookdata();
+                else
+                    this.get_classdata();
+            },
+            connectWebSocket() {
+                if (!this.chatflag) {
+                    //登录操作会将用户信息保存在HttpSession中，这样在后续的请求（包括WebSocket握手请求）中就可以访问这些信息。
+                    //所以不用暂时发送信息
+                    console.log("正尝试连接到ws服务器!");
+                    chat_ws = new WebSocket((window.location.protocol === 'https:' ? 'wss:' : 'ws:') + '//' + window.location.host + '/chat');
+                    chat_ws.onopen = this.chatonOpen;
+                    chat_ws.onmessage = this.chatonMessage;
+                    chat_ws.onclose = this.chatonClose;
+                    chat_ws.onerror = () => { cocoMessage.error("咨询连接失败，请重新进入",1800); };
+                    this.chatflag = 1
+                }
+            },
+            chatonOpen() { //如何获取当前所有在线用户并且(除了自己)渲染到左侧在线列表上
+                this.chatflag = 2;
+                //发送自己的信息
+
+            },
+            ws_submit() {
+                const text = this.chatinput.trim();
+                if (!text || !this.chatuser) return;
+                if (!chat_ws || chat_ws.readyState !== WebSocket.OPEN) {
+                    cocoMessage.warning('会话未连接，请重新进入咨询',1800); return;
+                }
+                const message = {fromname:this.username,content:text,toname:this.chatuser.username};
+                try { chat_ws.send(JSON.stringify(message)); }
+                catch(error) { cocoMessage.error('消息发送失败，请重试',1800); return; }
+                this.chathistory_data.push(message);
+                this.chatinput = '';
+            },
+            chatonMessage(event) {
+                console.log("收到消息");
+                const messageData = JSON.parse(event.data); //解析字符串为javascript对象方便使用 .访问属性
+                if (messageData.fromname == 'system') //消息为系统消息 更新在线用户列表
+                {
+                    console.log("更新在线用户列表");
+                    this.onlineusers = messageData.content;
+                    console.log(this.onlineusers);
+                }
+                else {
+                    this.chathistory_data.push(messageData)
+                    console.log(this.chathistory_data);
+
+                }
+            },
+            chatonClose() {
+                console.log("WebSocket 链接已关闭");
+                this.chatflag = 0
+
+            },
+            chooseChatUser(chatuser) {
+                this.chatuser = chatuser;
+                console.log('选择了与', chatuser.username, '聊天');
+
+            },
+            //用户评价
+            init_model() { //初始化情感分析模型
+                if (this.init_model_flag != 1) {
+                    this.init_model_flag = 1;
+                    axios.post("/init_emotionmodel").then((result) => {
+                        console.log(result.data);
+                        if (result.data == 1) {
+                            cocoMessage.success("初始化情感分析模型成功!", 1000);
+                        }
+                        else
+                            cocoMessage.error("初始化情感分析模型失败!", 1000)
+                    })
+                }
+            },
+            get_comment(major, idx, page = 1, scrollToTop = false) { //获取每个热门专业类别的评论和10个工作
+                if (idx !== undefined) this.now_job_ten = idx;
+                this.trend_major = major;
+                const request = ++this.commentRequest;
+                axios.post("/get_comment", {
+                    name: major, pageNum: page, pageSize: 10
+                }).then((result) => {
+                    if (request !== this.commentRequest) return;
+                    const data = result.data.data;
+                    this.commentPage = data.pageNum; this.commentPages = data.pages; this.commentTotal = data.total;
+                    result.data.data = data.records;
+                    this.numflag = [];
+                    this.comment_id = result.data.data.map(item => item.id);
+                    this.comment_username = result.data.data.map(item => item.username);
+                    this.comments = result.data.data.map(item => item.comment);
+                    this.comment_identify = result.data.data.map(item => item.identify);
+                    this.comment_emotion = result.data.data.map(item => item.emotion);
+                    this.comment_goodnum = result.data.data.map(item => item.good);
+                    this.comment_badnum = result.data.data.map(item => item.bad)
+                    this.comment_time = result.data.data.map(item => item.time);
+                    this.comment_head_src = result.data.data.map(item => item.src);
+                    if (scrollToTop) this.$nextTick(() => { if(this.$refs.commentsTop) this.$refs.commentsTop.scrollIntoView({block:'start',behavior:'smooth'}); });
+                    for (var i = 0; i < result.data.data.length; i++)
+                        this.numflag.push(result.data.data[i].reaction || 0); //服务端持久化状态
+                    console.log(result.data.data);
+                })
+                axios.post("/get_goodcomment", {
+                    name: major,
+                }).then((result) => {
+                    this.good_comment = result.data.data;
+                })
+                axios.post("/get_badcomment", {
+                    name: major,
+                }).then((result) => {
+                    this.bad_comment = result.data.data;
+                })
+                axios.post("/get_naturecomment", {
+                    name: major,
+                }).then((result) => {
+                    this.nature_comment = result.data.data;
+                })
+            },
+            mycomment_submit() {  //我的评论进行提交
+                if (this.reviewBusy || !this.init_model_flag) return;
+                if (this.mycomment.trim() === "")
+                    cocoMessage.info("请输入评论内容！", 1000);
+                else {
+                    this.reviewBusy = true;
+                
+                    return axios.post("/submit_comment", {
+                        username: this.username,
+                        identify: this.identify,
+                        comment: this.mycomment,
+                        emotion: 0,
+                        good: 0,
+                        bad: 0,
+                        time: 0, //当前时间在后端获取
+                        src: "icon (1)",
+                        major: this.trend_major
+                    }).then((result) => {
+                        if (result.data == 1) {
+                            cocoMessage.success("提交评论成功!", 1000);
+                            this.get_comment(this.trend_major)
+                            this.mycomment = ""
+                        }
+                        else
+                            cocoMessage.error("提交评论失败!", 1000);
+                    }).finally(() => this.reviewBusy = false);
+                }
+            },
+            zanadd(idx) { return this.setReaction(idx,1); },
+            caiadd(idx) { return this.setReaction(idx,-1); },
+            setReaction(idx,state) {
+                const id=this.comment_id[idx];
+                if(this.reactionBusy[id])return;
+                this.$set(this.reactionBusy,id,true);
+                const target=this.numflag[idx]===state?0:state;
+                return axios.put('/api/comments/'+id+'/reaction',{state:target}).then(r=>{
+                    // Ignore a reply after switching professional category/page.
+                    if(this.comment_id[idx]!==id)return;
+                    this.$set(this.comment_goodnum,idx,r.data.data.good);
+                    this.$set(this.comment_badnum,idx,r.data.data.bad);
+                    this.$set(this.numflag,idx,r.data.data.reaction);
+                }).catch(e=>{
+                    cocoMessage.error(e.response&&e.response.status===401?'请先登录后评价评论':e.response&&e.response.data&&(e.response.data.message||e.response.data.msg)||'评价失败，请重试',2000);
+                }).finally(()=>this.$set(this.reactionBusy,id,false));
+            },
+            loadVolunteerPolicy() {
+                return axios.get('/data/volunteer-312-policy.json').then(response => {
+                    this.volunteerPolicy = response.data; this.volunteerPolicyLoaded = true;
+                }).catch(() => { this.volunteerPolicyLoaded = false; this.volunteerNotice = '选科规则加载失败，请刷新页面再试'; });
+            },
+            volunteerSupported() {
+                return this.volunteerPolicyLoaded && this.volunteerPolicy &&
+                    Object.prototype.hasOwnProperty.call(this.volunteerPolicy.firstExamYears, this.student_province);
+            },
+            volunteerProvinceNotice() {
+                if (!this.volunteerPolicyLoaded) return '正在加载3+1+2选科规则，加载完成后可查询';
+                if (!this.volunteerSupported()) return this.student_province + '暂不支持3+1+2志愿导航，历史高考统计仍可查看';
+                return this.student_province + '自' + this.volunteerPolicy.firstExamYears[this.student_province] +
+                    '年起实行3+1+2。' + this.volunteerPolicy.dataNotice;
+            },
+            volunteerSubjectsValid() {
+                return ['物理','历史'].indexOf(this.main_subject) >= 0 && this.second_subject.length === 2 &&
+                    this.second_subject[0] !== this.second_subject[1] && this.second_subject.every(s => ['化学','生物','政治','地理'].indexOf(s) >= 0);
+            },
+            canSubmitVolunteer() {
+                const score = Number(this.select_score);
+                return this.volunteerSupported() && this.volunteerSubjectsValid() && Number.isInteger(score) && score >= 0 && score <= 750;
+            },
+            resetVolunteerResults() {
+                this.majorRequest++; this.majorQuery = null; this.majorlist = [];
+                this.majorTotal = 0; this.majorPages = 0; this.majorPage = 1; this.major_load = 0; this.volunteerNotice = '';
+            },
+            main_select(subject) {
+                if (['物理','历史'].indexOf(subject) < 0) return;
+                this.main_subject = subject;
+            },
+            second_select(subject) {
+                if (['化学','生物','政治','地理'].indexOf(subject) < 0) return;
+                const index = this.second_subject.indexOf(subject);
+                if (index >= 0) this.second_subject.splice(index, 1);
+                else if (this.second_subject.length < 2) this.second_subject.push(subject);
+                else { cocoMessage.info('最多选择两个再选科目', 1000); return; }
+            },
+            select_school_province(province) { this.school_province = province; },
+            select_school_level(level) { this.school_level = level; },
+            schoolImageFallback(event) {
+                if (!event.target.src.endsWith('/placeholder.svg')) event.target.src = '../img/school_icon/placeholder.svg';
+            },
+            start_select() {
+                if (!this.volunteerSupported()) { cocoMessage.error(this.volunteerProvinceNotice(), 2000); return; }
+                if (!this.canSubmitVolunteer()) { cocoMessage.error('请选择首选一科、再选两科，并填写正确分数', 2000); return; }
+                this.resetVolunteerResults();
+                this.majorQuery = {examMode: '3+1+2', score_province: this.student_province,
+                    firstSubject: this.main_subject, secondarySubjects: this.second_subject.slice(),
+                    school_province: this.school_province, school_level: this.school_level, score: Number(this.select_score), dataYear: this.majorYear ? Number(this.majorYear) : null};
+                this.majorSort = 'default';
+                
+                return this.loadMajorPage(1,true,true);
+            },
+            loadMajorPage(page, scrollToResults, recordIntent = false) {
+                if (!this.majorQuery) return;
+                const request = ++this.majorRequest;
+                let loaded = false;
+                this.major_load = 1; this.volunteerNotice = ''; this.volunteerFailed = false;
+                return axios.post('/start_select', Object.assign({}, this.majorQuery,
+                    {pageNum: Math.max(1, page), pageSize: 10, sort: this.majorSort}))
+                    .then(result => {
+                        if (request !== this.majorRequest) return;
+                        const data = result.data.data;
+                        if(recordIntent && this.recordVolunteerIntent) this.recordVolunteerIntent();
+                        this.majorlist = data.records; this.major_leghth = data.total;
+                        this.majorTotal = data.total; this.majorPage = data.pageNum; this.majorPages = data.pages;
+                        loaded = true;
+                        if (!data.total) this.volunteerNotice = '当前条件下暂无录取记录，可尝试其他年份或放宽筛选。空结果可能来自数据缺口或条件不匹配，不代表无院校可报考。';
+                    }).catch(error => {
+                        if (request === this.majorRequest) {
+                            this.majorlist = []; this.majorTotal = 0; this.majorPages = 0; this.volunteerFailed = true;
+                            this.volunteerNotice = error.response && error.response.data && error.response.data.msg || '查询失败，请检查输入或稍后重试';
+                            cocoMessage.error(this.volunteerNotice, 2000);
+                        }
+                    }).finally(() => {
+                        if (request !== this.majorRequest) return;
+                        this.major_load = 0;
+                        this.major_flag = 0;
+                        if (loaded && scrollToResults && this.$refs && this.$refs.volunteerResults) {
+                            if (page > 1) this.$nextTick(() => this.$refs.volunteerResults.scrollIntoView({block:'start', inline:'nearest'}));
+                        }
+                    });
+            },
+            sortByScoreAscending() {
+                this.majorSort = 'scoreAsc'; this.loadMajorPage(1);
+            },
+            sortByScoreDescending() {
+                this.majorSort = 'scoreDesc'; this.loadMajorPage(1);
+            },
+            restore() {
+                this.majorSort = 'default'; this.loadMajorPage(1);
+            },
+
+        }
+    })
+</script></body></html>

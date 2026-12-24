@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>登录 · 智报未来</title>
+  <link rel="icon" href="../img/index_logo.png">
+  <link rel="stylesheet" href="../CSS/ui.css">
+  <link rel="stylesheet" href="../CSS/ui-pages.css"><link rel="stylesheet" href="../CSS/platform-v2.css">
+  <script src="../JS/alert.js"></script>
+  <script src="../JS/axios-0.18.0.js"></script>
+<script src="../JS/auth.js"></script>
+  <script src="../JS/Login.js"></script>
+  <script src="../JS/three.r1234.min.js"></script>
+  <script src="../JS/vanta_clouds.min.js"></script>
+</head>
+
+<body class="auth-page standalone"><div class="auth">
+  <aside id="clouds_backgound" class="auth-brand promo">
+    <div><a class="brand" href="index.html"><img src="../img/index_logo.png" alt="">智报未来</a><div class="motto"><h1>探索适合你的<br>院校与专业</h1><p>从兴趣出发，为志愿选择多一份把握。</p></div></div>
+  </aside>
+  <main class="auth-body loginSide">
+    <form class="login ui-card card" id="login-form" novalidate>
+      <div class="between"><h2 id="item">登录</h2><a href="index.html" class="link">← 返回首页</a></div>
+      <label class="inputBx" for="username">用户名<input id="username" type="text" autocomplete="username" placeholder="请输入用户名"></label>
+      <label class="inputBx" for="password">密码<input id="password" type="password" autocomplete="current-password" placeholder="请输入密码"></label>
+      <label class="inputBx signin_need" for="phone">手机号<input id="phone" type="tel" autocomplete="tel" placeholder="请输入手机号"></label>
+      <label class="inputBx signin_need" for="email">邮箱<input id="email" type="email" autocomplete="email" placeholder="请输入邮箱"></label>
+      <fieldset class="signin_need"><legend>性别</legend><div class="auth-options"><label><input type="radio" name="gender" value="男" checked>男</label><label><input type="radio" name="gender" value="女">女</label><label><input type="radio" name="gender" value="未知">未知</label></div></fieldset>
+      <fieldset class="signin_need"><legend>身份</legend><div class="auth-options"><label><input type="radio" name="identify" value="高考生" checked>高考生</label><label><input type="radio" name="identify" value="本科生">本科生</label><label><input type="radio" name="identify" value="教师">教师</label></div></fieldset>
+      <p id="login-error" class="form-error" role="alert"></p>
+      <button class="ui-button primary" type="submit" id="enter">登录</button>
+      <div class="links"><span title="密码找回暂未开放">忘记密码（暂未开放）</span><button type="button" id="type" class="ui-link">切换注册</button></div>
+
+    </form>
+  </main></div>
+</body>
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+  if (!matchMedia("(min-width:768px) and (prefers-reduced-motion:no-preference)").matches) return;
+  try { VANTA.CLOUDS({
+    el: "#clouds_backgound",
+    mouseControls: false,
+    touchControls: false,
+    gyroControls: false,
+    minHeight: 200.00,
+    minWidth: 200.00,
+    skyColor: 0x41b0ca
+
+  }); } catch(error) { console.warn('登录背景动画暂不可用'); }
+  });
+</script>
+
+</html>

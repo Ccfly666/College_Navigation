@@ -1,0 +1,167 @@
+{
+  "files": [
+    {
+      "province": "云南",
+      "url": "https://zsb.xujc.com/2026/1127/c8003a174298/page.htm",
+      "file": "xujc-2026-ce00a1a5.html",
+      "bytes": 75931,
+      "sha256": "68a1d9d8d882daf9f8aab4ad44fe32161c327bc984d1ad45bf0ff76de724ce64",
+      "rows": 33
+    },
+    {
+      "province": "内蒙古",
+      "url": "https://zsb.xujc.com/2026/1207/c8003a174457/page.htm",
+      "file": "xujc-2026-4fa95f0b.html",
+      "bytes": 70795,
+      "sha256": "6752ed74524b1bd6e45f01c5ef0c3e9f2b1060cfd3a9253c7b6c1cd1840398ba",
+      "rows": 31
+    },
+    {
+      "province": "四川",
+      "url": "https://zsb.xujc.com/2026/1125/c8003a174255/page.htm",
+      "file": "xujc-2026-981aae92.html",
+      "bytes": 76599,
+      "sha256": "574afe377647da065a41ff2418ff3758195de7f214b5beb9fdeb30c48ba9ed24",
+      "rows": 37
+    },
+    {
+      "province": "宁夏",
+      "url": "https://zsb.xujc.com/2026/1125/c8003a174262/page.htm",
+      "file": "xujc-2026-b65a0dfa.html",
+      "bytes": 65512,
+      "sha256": "ef0d584a4eb9e024e15e845e411ffe5ba3c5cacf094140b41992e212cca72a1f",
+      "rows": 13
+    },
+    {
+      "province": "安徽",
+      "url": "https://zsb.xujc.com/2026/1207/c8003a174458/page.htm",
+      "file": "xujc-2026-a88467ba.html",
+      "bytes": 73332,
+      "sha256": "8a9c06f026edb6e438668eb13c549f4c8ecacf8f04ee2a3f39f7ac87db99cbb7",
+      "rows": 34
+    },
+    {
+      "province": "山西",
+      "url": "https://zsb.xujc.com/2026/1127/c8003a174300/page.htm",
+      "file": "xujc-2026-4ccea2d1.html",
+      "bytes": 75783,
+      "sha256": "16ee2b1652af2c350fe80b5770d67cc380e544c81202d9d9e594e3c7f1d9b1e4",
+      "rows": 35
+    },
+    {
+      "province": "广东",
+      "url": "https://zsb.xujc.com/2026/1125/c8003a174253/page.htm",
+      "file": "xujc-2026-2d3b0fd9.html",
+      "bytes": 77184,
+      "sha256": "07db0c6e7fdab835eed8eb26dc2b2207e9f952c01cb65c97585c4c8ccaf34694",
+      "rows": 38
+    },
+    {
+      "province": "广西",
+      "url": "https://zsb.xujc.com/2026/1127/c8003a174302/page.htm",
+      "file": "xujc-2026-c49971d0.html",
+      "bytes": 80723,
+      "sha256": "2a028e7e9bb3e31aa41f9ca0f25cdd1c88f4377de4bc728167c39e9fed6bc128",
+      "rows": 45
+    },
+    {
+      "province": "江苏",
+      "url": "https://zsb.xujc.com/2026/1207/c8003a174461/page.htm",
+      "file": "xujc-2026-eee4f908.html",
+      "bytes": 83594,
+      "sha256": "f1ff952483dfe1391485f2201be577a1eebce8a71847849603cb13a301c49025",
+      "rows": 51
+    },
+    {
+      "province": "河北",
+      "url": "https://zsb.xujc.com/2026/0721/c8003a172167/page.htm",
+      "file": "xujc-2026-674ca7d7.html",
+      "bytes": 67753,
+      "sha256": "b9f20d4bf756bf35585c19f5e0763be15a93e89d9d498500a9cea233ff923f47",
+      "rows": 31
+    },
+    {
+      "province": "河南",
+      "url": "https://zsb.xujc.com/2026/1130/c8003a174339/page.htm",
+      "file": "xujc-2026-c4b2e6f9.html",
+      "bytes": 84376,
+      "sha256": "c7bc9452759359bd69988a8a5284f97f64f33fe23b34fe170a87c6f91503ffe8",
+      "rows": 53
+    },
+    {
+      "province": "湖北",
+      "url": "https://zsb.xujc.com/2026/1125/c8003a174261/page.htm",
+      "file": "xujc-2026-57ffa94b.html",
+      "bytes": 73474,
+      "sha256": "d99a2f29da5549250432271c011abf95ef956e174a496ddba7b943399160e8a7",
+      "rows": 30
+    },
+    {
+      "province": "湖南",
+      "url": "https://zsb.xujc.com/2026/1127/c8003a174299/page.htm",
+      "file": "xujc-2026-08f48047.html",
+      "bytes": 74811,
+      "sha256": "77e98d21f2ea0852794a20efa945dd76f7de374d5adad27903846d0267ca8075",
+      "rows": 33
+    },
+    {
+      "province": "甘肃",
+      "url": "https://zsb.xujc.com/2026/1125/c8003a174252/page.htm",
+      "file": "xujc-2026-f997569e.html",
+      "bytes": 70993,
+      "sha256": "518726f0eb75ea7adb1742b76f04598ef581be410e3eb107b91ef6be19d2e38d",
+      "rows": 25
+    },
+    {
+      "province": "福建",
+      "url": "https://zsb.xujc.com/2026/1125/c8003a174250/page.htm",
+      "file": "xujc-2026-7b14a21b.html",
+      "bytes": 84019,
+      "sha256": "664d487dca365a902f7b1809603b6ec40c4fb41350a76422f6af50ac4f4e25d3",
+      "rows": 58
+    },
+    {
+      "province": "贵州",
+      "url": "https://zsb.xujc.com/2026/0722/c8003a172169/page.htm",
+      "file": "xujc-2026-e91f2cf8.html",
+      "bytes": 67719,
+      "sha256": "424e2390b8f5b3f2e9ba3af81610b10b7659127ec449d749ae1dccfe567a077a",
+      "rows": 31
+    },
+    {
+      "province": "辽宁",
+      "url": "https://zsb.xujc.com/2026/0721/c8003a172156/page.htm",
+      "file": "xujc-2026-d6174302.html",
+      "bytes": 64045,
+      "sha256": "7ee6e749971df359aee8d8a1fdbc3e88173326a8f4f98271246cf547212eb9ff",
+      "rows": 18
+    },
+    {
+      "province": "陕西",
+      "url": "https://zsb.xujc.com/2026/1207/c8003a174459/page.htm",
+      "file": "xujc-2026-7049339b.html",
+      "bytes": 67538,
+      "sha256": "ef14981aa84dc6c972e8231f86e9bacdf2bc795ab8c015ef6cd3e88b7b712d0b",
+      "rows": 23
+    },
+    {
+      "province": "青海",
+      "url": "https://zsb.xujc.com/2026/0723/c8003a172198/page.htm",
+      "file": "xujc-2026-e5414441.html",
+      "bytes": 65746,
+      "sha256": "974df570b9f9bffd986cb18735a780f46890aafd594d2ca506efee477539de63",
+      "rows": 24
+    },
+    {
+      "province": "黑龙江",
+      "url": "https://zsb.xujc.com/2026/1207/c8003a174462/page.htm",
+      "file": "xujc-2026-e1327c0d.html",
+      "bytes": 65902,
+      "sha256": "16bfd8d2cff90253476c7b0cec4c9d46b2a8fced2e9271e01b98ed2cf82659db",
+      "rows": 14
+    }
+  ],
+  "issues": [],
+  "rights": "University copyright; no open data license found. Extracted numeric admissions facts with attribution for local educational reference; HTML retained locally for verification, not included in JAR. No logo reuse permission inferred.",
+  "robots": "/robots.txt returned 404; small sequential public-page requests, no access controls bypassed."
+}

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock图表示例（非业务统计）</title>
+    <script src="../../JS/echarts.min.js"></script>
+    <style>
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #409eff;
+            margin: 10px 0;
+        }
+
+        .stat-title {
+            color: #909399;
+        }
+
+        .chart-box {
+            height: 400px;
+            min-width: 500px;
+            border: 1px solid #ebeef5;
+            border-radius: 8px;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+<aside style="position:relative;z-index:9999;padding:10px 18px;background:#eef3fb;color:#24436c">开发测试示例 · 不写入正式业务数据 · <a href="../index.html">返回正式首页</a></aside>
+    <div class="manage  dashboard " style="display: block;">
+        <h2>社团管理系统数据看板</h2>
+        <!-- 统计卡片 -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-title">今日访问量</div>
+                <div class="stat-value" id="totalMembers">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">用户总数</div>
+                <div class="stat-value" id="totalActivities">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">社团总数</div>
+                <div class="stat-value" id="totalDepartments">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">待办社团事件总数</div>
+                <div class="stat-value" id="completionRate">0%</div>
+            </div>
+        </div>
+
+        <!-- 图表容器 -->
+        <div class="chart-container">
+            <div id="memberChart" class="chart-box"></div>
+            <div id="departmentChart" class="chart-box"></div>
+            <div id="activityChart" class="chart-box"></div>
+            <div id="taskChart" class="chart-box"></div>
+        </div>
+    </div>
+</body>
+<script>
+    const mockData = {
+        totalMembers: 356,
+        totalActivities: 28,
+        totalDepartments: 8,
+        completionRate: 82,
+
+        memberGrowth: [50, 120, 200, 280, 320, 356],
+        departments: [
+            { name: '技术部', value: 56 },
+            { name: '外联部', value: 45 },
+            { name: '宣传部', value: 38 },
+            { name: '组织部', value: 42 },
+            { name: '财务部', value: 28 },
+        ],
+        activityTypes: [
+            { name: '会议', value: 12 },
+            { name: '培训', value: 8 },
+            { name: '团建', value: 5 },
+            { name: '比赛', value: 3 },
+        ],
+        activeTrend: [65, 78, 86, 72, 80, 92, 85]
+    };
+
+    // 初始化统计卡片
+    document.getElementById('totalMembers').textContent = mockData.totalMembers;
+    document.getElementById('totalActivities').textContent = mockData.totalActivities;
+    document.getElementById('totalDepartments').textContent = mockData.totalDepartments;
+    document.getElementById('completionRate').textContent = mockData.completionRate + '%';
+
+    // 成员增长柱状图
+    const memberChart = echarts.init(document.getElementById('memberChart'));
+    memberChart.setOption({
+        title: { text: '访问量趋势', left: 'center' },
+        xAxis: {
+            type: 'category',
+            data: ['1月', '2月', '3月', '4月', '5月', '6月']
+        },
+        yAxis: { type: 'value' },
+        series: [{
+            data: mockData.memberGrowth,
+            type: 'bar',
+            itemStyle: { color: '#409eff' },
+            label: { show: true }
+        }]
+    });
+
+    // 部门分布饼图
+    const departmentChart = echarts.init(document.getElementById('departmentChart'));
+    departmentChart.setOption({
+        title: { text: '社团种类比例', left: 'center' },
+        tooltip: { trigger: 'item' },
+        series: [{
+            type: 'pie',
+            radius: '60%',
+            data: mockData.departments,
+            emphasis: { itemStyle: { shadowBlur: 10 } },
+            label: { formatter: '{b}: {c}人' }
+        }]
+    });
+
+    // 活动类型饼图
+    const taskChart = echarts.init(document.getElementById('taskChart'));
+    taskChart.setOption({
+        title: { text: '社团事件类型分布', left: 'center' },
+        tooltip: { trigger: 'item' },
+        series: [{
+            type: 'pie',
+            radius: [20, '60%'],
+            roseType: 'radius',
+            data: mockData.activityTypes,
+            label: { formatter: '{b}: {c}次' }
+        }]
+    });
+
+    // 活跃趋势折线图
+    const activityChart = echarts.init(document.getElementById('activityChart'));
+    activityChart.setOption({
+        title: { text: '用户活跃趋势', left: 'center' },
+        xAxis: {
+            type: 'category',
+            data: ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
+        },
+        yAxis: { type: 'value' },
+        series: [{
+            data: mockData.activeTrend,
+            type: 'line',
+            smooth: true,
+            areaStyle: { color: '#409eff20' },
+            lineStyle: { color: '#409eff' },
+            itemStyle: { color: '#409eff' }
+        }]
+    });
+
+    // 窗口变化时自适应
+    window.addEventListener('resize', () => {
+        memberChart.resize();
+        departmentChart.resize();
+        activityChart.resize();
+        taskChart.resize();
+    });
+</script>
+
+</html>

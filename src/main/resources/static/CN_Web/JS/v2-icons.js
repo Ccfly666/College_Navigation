@@ -1,0 +1,1 @@
+Vue.component('ico',{functional:true,props:['n'],render(h,ctx){const [tag,props,kids]=lucide.icons[ctx.props.n]||lucide.icons.Circle;return h(tag,{...ctx.data,attrs:{...props,width:20,height:20,'stroke-width':1.85,'aria-hidden':'true'}},kids.map(([t,p])=>h(t,{attrs:p})))}})

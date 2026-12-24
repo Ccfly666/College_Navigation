@@ -1,0 +1,1094 @@
+[
+  {
+    "type": "directory",
+    "oid": "ba376bb26dd6f2a40177d61175a3c5ec3bff81f7",
+    "size": 0,
+    "path": "data/2025/anhui"
+  },
+  {
+    "type": "directory",
+    "oid": "8e21646890fd094d84f485404ebef9b6791f9c4c",
+    "size": 0,
+    "path": "data/2025/beijing"
+  },
+  {
+    "type": "directory",
+    "oid": "b00ea64796bf84299c7f74dcdaae22b3408602cc",
+    "size": 0,
+    "path": "data/2025/chongqing"
+  },
+  {
+    "type": "directory",
+    "oid": "7b51619f1be778ec234b69d8c367d6e45b46d4a6",
+    "size": 0,
+    "path": "data/2025/fujian"
+  },
+  {
+    "type": "directory",
+    "oid": "a23c4e762f8b25f5241d16838a8ee1a1dc4ce164",
+    "size": 0,
+    "path": "data/2025/gansu"
+  },
+  {
+    "type": "directory",
+    "oid": "436c987979220a3b22fa679965d7e0d61158818f",
+    "size": 0,
+    "path": "data/2025/guangdong"
+  },
+  {
+    "type": "directory",
+    "oid": "92bec2d2c6aef738fff6c1d7bd5543f4050bfe37",
+    "size": 0,
+    "path": "data/2025/guangxi"
+  },
+  {
+    "type": "directory",
+    "oid": "1a6c040511027b9ff3b1c92f96b51949ce090e38",
+    "size": 0,
+    "path": "data/2025/guizhou"
+  },
+  {
+    "type": "directory",
+    "oid": "2d7a09000317ffed2025196f8cdc5d4cd4cc3c76",
+    "size": 0,
+    "path": "data/2025/hainan"
+  },
+  {
+    "type": "directory",
+    "oid": "c0b3569493987df57a950e54e58a931ad420e503",
+    "size": 0,
+    "path": "data/2025/hebei"
+  },
+  {
+    "type": "directory",
+    "oid": "5858f44d8deac6cdb62c169db8186bc84e95be9b",
+    "size": 0,
+    "path": "data/2025/heilongjiang"
+  },
+  {
+    "type": "directory",
+    "oid": "e149d90cf29b3d9822e4bae8280e4ea0fa56e9e2",
+    "size": 0,
+    "path": "data/2025/henan"
+  },
+  {
+    "type": "directory",
+    "oid": "094bedd15c64eef582886cdc6f1ef1351596c20a",
+    "size": 0,
+    "path": "data/2025/hubei"
+  },
+  {
+    "type": "directory",
+    "oid": "21c01d41a2855044be04359e4bb641bf6e9c263a",
+    "size": 0,
+    "path": "data/2025/hunan"
+  },
+  {
+    "type": "directory",
+    "oid": "0ded5a861969260bc7c1e3177a68d39597ecea3b",
+    "size": 0,
+    "path": "data/2025/jiangsu"
+  },
+  {
+    "type": "directory",
+    "oid": "bdc32cafdfab967ce651bec69d12c65a48cf94e2",
+    "size": 0,
+    "path": "data/2025/jiangxi"
+  },
+  {
+    "type": "directory",
+    "oid": "b1586673dc11d601cd2c5392789f442c229afc1f",
+    "size": 0,
+    "path": "data/2025/jilin"
+  },
+  {
+    "type": "directory",
+    "oid": "4cba7bbdd388868f17a83c832549c08a4d79a4d4",
+    "size": 0,
+    "path": "data/2025/liaoning"
+  },
+  {
+    "type": "directory",
+    "oid": "0a00af52d075c98ebdaa139f4373f7fdababcf61",
+    "size": 0,
+    "path": "data/2025/neimenggu"
+  },
+  {
+    "type": "directory",
+    "oid": "a39d950844f26e1168953b3f162411c55727fd58",
+    "size": 0,
+    "path": "data/2025/ningxia"
+  },
+  {
+    "type": "directory",
+    "oid": "bdcab845e5aa4f7333a88285c3921391f4e14364",
+    "size": 0,
+    "path": "data/2025/qinghai"
+  },
+  {
+    "type": "directory",
+    "oid": "69f882028c740acf0a6c95a4ec5e9e8079e83bbb",
+    "size": 0,
+    "path": "data/2025/shaanxi"
+  },
+  {
+    "type": "directory",
+    "oid": "b98d125c2c79b4e2f49910644494a345591d77dd",
+    "size": 0,
+    "path": "data/2025/shandong"
+  },
+  {
+    "type": "directory",
+    "oid": "32dd27f540a8504cf48fdace39992508deccfe5a",
+    "size": 0,
+    "path": "data/2025/shanghai"
+  },
+  {
+    "type": "directory",
+    "oid": "4e0db779a6dfd2855c31f80bb05a8b698b94e8cf",
+    "size": 0,
+    "path": "data/2025/shanxi"
+  },
+  {
+    "type": "directory",
+    "oid": "c902e19650a36d378db4a3184fe4ff08bbb76167",
+    "size": 0,
+    "path": "data/2025/sichuan"
+  },
+  {
+    "type": "directory",
+    "oid": "6440ec61ac7cc334b684d541a3edc673d2c637a3",
+    "size": 0,
+    "path": "data/2025/tianjin"
+  },
+  {
+    "type": "directory",
+    "oid": "7edd6df78fd703e3a9799bdc7e5f87f79021bd67",
+    "size": 0,
+    "path": "data/2025/xinjiang"
+  },
+  {
+    "type": "directory",
+    "oid": "c5796feba4e062809a3c63ee76baaadfe90e20db",
+    "size": 0,
+    "path": "data/2025/xizang"
+  },
+  {
+    "type": "directory",
+    "oid": "1c4f945f07d6f07616b2d6292bf55f6f0d3d475e",
+    "size": 0,
+    "path": "data/2025/yunnan"
+  },
+  {
+    "type": "directory",
+    "oid": "eb3b8061c6b29ee6dcb97cf7444a0bde16040c77",
+    "size": 0,
+    "path": "data/2025/zhejiang"
+  },
+  {
+    "type": "file",
+    "oid": "ba7ccd51e71c3a0bd8b163f7fbfb7119120e1c01",
+    "size": 14340,
+    "path": "data/2025/.DS_Store"
+  },
+  {
+    "type": "file",
+    "oid": "05107071dff642a7d1e624ce68aeea4490a79711",
+    "size": 5236776,
+    "path": "data/2025/anhui/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "9d88c7f0e377390e064e1f7072f36c71ef24f5f4",
+    "size": 2135803,
+    "path": "data/2025/anhui/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "7dfa24a008edd9a036319903c9dd7ac1dc13b54d",
+    "size": 12274,
+    "path": "data/2025/anhui/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "c7721404cbc0c566331391add06296b7e7559368",
+    "size": 232003,
+    "path": "data/2025/anhui/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "bc4cb9de045d6c3bea4a5018150cdf30f30b5b39",
+    "size": 66190,
+    "path": "data/2025/anhui/score-range.csv"
+  },
+  {
+    "type": "file",
+    "oid": "945b320b1d8678a02c6aba1a51040a5a1e8da49d",
+    "size": 1205806,
+    "path": "data/2025/beijing/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "469cd1c0dafc53a507f2f0442dec3fbccf37129f",
+    "size": 631769,
+    "path": "data/2025/beijing/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "11e2ec9681afdb97a3e4a189f0e19a1b1f69c178",
+    "size": 7983,
+    "path": "data/2025/beijing/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "49fa5e4c9a44a939547e169199b193fb9b4a1770",
+    "size": 69133,
+    "path": "data/2025/beijing/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "217be72b199d01a6a212d1120c00840c50fe5263",
+    "size": 22364,
+    "path": "data/2025/beijing/score-range.csv"
+  },
+  {
+    "type": "file",
+    "oid": "351aa86a12b78c425eef83e35c8d470a545a9ee0",
+    "size": 4869895,
+    "path": "data/2025/chongqing/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "31e071afec1f5c3330a642e5fc097ff813162d5b",
+    "size": 4701048,
+    "path": "data/2025/chongqing/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "de771f1571bb47b381abfd2542b08afec4ef2f4a",
+    "size": 12495,
+    "path": "data/2025/chongqing/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "1aab975b1dee27583c58cceb385ee4e30cc8e18b",
+    "size": 526250,
+    "path": "data/2025/chongqing/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "2e12e479ac0a8636df619a4fac14989a6f663357",
+    "size": 65979,
+    "path": "data/2025/chongqing/score-range.csv"
+  },
+  {
+    "type": "file",
+    "oid": "18ce87f5f740eebe14f8213e94b07b2331cee712",
+    "size": 3823414,
+    "path": "data/2025/fujian/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "570287b6a7fd736bd0131cb537e6df7f773806de",
+    "size": 2197409,
+    "path": "data/2025/fujian/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "522aee4ea2d1f1fa81549219ddda5e1384fb516a",
+    "size": 12233,
+    "path": "data/2025/fujian/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "5ca7a4a2423bfd0a8c3c06f1c4f4723418d11020",
+    "size": 277256,
+    "path": "data/2025/fujian/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "a99d125699d6eadba0ae0d176207fda3ab83df18",
+    "size": 62965,
+    "path": "data/2025/fujian/score-range.csv"
+  },
+  {
+    "type": "file",
+    "oid": "96fb96d932fcfcb0b379c90e3710d040495da546",
+    "size": 3858714,
+    "path": "data/2025/gansu/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "f618a5bad07ad2547fb138d8352806ce1b15dcd2",
+    "size": 1482782,
+    "path": "data/2025/gansu/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "09a72adcc75fcccd888ce228644d43577412d7fc",
+    "size": 12465,
+    "path": "data/2025/gansu/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "b68be3f017e01d210973f6e79d3d986ce2c2bd77",
+    "size": 181778,
+    "path": "data/2025/gansu/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "0d5c2b91970c180c2121348d749a5c184e76b28d",
+    "size": 88083,
+    "path": "data/2025/gansu/score-range.csv"
+  },
+  {
+    "type": "file",
+    "oid": "99d54313d6dc9bd1bdf8c26ee778aa4abfbf6c7e",
+    "size": 5552979,
+    "path": "data/2025/guangdong/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "284541d3c6d22106d5c3ae299978ab609fc74322",
+    "size": 2007623,
+    "path": "data/2025/guangdong/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "f105ddf9a56fa04e682ea98d70bd20bf0131e164",
+    "size": 12045,
+    "path": "data/2025/guangdong/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "5e8981ad2a450cf015a0e9e783a2c40c43f4e640",
+    "size": 167479,
+    "path": "data/2025/guangdong/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "f1e25e71abf9b1157dbde15623609e6bcae37657",
+    "size": 81341,
+    "path": "data/2025/guangdong/score-range.csv"
+  },
+  {
+    "type": "file",
+    "oid": "342cb6f7ea2ddc28f854dd72f6e6b77fecfce478",
+    "size": 6098336,
+    "path": "data/2025/guangxi/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "dc87dc5bd49e62b73c72eef75eb7f242be184286",
+    "size": 2863848,
+    "path": "data/2025/guangxi/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "536d7c53f6b9085cc5ccebdd3158f5f0053e864e",
+    "size": 11336,
+    "path": "data/2025/guangxi/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "528bc27b466c25c85a1e6f3e5ba9b8dc3df87a67",
+    "size": 267090,
+    "path": "data/2025/guangxi/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "9b7be5a8dd3e1caf70250013c1f29fb4be28ad24",
+    "size": 64398,
+    "path": "data/2025/guangxi/score-range.csv"
+  },
+  {
+    "type": "file",
+    "oid": "c1017eeb2f15a825a7cd5b1457f6e721e723c0a7",
+    "size": 6399101,
+    "path": "data/2025/guizhou/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "f6f9350e3189affea08928e3d42ca12b84a02969",
+    "size": 7569169,
+    "path": "data/2025/guizhou/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "38fec42558a4dad03c64553f326cef1d3e7bbf97",
+    "size": 13920,
+    "path": "data/2025/guizhou/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "0817e24de56e7472dc1dba16963a6cbf921101ab",
+    "size": 705260,
+    "path": "data/2025/guizhou/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "9574d02026941ff6abc08470811ac4ae5edd0bca",
+    "size": 90968,
+    "path": "data/2025/guizhou/score-range.csv"
+  },
+  {
+    "type": "file",
+    "oid": "29afed36b107cdecf02795b337b37d6503af738e",
+    "size": 1791759,
+    "path": "data/2025/hainan/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "fd7a049a02e0e443db9d6cb94fd9cb8b7a7a3ff6",
+    "size": 728679,
+    "path": "data/2025/hainan/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "89a8714990ef72bcfdac599b28f1023a84f6f5e3",
+    "size": 8922,
+    "path": "data/2025/hainan/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "b89ce0a7cdfba5d71e2c4742768cb9ff8a963820",
+    "size": 112185,
+    "path": "data/2025/hainan/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "0c89afd5a6305cbfaae5cc113d3cdcc8b62c0ed7",
+    "size": 35048,
+    "path": "data/2025/hainan/score-range.csv"
+  },
+  {
+    "type": "file",
+    "oid": "743b91352d6a3e118bcb887945f3f2239caa3dbb",
+    "size": 7306147,
+    "path": "data/2025/hebei/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "e361f6df278867dc95fb77363bdc95d4226d6995",
+    "size": 7361360,
+    "path": "data/2025/hebei/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "d00669dbc0175a4f852a6439dacb9ef9d80ea887",
+    "size": 11527,
+    "path": "data/2025/hebei/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "b094cc938a4f0aef3a5ee9d59d16de18107f6664",
+    "size": 606677,
+    "path": "data/2025/hebei/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "24b35c33eb8fbaa5108761ec1767b0789012f45b",
+    "size": 75413,
+    "path": "data/2025/hebei/score-range.csv"
+  },
+  {
+    "type": "file",
+    "oid": "ee87381c882f0d12101645b4f060b0a457531689",
+    "size": 2348073,
+    "path": "data/2025/heilongjiang/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "a31bc5c93288f0b412a0400727f92d48101faa75",
+    "size": 1369970,
+    "path": "data/2025/heilongjiang/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "b902dfd5da072f2247668f1611a4b82ce56c963f",
+    "size": 11286,
+    "path": "data/2025/heilongjiang/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "cfbf0984e9ca9bb4adad3c4b71b039ed2850f5b2",
+    "size": 157979,
+    "path": "data/2025/heilongjiang/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "93230a7a8653530724b1a224419f5519e1ff4dc4",
+    "size": 76551,
+    "path": "data/2025/heilongjiang/score-range.csv"
+  },
+  {
+    "type": "file",
+    "oid": "5cfc13b9241fb3ba5e689973715b1e7d4c44b77b",
+    "size": 7927274,
+    "path": "data/2025/henan/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "473262a04ed2de5db8aa90340357e357c9e7b9b5",
+    "size": 3056449,
+    "path": "data/2025/henan/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "a3bab99de09ac1736366bb9fe772692cb720a77e",
+    "size": 12246,
+    "path": "data/2025/henan/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "1cb4a8ea799bacc34bc644d451911401eaebcc44",
+    "size": 243441,
+    "path": "data/2025/henan/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "db62c64a3b03dbaf11deaf236ba5ae06dd01b9ea",
+    "size": 83320,
+    "path": "data/2025/henan/score-range.csv"
+  },
+  {
+    "type": "file",
+    "oid": "204c8fdaf0f140e04b3c7e6601e9420681b497d8",
+    "size": 4292051,
+    "path": "data/2025/hubei/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "f662ab41c77bcf266ad79ce971f18bafd7a15f0d",
+    "size": 1519647,
+    "path": "data/2025/hubei/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "bc8975ac8311d840aefcae011f586620c97a898c",
+    "size": 12234,
+    "path": "data/2025/hubei/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "4bab8607167f43a7e6c3ce28f2d9ca0d48fcc389",
+    "size": 153503,
+    "path": "data/2025/hubei/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "c183336e4c2c16cd93578b718f118cee7f8459e0",
+    "size": 93397,
+    "path": "data/2025/hubei/score-range.csv"
+  },
+  {
+    "type": "file",
+    "oid": "d18a5e1887e2e5fd9e022ca4e9be448daa64055e",
+    "size": 6723544,
+    "path": "data/2025/hunan/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "f4e8e243a2a9dc4157e22f171346f946af3f73b9",
+    "size": 2848812,
+    "path": "data/2025/hunan/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "02dd8fa967d75ca20692271e04d387072e4e5928",
+    "size": 12090,
+    "path": "data/2025/hunan/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "359432ab927b2be4211b3fbee178fce2e4403178",
+    "size": 291699,
+    "path": "data/2025/hunan/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "03151b8e4eeb9299b98007ff2fa007e8d2420daa",
+    "size": 79284,
+    "path": "data/2025/hunan/score-range.csv"
+  },
+  {
+    "type": "file",
+    "oid": "a12522114a329720409934faf81623e6171b5f2b",
+    "size": 5112987,
+    "path": "data/2025/jiangsu/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "a93fc372efc267dbfee3e8d874bf2f0aaf253249",
+    "size": 3908541,
+    "path": "data/2025/jiangsu/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "3a11d2efb8a5c84f9f92e389e79a5fc6c47de3d2",
+    "size": 12005,
+    "path": "data/2025/jiangsu/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "cc4ca073c154e2271ddbf108e325a98542c819ea",
+    "size": 398818,
+    "path": "data/2025/jiangsu/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "e3814951a62ca4d9f36c4c5d3f0032095c09a94b",
+    "size": 27006,
+    "path": "data/2025/jiangsu/score-range.csv"
+  },
+  {
+    "type": "file",
+    "oid": "725cc38ed4c4dc68c4d32097d9482d9c08d510cc",
+    "size": 3998327,
+    "path": "data/2025/jiangxi/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "2f597ee35648b39f364eccf1765771d7ceedc44a",
+    "size": 1992941,
+    "path": "data/2025/jiangxi/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "125820a407494f4ed91976b496171f6e9b2ec7d4",
+    "size": 11457,
+    "path": "data/2025/jiangxi/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "7eb0082589b54ef118919314585e6178d363b8cf",
+    "size": 212486,
+    "path": "data/2025/jiangxi/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "61f0f212e9b19336b344f06f207f7167525bcb48",
+    "size": 78495,
+    "path": "data/2025/jiangxi/score-range.csv"
+  },
+  {
+    "type": "file",
+    "oid": "fb8abe00d1a8a0789a56788a0d30499abb61c076",
+    "size": 3406994,
+    "path": "data/2025/jilin/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "4fc75ed5efac3a538fceacf2d04651542f289cc2",
+    "size": 2596162,
+    "path": "data/2025/jilin/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "0c85e374518776de6cde7af2363e39ae492c4636",
+    "size": 11291,
+    "path": "data/2025/jilin/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "263a982db00ee3971cae5484ef813f705c3f683b",
+    "size": 313634,
+    "path": "data/2025/jilin/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "759734cac24c9ed0c6627d0fe7fd993624603d63",
+    "size": 90583,
+    "path": "data/2025/jilin/score-range.csv"
+  },
+  {
+    "type": "file",
+    "oid": "92d608156e51103b1ee0ae0e34337537251bbf73",
+    "size": 2835269,
+    "path": "data/2025/liaoning/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "7130d68861db37e5ab369390e95ba5046972fef9",
+    "size": 3363936,
+    "path": "data/2025/liaoning/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "726876b486e4dd989d82bad5128750736b74f030",
+    "size": 11508,
+    "path": "data/2025/liaoning/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "6152ef360a025bb8ecba1c64563c2bed1e591bd0",
+    "size": 426824,
+    "path": "data/2025/liaoning/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "334cbfc8f7230c3bbc6dd6c30184dd489562be42",
+    "size": 72589,
+    "path": "data/2025/liaoning/score-range.csv"
+  },
+  {
+    "type": "file",
+    "oid": "44a22595080bf07af2692ef73dc749bc88ed0ce3",
+    "size": 2740513,
+    "path": "data/2025/neimenggu/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "0c4b998f9c9c8c5acdfc60701b4aaabb8e543507",
+    "size": 3544130,
+    "path": "data/2025/neimenggu/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "ce6ea33c3ffd16b8e7e0eccb282dc9df501ba7db",
+    "size": 11722,
+    "path": "data/2025/neimenggu/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "609f89167615a9f958d7ea848915d1693aeeac4a",
+    "size": 384573,
+    "path": "data/2025/neimenggu/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "da1ad02e38adf6ec1b02f437c1cc858d13054557",
+    "size": 64840,
+    "path": "data/2025/neimenggu/score-range.csv"
+  },
+  {
+    "type": "file",
+    "oid": "d00b2656ff7bbe6580c17f0e509f085f37211243",
+    "size": 1788500,
+    "path": "data/2025/ningxia/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "8d39bb6bd738f487b1d64517d4489d64c171612d",
+    "size": 431583,
+    "path": "data/2025/ningxia/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "d6df1c2803654b2253af319e1675ced66b45afda",
+    "size": 12170,
+    "path": "data/2025/ningxia/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "070235b40d2ae6eec361dd8982a613ae3008728f",
+    "size": 65217,
+    "path": "data/2025/ningxia/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "3352b27868a9c58ff6448089fd2a50a372a0ecf0",
+    "size": 62856,
+    "path": "data/2025/ningxia/score-range.csv"
+  },
+  {
+    "type": "file",
+    "oid": "7abbe0818e729a69fa93741644182e7e6c8db186",
+    "size": 2566328,
+    "path": "data/2025/qinghai/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "098dc4328f22b8a54b609e90c101ea7ad241c965",
+    "size": 3734,
+    "path": "data/2025/qinghai/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "c4f883938317a47d9b50c1fa3e35fb36a93c10c7",
+    "size": 4182105,
+    "path": "data/2025/shaanxi/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "995a620bf5d2b95d655f7ac1c5af5e33851caf32",
+    "size": 1460095,
+    "path": "data/2025/shaanxi/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "6a1560af0e946144ecfb0345e6f5186f312a645d",
+    "size": 12325,
+    "path": "data/2025/shaanxi/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "d92bbf4dd01e29209bbb0b58cfef16428089aae8",
+    "size": 167503,
+    "path": "data/2025/shaanxi/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "eb1cbe95af8d46a4e77de2e1f3fe58d517386d9a",
+    "size": 80170,
+    "path": "data/2025/shaanxi/score-range.csv"
+  },
+  {
+    "type": "file",
+    "oid": "e3ec6b0560797500d87793b09287b1563b42e7b6",
+    "size": 4365807,
+    "path": "data/2025/shandong/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "71be226173d31c6b15bef4fc591418862f3296d7",
+    "size": 5100666,
+    "path": "data/2025/shandong/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "5c0f319050a2ae9e61110a977920982ae64d24c5",
+    "size": 8915,
+    "path": "data/2025/shandong/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "45e7c9b8f2e0e3da77fbd7b24f318c01743b1174",
+    "size": 495572,
+    "path": "data/2025/shandong/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "8f8e9d4f6ebed5b43ff19c057defa9019c2dc01e",
+    "size": 39885,
+    "path": "data/2025/shandong/score-range.csv"
+  },
+  {
+    "type": "file",
+    "oid": "789ff7b5b70f97295ab95b932eca98cbbb962173",
+    "size": 817092,
+    "path": "data/2025/shanghai/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "1a9371c1a96af1198eec6d369870e673bf47b46e",
+    "size": 934158,
+    "path": "data/2025/shanghai/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "48b40806b44ca101c579adcf20434d3b2b8ef5d2",
+    "size": 8222,
+    "path": "data/2025/shanghai/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "37310204843742801f105e1ec0e1ae8b0b5d73c7",
+    "size": 121839,
+    "path": "data/2025/shanghai/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "72db9c30916f68f6ffc39f74a611951edbdd0cbd",
+    "size": 14224,
+    "path": "data/2025/shanghai/score-range.csv"
+  },
+  {
+    "type": "file",
+    "oid": "e9e6e533e27ba1d6eae1ac3eb647ab20a2720fea",
+    "size": 4095713,
+    "path": "data/2025/shanxi/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "e37f8d2efe299d3bf30878022acf285af87fe72a",
+    "size": 6039,
+    "path": "data/2025/shanxi/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "886914ff47c3f52150d42dd4298e7276d9027f56",
+    "size": 80714,
+    "path": "data/2025/shanxi/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "e1d6ae13570709fd851e472424803bf87640e9f0",
+    "size": 21123,
+    "path": "data/2025/shanxi/score-range.csv"
+  },
+  {
+    "type": "file",
+    "oid": "90602b7eae6e0243a81968489e33120131808268",
+    "size": 5521079,
+    "path": "data/2025/sichuan/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "882a5305f5dd542ca54a032ea9ae5e03eaf36f58",
+    "size": 2425228,
+    "path": "data/2025/sichuan/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "94f6180f995fc42a244a56402f39358115c79876",
+    "size": 15732,
+    "path": "data/2025/sichuan/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "8908a2586d22e5a7dc8ade6554ae5eef98c119f9",
+    "size": 238474,
+    "path": "data/2025/sichuan/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "7b2b893f31aa734fbe229e4f28ba1f7c81a0fd61",
+    "size": 73064,
+    "path": "data/2025/sichuan/score-range.csv"
+  },
+  {
+    "type": "file",
+    "oid": "214dba145bf4b6be2603049804da0ae547e9ee0f",
+    "size": 1485079,
+    "path": "data/2025/tianjin/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "ecd41439ae9ff6f748835fe28a6ecf5aabb22593",
+    "size": 755633,
+    "path": "data/2025/tianjin/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "8af1fa95bd28c3854d495789d2d7536dcc84ea92",
+    "size": 7055,
+    "path": "data/2025/tianjin/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "0f53ffeb531f446da36f2961c1d8309dc1845dab",
+    "size": 96181,
+    "path": "data/2025/tianjin/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "c6057f8d4c8f41394310a8d1c3c9101c243857a5",
+    "size": 24564,
+    "path": "data/2025/tianjin/score-range.csv"
+  },
+  {
+    "type": "file",
+    "oid": "5d8cdebaf8759ef4175fa29fea64f6ecf452b3c4",
+    "size": 4740413,
+    "path": "data/2025/xinjiang/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "c4d2fcd929f3ab4c6693b0db7f301186f2b9cfde",
+    "size": 1161907,
+    "path": "data/2025/xinjiang/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "92be92f9b50d520e60e64898e51e3608d83a6025",
+    "size": 13735,
+    "path": "data/2025/xinjiang/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "33d15a8dee98e9001ffe7b5144820ca32503491a",
+    "size": 141786,
+    "path": "data/2025/xinjiang/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "5981b038c326a32a97acdecb4c8c2591629d541d",
+    "size": 50358,
+    "path": "data/2025/xinjiang/score-range.csv"
+  },
+  {
+    "type": "file",
+    "oid": "c898621fe2c580e983d5bdcfaf266625fd83eb81",
+    "size": 1001353,
+    "path": "data/2025/xizang/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "22b2f577ba4be9ee2d420cb82c3c07efe8e5bf78",
+    "size": 145941,
+    "path": "data/2025/xizang/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "b9c5e6790805e2fb57541e82ec6f05a0f5138939",
+    "size": 9502,
+    "path": "data/2025/xizang/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "d6ce544a57aeff2fcdd384eccb47b83f863bfea4",
+    "size": 21463,
+    "path": "data/2025/xizang/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "991d13ba20f38df009bd56d4b4ad50efced007b0",
+    "size": 2748362,
+    "path": "data/2025/yunnan/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "3156aea07205429970fbef9f272931b205a2c3bb",
+    "size": 2029084,
+    "path": "data/2025/yunnan/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "057425f66bc0a895bfcd7ec06eb74648ff144985",
+    "size": 11957,
+    "path": "data/2025/yunnan/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "c12f96e0063d04559c47c382092dcd259a89a365",
+    "size": 221545,
+    "path": "data/2025/yunnan/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "df678f54ad4201d0126c38d7b00c63b460a80b79",
+    "size": 66781,
+    "path": "data/2025/yunnan/score-range.csv"
+  },
+  {
+    "type": "file",
+    "oid": "5801b4ba531ce43595e2e6c8a3e8336607d48326",
+    "size": 3922338,
+    "path": "data/2025/zhejiang/enrollment-plan.csv"
+  },
+  {
+    "type": "file",
+    "oid": "ba3c13403e9f387e5157e79c5ceaee3ecf6ee2c2",
+    "size": 3992896,
+    "path": "data/2025/zhejiang/major-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "5bfc81598609c094f0bbe33c282f678f9d3352e3",
+    "size": 8450,
+    "path": "data/2025/zhejiang/meta.json"
+  },
+  {
+    "type": "file",
+    "oid": "8ba26846bbcf7b8724534db9f8eb7983a7a62ec0",
+    "size": 460534,
+    "path": "data/2025/zhejiang/school-admission.csv"
+  },
+  {
+    "type": "file",
+    "oid": "aa2663a3360a2b6b8544d4b71bae7969423ff4a1",
+    "size": 31211,
+    "path": "data/2025/zhejiang/score-range.csv"
+  }
+]

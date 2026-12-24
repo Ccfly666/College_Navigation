@@ -1,0 +1,198 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    font-style: inherit;
+    font-weight: inherit;
+    background: none;
+    cursor: pointer;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8fafc;
+    color: #1e293b;
+}
+
+/* 顶部导航栏 */
+.nav_top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    padding: 10px 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.money {
+    padding-left: 300px !important;
+}
+
+.nav_top .head_icon {
+    display: flex;
+    align-items: center;
+}
+
+.nav_top .head_icon img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.nav_top .head_icon .username i {
+    display: block;
+    font-size: 14px;
+    color: #475569;
+}
+
+.nav_top .money,
+.nav_top .recharge,
+.nav_top .shopcar {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+    color: #475569;
+}
+
+.nav_top .money img,
+.nav_top .recharge img,
+.nav_top .shopcar img {
+    width: 20px;
+    height: 20px;
+}
+
+/* 购物车标题 */
+#shop_title {
+    text-align: center;
+    margin: 20px 0;
+    font-size: 24px;
+    color: #2563eb;
+}
+
+/* 新增的容器样式 */
+.container {
+    display: flex;
+    justify-content: space-between;
+    /* 两端对齐 */
+    gap: 20px;
+    /* 项目之间的间距 */
+    padding: 0 20px;
+    /* 根据需要调整内边距 */
+}
+
+/* 购物车表格 */
+.shoplist {
+    flex: 1;
+    /* 允许其占据剩余空间 */
+    max-width: calc(100% - 320px);
+    /* 假设订单信息盒子的宽度为300px，并留出一些间隙 */
+    background: white;
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.shoplist table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.shoplist table th,
+.shoplist table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.shoplist table th {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+
+
+.shoplist table td.interface img {
+    width: 70px;
+    height: 80px;
+    border-radius: 8px;
+}
+
+.shoplist table td.price {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.shoplist table td.del_btn button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #ef4444;
+    color: white;
+    cursor: pointer;
+}
+
+/* 订单信息 */
+.shopinfo {
+    flex: 0 0 300px;
+    /* 固定宽度 */
+    background: white;
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.shopinfo h2 {
+    font-size: 20px;
+    color: #2563eb;
+    margin-bottom: 20px;
+}
+
+.shopinfo #text {
+    font-size: 15px;
+    color: #475569;
+    padding-bottom: 30px;
+}
+
+.shopinfo h5 {
+    font-size: 24px;
+    color: #2563eb;
+    margin: 10px 0;
+}
+
+.shopinfo h6 {
+    font-size: 24px;
+    color: #2563eb;
+    margin: 10px 0;
+}
+
+.shopinfo h6 i {
+    font-size: 18px;
+    color: #2563eb;
+}
+
+.shopinfo #back {
+    font-size: 14px;
+    color: #2563eb;
+    cursor: pointer;
+    margin: 20px 0;
+}
+
+.shopinfo #buy {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}

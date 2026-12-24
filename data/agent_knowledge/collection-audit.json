@@ -1,0 +1,619 @@
+{
+  "documents": 51,
+  "fetchedAt": "2026-12-23T10:07:02.574640+00:00",
+  "failures": [
+    {
+      "id": "cdutcm",
+      "url": "https://zs.cdutcm.edu.cn/Homecdutcm/Detail?id=1781",
+      "reason": "page title does not verify a 2025 admissions charter"
+    },
+    {
+      "id": "fjmu",
+      "url": "https://www.fjmu.edu.cn/zs/4186/list.psp",
+      "reason": "page title does not verify a 2025 admissions charter"
+    },
+    {
+      "id": "gd-confirm",
+      "url": "https://gzzk.gz.gov.cn/attachment/7/7836/7836498/10328058.pdf",
+      "reason": "insufficient article text"
+    },
+    {
+      "id": "gz-938463",
+      "url": "https://gyzkzx.cn/html/2025-07/04/content_938463.htm",
+      "reason": "insufficient article text"
+    },
+    {
+      "id": "gz-938543",
+      "url": "https://gyzkzx.cn/html/2025-07/21/content_938543.htm",
+      "reason": "insufficient article text"
+    },
+    {
+      "id": "hn-policy",
+      "url": "https://www.hunan.gov.cn/hnszf/hnyw/zwdt/202505/t20250531_33688502.html",
+      "reason": "HTTPSConnectionPool(host='www.hunan.gov.cn', port=443): Max retries exceeded with url: /hnszf/hnyw/zwdt/202505/t20250531_33688502.html (Caused by SSLError(SSLError(1, '[SSL: BAD_EC"
+    },
+    {
+      "id": "nx-guide",
+      "url": "https://gaokao.chsi.com.cn/news/file.do?attach=true&hist=false&id=2293385235&method=downFile",
+      "reason": "412 Client Error: Precondition Failed for url: https://gaokao.chsi.com.cn/news/file.do?attach=true&hist=false&id=2293385235&method=downFile"
+    },
+    {
+      "id": "sdu",
+      "url": "https://www.bkzs.sdu.edu.cn/info/1028/2490.htm",
+      "reason": "HTTPSConnectionPool(host='www.bkzs.sdu.edu.cn', port=443): Max retries exceeded with url: /info/1028/2490.htm (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VER"
+    },
+    {
+      "id": "suibe",
+      "url": "https://www.suibe.edu.cn/xxgk/1182/list.htm",
+      "reason": "insufficient article text"
+    },
+    {
+      "id": "xtu",
+      "url": "https://business.xtu.edu.cn/index.jsp?ac=view&cc=czhaoshengjy&cd=news&id=8937",
+      "reason": "insufficient article text"
+    }
+  ],
+  "sources": [
+    {
+      "id": "bfsu",
+      "school": "北京外国语大学",
+      "province": "北京",
+      "url": "https://joinus.bfsu.edu.cn/info/1033/9494.htm",
+      "sourceType": "高校官网",
+      "category": "高校招生章程",
+      "title": "北京外国语大学2025年本科招生章程-北京外国语大学本科招生网",
+      "published_at": "2025-05-27",
+      "digest": "82dbf4625f245de0a39c9d6083c4606c0a611f1a2a93dc247e4fd24bf69bb658"
+    },
+    {
+      "id": "bupt",
+      "school": "北京邮电大学",
+      "province": "北京",
+      "url": "https://xxgk.bupt.edu.cn/__local/E/C1/0F/DE97B5C9D067521EF31A4F99F18_0483E890_2CCD5.pdf",
+      "sourceType": "高校官网",
+      "category": "高校招生章程",
+      "title": "北京邮电大学2025年招生章程",
+      "published_at": "2025",
+      "digest": "2b314869076b391ec37049e995746411f447b0635bec825d4cc8144434879226"
+    },
+    {
+      "id": "cq-explained",
+      "school": "",
+      "province": "重庆",
+      "url": "https://www.cq.gov.cn/ywdt/jrcq/202505/t20250513_14603243_app.html",
+      "sourceType": "重庆市人民政府",
+      "category": "招生政策",
+      "title": "重庆市2025年高招办法公布 普通类部分批次志愿设置有调整",
+      "published_at": "2025-05-13",
+      "digest": "589c70c098c51b53dd33dc36ae45b1d8b1688aac6d9630b54f92104457d22842"
+    },
+    {
+      "id": "cq-plan",
+      "school": "",
+      "province": "重庆",
+      "url": "https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/jy1/jyzt/qggk/zkdt/202505/t20250529_14668419.html",
+      "sourceType": "重庆市人民政府",
+      "category": "招生政策",
+      "title": "重庆市2025年普通高等学校招生工作实施办法",
+      "published_at": "2025-05-13",
+      "digest": "d7f037ccb0f8beaea8d4dc77869d966a728c75cbec9f9881ef5304c474be4e2b"
+    },
+    {
+      "id": "cq-progress",
+      "school": "",
+      "province": "重庆",
+      "url": "https://www.cq.gov.cn/ywdt/jrcq/202507/t20250723_14838201.html",
+      "sourceType": "重庆市人民政府",
+      "category": "招生政策",
+      "title": "重庆市2025年普通高校招生录取工作顺利 专项招生计划圆满完成普通本科批已投档11万余份",
+      "published_at": "2025-07-23",
+      "digest": "51686466848544ffea0b6f201a13894dea2e41e376ce06710dd2fef78af49496"
+    },
+    {
+      "id": "cqmu",
+      "school": "重庆医科大学",
+      "province": "重庆",
+      "url": "https://admin.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/jy1/jyzt/qggk/zkdt/202506/t20250609_14694367.html",
+      "sourceType": "重庆市人民政府",
+      "category": "高校招生章程",
+      "title": "重庆医科大学2025年普通高等教育招生章程",
+      "published_at": "2025-06-03",
+      "digest": "e98567b21d7ff374916a7cc17442903d9f6a840fa696a69047baa8aa26e33853"
+    },
+    {
+      "id": "cqu",
+      "school": "重庆大学",
+      "province": "重庆",
+      "url": "https://zhaosheng.cqu.edu.cn/pub/desktopend/contentpage/1164",
+      "sourceType": "高校官网",
+      "category": "高校招生章程",
+      "title": "重庆大学2025年本科招生章程",
+      "published_at": "2025-05-20",
+      "digest": "b7b218d5f2c7a8257eb5b949a9ec14332491fbae5dbfde86df701e280859bb04"
+    },
+    {
+      "id": "cquet",
+      "school": "重庆电子科技职业大学",
+      "province": "重庆",
+      "url": "https://admin.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/jy1/jyzt/qggk/zkdt/202506/t20250609_14695048.html",
+      "sourceType": "政府官网",
+      "category": "高校招生章程",
+      "title": "重庆电子科技职业大学2025年普通高考招生章程",
+      "published_at": "2025-04-25",
+      "digest": "31baad0c4fcdbdc5ff71ab288aa09ece337178569e588d786d39734827089a0b"
+    },
+    {
+      "id": "cqupt",
+      "school": "重庆邮电大学",
+      "province": "重庆",
+      "url": "https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/jy1/jyzt/qggk/zkdt/202506/t20250609_14694255.html",
+      "sourceType": "政府官网",
+      "category": "高校招生章程",
+      "title": "重庆邮电大学2025年本科招生章程",
+      "published_at": "2025-06-04",
+      "digest": "cf7aeb5c5b9b552586500ba0c331db8b6b93e1aa373549c5d069cc05f84c1bb1"
+    },
+    {
+      "id": "cuc",
+      "school": "中国传媒大学",
+      "province": "北京",
+      "url": "https://zhaosheng.cuc.edu.cn/2025/0530/c5848a256319/page.htm",
+      "sourceType": "高校官网",
+      "category": "高校招生章程",
+      "title": "中国传媒大学2025年本科招生章程",
+      "published_at": "2025-05-30",
+      "digest": "84dfef86f7afca207e6bc2438687deafe4bb3727d491fbcbc21b9889d2bb7ced"
+    },
+    {
+      "id": "gd-rules",
+      "school": "",
+      "province": "广东",
+      "url": "https://eea.gd.gov.cn/attachment/0/579/579760/4708786.pdf",
+      "sourceType": "广东省教育考试院",
+      "category": "招生政策",
+      "title": "广东2025年普通高校招生政策",
+      "published_at": "2025",
+      "digest": "d74ab20bfdda9fa4ec3bde03d957d436dc76a401b0c018b6e7d75864e41ad2fe"
+    },
+    {
+      "id": "gmc",
+      "school": "贵州医科大学",
+      "province": "贵州",
+      "url": "https://zkb.gmc.edu.cn/info/1027/4773.htm",
+      "sourceType": "高校官网",
+      "category": "高校招生章程",
+      "title": "贵州医科大学2025年普通本科招生章程-贵州医科大学招生就业处",
+      "published_at": "2025-06-12",
+      "digest": "4d966bd56aed82bd711365aae95c3f190282706418ee9394af2b78767125375e"
+    },
+    {
+      "id": "gufe",
+      "school": "贵州财经大学",
+      "province": "贵州",
+      "url": "https://zsw.gufe.edu.cn/info/1226/1352.htm",
+      "sourceType": "高校官网",
+      "category": "高校招生章程",
+      "title": "贵州财经大学2025年普通本科招生章程-本科招生网",
+      "published_at": "2025-05-13",
+      "digest": "6dce310e94f2acd50bf80555f3138b8bb90ef4e1b39a2d5bfc0a01660eca9f8a"
+    },
+    {
+      "id": "guizhou-university",
+      "school": "贵州大学",
+      "province": "贵州",
+      "url": "https://rso.gzu.edu.cn/2025/0513/c23586a277615/page.htm",
+      "sourceType": "高校官网",
+      "category": "高校招生章程",
+      "title": "贵州大学2025年本科招生章程",
+      "published_at": "2025-05-13",
+      "digest": "8324e5842b5c6e55048b64b7ad449537042cc77ffa9726f3cc6a6a5295e0194a"
+    },
+    {
+      "id": "gxnu",
+      "school": "广西师范大学",
+      "province": "广西",
+      "url": "https://bkzs.gxnu.edu.cn/2025/0607/c1667a317241/page.htm",
+      "sourceType": "高校官网",
+      "category": "高校招生章程",
+      "title": "广西师范大学2025年全日制普通本科招生章程",
+      "published_at": "2025-06-07",
+      "digest": "e9aa05c1fdaea13e22df7d3d13c173e7583ff5bacdc0f6bda2884af39c58c977"
+    },
+    {
+      "id": "gxu",
+      "school": "广西大学",
+      "province": "广西",
+      "url": "https://zs.gxu.edu.cn/info/1234/2042.htm",
+      "sourceType": "高校官网",
+      "category": "高校招生章程",
+      "title": "广西大学2025年本科招生章程-广西大学招生信息网",
+      "published_at": "2025",
+      "digest": "19102e4e03c97369f29a5baca7068da11a53aa611ac92f0ad716508da6124ed3"
+    },
+    {
+      "id": "gz-938425",
+      "title": "高考志愿填报问答",
+      "url": "https://gyzkzx.cn/html/2025-06/26/content_938425.htm",
+      "province": "贵州",
+      "school": "",
+      "category": "招生政策",
+      "sourceType": "贵阳市招考网",
+      "published_at": "2025-06-26",
+      "digest": "eee7b81a849a63556fbec7469fc7fb0071e11a2aad5828c1d9aeb0843a36d521"
+    },
+    {
+      "id": "gz-938518",
+      "title": "关于贵州省2025年普通高校招生体育类本科批第2次征集志愿的通告",
+      "url": "https://gyzkzx.cn/html/2025-07/17/content_938518.htm",
+      "province": "贵州",
+      "school": "",
+      "category": "招生政策",
+      "sourceType": "贵阳市招考网",
+      "published_at": "2025-07-17",
+      "digest": "8d5ab3bb83b98eb6918176e695fc5282a8ac58e6fabe23a8e6e04afc00a70e9b"
+    },
+    {
+      "id": "gz-938524",
+      "title": "关于贵州省2025年普通高校招生本科提前批B段征集志愿的通告",
+      "url": "https://gyzkzx.cn/html/2025-07/18/content_938524.htm",
+      "province": "贵州",
+      "school": "",
+      "category": "招生政策",
+      "sourceType": "贵阳市招考网",
+      "published_at": "2025-07-18",
+      "digest": "984f7ee1b521d0a4310b3060294c54f59d754d9c956c09412182740eac136ab3"
+    },
+    {
+      "id": "gz-938540",
+      "title": "我省2025年普通高校招生本科批录取工作已经开始",
+      "url": "https://gyzkzx.cn/html/2025-07/22/content_938540.htm",
+      "province": "贵州",
+      "school": "",
+      "category": "招生政策",
+      "sourceType": "贵阳市招考网",
+      "published_at": "2025-07-22",
+      "digest": "7a7ba6fbc87e429b3e9d2dfe123dd6fa7cf01b249e86c7c3821208e2bf6d773a"
+    },
+    {
+      "id": "gz-938547",
+      "title": "2025贵州高考录取进行时，考生重点关注问题答疑（三）",
+      "url": "https://gyzkzx.cn/html/2025-07/23/content_938547.htm",
+      "province": "贵州",
+      "school": "",
+      "category": "招生政策",
+      "sourceType": "贵阳市招考网",
+      "published_at": "2025-07-23",
+      "digest": "e4bbccf6ab7174c54230f35ab911c0c37cd2520db67ffe4161790b1822c12dc5"
+    },
+    {
+      "id": "gz-938552",
+      "title": "2025贵州高考录取进行时，考生重点关注问题答疑（四）",
+      "url": "https://gyzkzx.cn/html/2025-07/24/content_938552.htm",
+      "province": "贵州",
+      "school": "",
+      "category": "招生政策",
+      "sourceType": "贵阳市招考网",
+      "published_at": "2025-07-24",
+      "digest": "3ea75c520e6cebc61ca57250a9e0e68cc6e44f892115dc471adc1bd3b84fdb6d"
+    },
+    {
+      "id": "gz-advice",
+      "school": "",
+      "province": "贵州",
+      "url": "https://www.gyzkzx.cn/html/2025-06/12/content_938238.htm",
+      "sourceType": "贵阳市招考网",
+      "category": "招生政策",
+      "title": "贵州省2025年高校招生宣传现场咨询活动即将启幕！",
+      "published_at": "2025-06-12",
+      "digest": "95a2dcd58a3bcd1b950b1c2eed22f51d5842ad11002b0308fe0faa83ab0847f8"
+    },
+    {
+      "id": "gz-faq",
+      "school": "",
+      "province": "贵州",
+      "url": "https://www.gyzkzx.cn/html/2025-06/20/content_938286.htm",
+      "sourceType": "贵阳市招考网",
+      "category": "招生政策",
+      "title": "高考志愿填报问答（一）",
+      "published_at": "2025-06-20",
+      "digest": "1d136de90f251dba2edd749a587e567bc15e0f6bc0967b7c41d8ec18b791d6f7"
+    },
+    {
+      "id": "gz-portal",
+      "school": "",
+      "province": "贵州",
+      "url": "https://www.gyzkzx.cn/html/2025-06/12/content_938237.htm",
+      "sourceType": "贵阳市招考网",
+      "category": "招生政策",
+      "title": "贵州省2025年高考网博会上线啦！",
+      "published_at": "2025-06-12",
+      "digest": "f902f5c0f4a5b3cf739dfaa04e375b0bfb4ec85a5b612e6aaaddf3a2b8623f03"
+    },
+    {
+      "id": "gz-rules",
+      "school": "",
+      "province": "贵州",
+      "url": "https://www.gyzkzx.cn/html/2025-06/26/content_938424.htm",
+      "sourceType": "贵阳市招考网",
+      "category": "招生政策",
+      "title": "贵州省2025年高考填报志愿规定",
+      "published_at": "2025-06-26",
+      "digest": "d63ae15300b1144289d4dda6cc9276fa73ba0996d250c54607fff47c300211e4"
+    },
+    {
+      "id": "gz-score",
+      "school": "",
+      "province": "贵州",
+      "url": "https://www.gyzkzx.cn/html/2025-06/25/content_938408.htm",
+      "sourceType": "贵阳市招考网",
+      "category": "招生政策",
+      "title": "贵州省2025年高考录取控制分数线划定",
+      "published_at": "2025-06-25",
+      "digest": "45ef21d87e8685eb31ac5b273b0b9c69fc1e3c7be4f00a1c860da8cfe449795d"
+    },
+    {
+      "id": "gz-supplement",
+      "school": "",
+      "province": "贵州",
+      "url": "https://www.gyzkzx.cn/html/2025-07/29/content_938560.htm",
+      "sourceType": "贵阳市招考网",
+      "category": "招生政策",
+      "title": "关于贵州省2025年普通高校招生本科批第3次征集志愿的通告",
+      "published_at": "2025-07-29",
+      "digest": "ca296d8674803f21402c2bf606c12eeaf65963d4e78e46c202ed9a60835655d4"
+    },
+    {
+      "id": "gz-time",
+      "school": "",
+      "province": "贵州",
+      "url": "https://www.gyzkzx.cn/html/2025-06/25/content_938420.htm",
+      "sourceType": "贵阳市招考网",
+      "category": "招生政策",
+      "title": "2025年贵州高考志愿填报时间公布，这些事项要注意→",
+      "published_at": "2025-06-25",
+      "digest": "1de1cba9d5465d2f429feb5e549162f3c92c394f209b4f188fae3c25db097062"
+    },
+    {
+      "id": "gz-tool",
+      "school": "",
+      "province": "贵州",
+      "url": "https://www.gyzkzx.cn/html/2025-06/10/content_938201.htm",
+      "sourceType": "贵阳市招考网",
+      "category": "招生政策",
+      "title": "贵州省高考志愿填报辅助系统上线啦！",
+      "published_at": "2025-06-10",
+      "digest": "3146b0bed8dab543997dd7ff9285579a6b4ecad457be01583c650d5e27dc482f"
+    },
+    {
+      "id": "hainanu",
+      "school": "海南大学",
+      "province": "海南",
+      "url": "https://bkzs.hainanu.edu.cn/info/1005/5087.htm",
+      "sourceType": "高校官网",
+      "category": "高校招生章程",
+      "title": "海南大学2025年本科招生章程-海南大学 招生信息网",
+      "published_at": "2026-05-22",
+      "digest": "1711de3a3f46054ed7b8c01af1dddf50c59c1a4d1faa84219b0f7ba3eb9b94e1"
+    },
+    {
+      "id": "hnu",
+      "school": "湖南大学",
+      "province": "湖南",
+      "url": "https://admi.hnu.edu.cn/info/1187/7167.htm",
+      "sourceType": "高校官网",
+      "category": "高校招生章程",
+      "title": "湖南大学2025年本科招生章程-湖南大学本科招生网",
+      "published_at": "2025",
+      "digest": "72fddeed72875a50e63e4135bc61014069b0b78b08c41dd6e2df2469c65d6e4e"
+    },
+    {
+      "id": "hnu-pdf",
+      "school": "湖南大学",
+      "province": "湖南",
+      "url": "https://xxgk.hnu.edu.cn/__local/8/36/31/599C137045878734E4518F6E752_77828E95_7D646.pdf",
+      "sourceType": "高校官网",
+      "category": "高校招生章程",
+      "title": "湖南大学2025年招生章程",
+      "published_at": "2025",
+      "digest": "b06a3d0d7bcf7c82c94a7cadf703338dfc2bacb1a9f994f23b90897a1e8996d2"
+    },
+    {
+      "id": "hunnu",
+      "school": "湖南师范大学",
+      "province": "湖南",
+      "url": "https://zsjy.hunnu.edu.cn/info/2010/4639.htm",
+      "sourceType": "高校官网",
+      "category": "高校招生章程",
+      "title": "湖南师范大学2025年全日制普通本科招生章程-湖南师范大学招生与就业指导处",
+      "published_at": "2025-05-16",
+      "digest": "840cb8deeb3ba175bff93c2f0103c6a14345f43ef73c0ea0982edda321a9ecd6"
+    },
+    {
+      "id": "hust",
+      "school": "华中科技大学",
+      "province": "湖北",
+      "url": "https://zsb.hust.edu.cn/info/1217/2843.htm",
+      "sourceType": "高校官网",
+      "category": "高校招生章程",
+      "title": "华中科技大学2025年普通本科招生章程 文章来源： 阅读次数： 添加时间：2025-05-29",
+      "published_at": "2025-05-29",
+      "digest": "f2f16efb1ade87b7ed3e823e668d531efc1d3964d00bbe4f0e1754b30f1dc9c1"
+    },
+    {
+      "id": "moe-admission",
+      "school": "",
+      "province": "",
+      "url": "http://www.moe.gov.cn/srcsite/A15/moe_776/s3258/202502/t20250219_1179639.html",
+      "sourceType": "教育部",
+      "category": "招生政策",
+      "title": "教育部关于做好2025年普通高校 招生工作的通知",
+      "published_at": "2025-02-17",
+      "digest": "6623f08c6ec438d4f3ccd1c18ddb1d31dd34dc89a616359caf92ebf2a7feaa9e"
+    },
+    {
+      "id": "moe-invalid",
+      "school": "",
+      "province": "",
+      "url": "http://www.moe.gov.cn/jyb_xwfb/xw_zt/moe_357/2025/2025_zt10/wd/gkwd_tbcl/202506/t20250604_1192923.html",
+      "sourceType": "教育部",
+      "category": "招生政策",
+      "title": "44.志愿填报过程中，如何避免出现无效志愿？",
+      "published_at": "2025-06-04",
+      "digest": "013093fbdeedc7a8b475b94868c008e89d38d4e33e4344a54b8355393dc1ca6b"
+    },
+    {
+      "id": "moe-safety",
+      "school": "",
+      "province": "",
+      "url": "http://www.moe.gov.cn/jyb_xwfb/xw_zt/moe_357/2025/2025_zt10/yw/202506/t20250627_1195766.html",
+      "sourceType": "教育部",
+      "category": "招生政策",
+      "title": "教育部发布预警：高校招生录取期间谨防上当受骗",
+      "published_at": "2025-06-27",
+      "digest": "7808045e733ab15c0c954e856138d4224775403aad9a42cced569691a25c436e"
+    },
+    {
+      "id": "moe-service",
+      "school": "",
+      "province": "",
+      "url": "http://www.moe.gov.cn/jyb_xwfb/xw_zt/moe_357/2025/2025_zt10/ykjn/202506/t20250604_1193004.html",
+      "sourceType": "教育部",
+      "category": "招生政策",
+      "title": "十、考后应如何查分及获取志愿填报服务？",
+      "published_at": "2025-06-04",
+      "digest": "b4ba636f58a9c30764008060373d78c2c2101d24b8373f25f45c98d54157df0c"
+    },
+    {
+      "id": "neepu",
+      "school": "东北电力大学",
+      "province": "吉林",
+      "url": "https://zs.neepu.edu.cn/info/1039/1998.htm",
+      "sourceType": "高校官网",
+      "category": "高校招生章程",
+      "title": "东北电力大学2025年招生章程",
+      "published_at": "2025-04-29",
+      "digest": "0288b81eabce0ea70f8ec8c881cd0eea1dffe716094571ac116be208cd8a172f"
+    },
+    {
+      "id": "sc-admission",
+      "school": "",
+      "province": "四川",
+      "url": "https://www.sceea.cn/Html/202505/Newsdetail_4261.html",
+      "sourceType": "四川省教育考试院",
+      "category": "招生政策",
+      "title": "关于做好我省2025年普通高校招生工作的通知",
+      "published_at": "2025/5/15",
+      "digest": "bd1eb0128526428312647eeda06b3c3de64b15fdd384ed1861cbbf7d92439ffe"
+    },
+    {
+      "id": "sc-explained",
+      "school": "",
+      "province": "四川",
+      "url": "https://www.sceea.cn/Html/202501/Newsdetail_4131.html",
+      "sourceType": "四川省教育考试院",
+      "category": "招生政策",
+      "title": "《四川省2025年普通高校招生考试和录取工作实施方案》解读",
+      "published_at": "2025/1/23",
+      "digest": "f4dc953abba47199bdd80054e70b39e27fe7f606a6fad51261dbbcbe9b3d8956"
+    },
+    {
+      "id": "sc-implementation",
+      "school": "",
+      "province": "四川",
+      "url": "https://www.sceea.cn/Html/202501/Newsdetail_4130.html",
+      "sourceType": "四川省教育考试院",
+      "category": "招生政策",
+      "title": "四川省2025年普通高校招生考试和录取工作实施方案",
+      "published_at": "2025/1/23",
+      "digest": "3cbb394cb64293d58de659b0692f9217a45cfa17ae091373307d5962d34da26e"
+    },
+    {
+      "id": "sc-register",
+      "school": "",
+      "province": "四川",
+      "url": "https://www.sceea.cn/Html/202410/Newsdetail_3938.html",
+      "sourceType": "四川省教育考试院",
+      "category": "招生政策",
+      "title": "四川省2025年普通高校招生考试报名政策解读",
+      "published_at": "2024/10/16",
+      "digest": "68487120e60db3b929d5454c2b7a8f5cc301775d9f2c5da5cb9fb56abc472354"
+    },
+    {
+      "id": "smu",
+      "school": "南方医科大学",
+      "province": "广东",
+      "url": "https://portal.smu.edu.cn/bkzs/info/1022/4354.htm",
+      "sourceType": "高校官网",
+      "category": "高校招生章程",
+      "title": "南方医科大学2025年夏季高考招生章程-南方医科大学本科招生网",
+      "published_at": "2025-04-28",
+      "digest": "867cfd9f53fd6c34f810be1d400eb54000156ecb70f91db295dac22c43580fb4"
+    },
+    {
+      "id": "swjtu",
+      "school": "西南交通大学",
+      "province": "四川",
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2619.htm",
+      "sourceType": "高校官网",
+      "category": "高校招生章程",
+      "title": "西南交通大学2025年全日制普通本科招生章程",
+      "published_at": "2025年05月29",
+      "digest": "4f27cfe23c030d3592e28dc9ecefc5c627826536e5ed4d3779f1db94a452e97a"
+    },
+    {
+      "id": "swufe",
+      "school": "西南财经大学",
+      "province": "四川",
+      "url": "https://zb.swufe.edu.cn/info/2581/8331.htm",
+      "sourceType": "高校官网",
+      "category": "高校招生章程",
+      "title": "西南财经大学2025年普通本科招生章程-本科招生网",
+      "published_at": "2025",
+      "digest": "cd1e3a5f5d6372fdcc9fdddae776053556df43735122ffdf43cf396e0c088381"
+    },
+    {
+      "id": "sxmu",
+      "school": "山西医科大学",
+      "province": "山西",
+      "url": "https://www.sxum.edu.cn/bkszs/info/1286/1872.htm",
+      "sourceType": "高校官网",
+      "category": "高校招生章程",
+      "title": "山西医药学院2025年本科招生章程",
+      "published_at": "2025-05-19",
+      "digest": "2a9bb948dfe94940580466d69618ef6d4203910bf5b8360334dd391f48fd35e8"
+    },
+    {
+      "id": "uestc",
+      "school": "电子科技大学",
+      "province": "四川",
+      "url": "https://zs.uestc.edu.cn/view/1914.html",
+      "sourceType": "高校官网",
+      "category": "高校招生章程",
+      "title": "电子科技大学2025年全日制普通本科招生章程",
+      "published_at": "2025-05-29",
+      "digest": "cd75bfccb802578cdf26a479a1b0cb4dafef292f192fd7f3f3ac5137201e56b0"
+    },
+    {
+      "id": "whut",
+      "school": "武汉理工大学",
+      "province": "湖北",
+      "url": "https://zs.whut.edu.cn/zc/zszc/202505/t20250530_1331279.shtml",
+      "sourceType": "高校官网",
+      "category": "高校招生章程",
+      "title": "武汉理工大学2025年普通本科招生章程-武汉理工大学本科招生网",
+      "published_at": "2025-05-30",
+      "digest": "5b8959c6fcdb41e2cbc65b3b0d6c0cef485e314d1fe02a906e96dd47fa6a0008"
+    },
+    {
+      "id": "ynu",
+      "school": "云南大学",
+      "province": "云南",
+      "url": "https://zsb.ynu.edu.cn/info/1049/3163.htm",
+      "sourceType": "高校官网",
+      "category": "高校招生章程",
+      "title": "云南大学2025年本科招生章程-云南大学本科招生网",
+      "published_at": "2025-05-28",
+      "digest": "8c6ab08748bf5db4ac224e8a645f574931ae158f27ad32cc67c11dc321b20a65"
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+body {
+    background: linear-gradient(rgb(169, 189, 240), rgb(187, 230, 245));
+    width: 100%;
+    height: 775px;
+    margin: 0 auto;
+}
+
+.nav_top {
+    width: 100%;
+    height: 80px;
+    position: relative;
+}
+
+.nav_top .back {
+    width: 45px;
+    position: absolute;
+    cursor: pointer;
+    left: 100px;
+    top: 15px;
+    padding: 5px;
+    box-shadow: 1px 1px 5px 1px rgba(241, 198, 149, 0.712);
+    background-color: #fff;
+    border-radius: 50%;
+}
+
+.nav_top .user {
+    width: 40px;
+    position: absolute;
+    left: 40px;
+    top: 20px;
+}
+.nav_top .right {
+    position: absolute;
+    width: 300px;
+    height: 100%;
+    right: 60px;
+}
+.nav_top h3 {
+    position: absolute;
+    left: 105px;
+    top: 50px;
+    color: #000;
+    font-family: 楷体;
+    font-size: 13px;
+}
+.nav_top h4 {
+    position: absolute;
+    left: 185px;
+    top: 20px;
+    color: #000;
+    font-family: 楷体;
+    font-size: 13px;
+}
+.nav_top i {
+    position: absolute;
+    left: 110px;
+    top: 35px;
+    color: #000;
+    font-family: 楷体;
+    font-size: 13px;
+    font-weight: 700;
+}
+.nav_top span {
+    position: absolute;
+    left: 88px;
+    top: 30px;
+    color: #000;
+    font-family: 楷体;
+    font-size: 20px;
+}
+.nav_top .mid {
+    width: 300px;
+    height: 100%;
+    left: 600px;
+    position: absolute;
+}
+.nav_top .mid .yue {
+    position: absolute;
+    width: 45px;
+    top: 15px;
+}
+.nav_top .mid h2 {
+    position: absolute;
+    color: #000;
+    top: 25px;
+    left: 55px;
+}
+.main {
+    width: 90%;
+    height: 690px;
+    margin: 0 auto;
+    background-color: #fff;
+    border-radius: 40px;
+    position: relative;
+}
+.main .vipt {
+    position: absolute;
+    color: #000;
+    font-size: 22px;
+    top: 20px;
+    left: 20px;
+}
+.main .vip5 {
+    position: absolute;
+    width: 30px;
+    top: 20px;
+    left: 140px;
+}
+.main .vip_box {
+    width: 304px;
+    height: 154px;
+    border: 2px solid orangered;
+    background-color: #FCE365;
+    position: absolute;
+    top: 20px;
+    left: 220px;
+    border-radius: 10px;
+}
+.main .vip_box .vip1 {
+    position: absolute;
+    left: 10px;
+    width: 40px;
+    top: 10px;
+}
+.main .vip_box .tips {
+    padding: 5px;
+    width: 120px;
+    color: #fff;
+    background: linear-gradient(rgb(237, 22, 22), rgb(237, 125, 55));
+    border-radius: 0 10px 0 10px ;
+    right: 0;
+    position: absolute;
+}
+.main .vip_box h2 {
+    position: absolute;
+    top: 50px;
+    color: #BD7715;
+    left: 60px;
+}
+.main .vip_box i {
+    position: absolute;
+    top: 100px;
+    color: #BD7715;
+    left: 40px;
+    font-size: 26px;
+    font-weight: 700;
+}
+.main .svip_box {
+    width: 270px;
+    height: 125px;
+    background-color: #504C6D;
+    position: absolute;
+    top: 35px;
+    left: 580px;
+    border-radius: 10px;
+}
+.main .svip_box .vip2 {
+    position: absolute;
+    left: 10px;
+    width: 40px;
+    top: 10px;
+}
+.main .svip_box .tips {
+    padding: 5px;
+    width: 120px;
+    color: #fff;
+    background: linear-gradient(rgb(237, 22, 22), rgb(237, 125, 55));
+    border-radius: 0 10px 0 10px ;
+    right: 0;
+    position: absolute;
+}
+.main .svip_box h2 {
+    position: absolute;
+    top: 40px;
+    color: #FFE8B9;
+    left: 60px;
+}
+.main .svip_box i {
+    position: absolute;
+    top: 80px;
+    color: #FFE8B9;
+    left: 10px;
+    font-size: 24px;
+    font-weight: 700;
+    text-decoration: line-through;
+}
+.main .svip_box h4 {
+    position: absolute;
+    top: 75px;
+    color: orangered;
+    left: 80px;
+    font-size: 30px;
+    font-weight: 700;
+}
+.main .zfxt {
+    width: 400px;
+    height: 200px;
+    position: absolute;
+    right: 60px;
+    top: 20px;
+    position: absolute;
+}
+.main .zfxt img {
+    width: 40px;
+}
+.main .zfxt .wxzf {
+    width: 110px;
+    margin-top: 10px;
+    border: 2px solid green;
+}
+.main .zfxt .zfbzf {
+    width: 110px;
+    margin-top: 10px;
+    margin-left: 50px;
+    border: 2px solid blue;
+}
+.main .zfxt .wxzf1 {
+    position: absolute;
+    top: 134px;
+    width: 20px;
+    left: -2px;
+}
+.main .zfxt h3 {
+    color: #000;
+    text-indent: 20px;
+    padding-top: 5px;
+}
+.main .zfxt .zfbzf1 {
+    position: absolute;
+    top: 135px;
+    width: 15px;
+    left: 163px;
+}
+.main .zfxt h4 {
+    color: #000;
+    position: absolute;
+    top: 132px;
+    left: 180px;
+    font-size: 14px;
+}
+.main .czqy {
+    width: 100%;
+    height: 480px;
+    position: absolute;
+    top: 200px;
+    border-top: 3px dashed gray;
+}
+.main .czqy h2 {
+    position: absolute;
+    color: #000;
+    font-size: 22px;
+    top: 20px;
+    left: 20px;
+}
+.main .czqy .cz {
+    position: absolute;
+    color: #000;
+    font-size: 22px;
+    top: 20px;
+    left: 140px;
+    width: 30px;
+}
+.main .czqy .cztable {
+    width: 80%;
+    height: 90%;
+    /* background-color: red; */
+    margin: 0 auto;
+    margin-top: 50px;
+}
+.main .czqy .cztable .cztop {
+    width: 100%;
+    height: 60px;
+    position: relative;
+}
+.main .czqy .cztable .cztop h3 {
+    color: #000;
+    position: absolute;
+    top: 20px;
+    left: 40px;
+    font-size: 16px;
+}
+.main .czqy .cztable .cztop input {
+    color: #000;
+    position: absolute;
+    top: 18px;
+    left: 120px;
+    height: 30px;
+    text-indent: 20px;
+    font-size: 13px;
+    box-shadow: 1px 1px 20px 1px rgba(101, 100, 99, 0.3);
+    border: 1px solid #666;
+}
+.main .czqy .cztable .czmid {
+    width: 100%;
+    position: relative;
+}
+.main .czqy .cztable .czmid ul li {
+    width: 100px;
+    height: 100px;
+    border: 1px solid #e6e6e6;
+    float: left;
+    margin-left: 60px;
+    margin-top: 20px;
+    font-size: 20px;
+    text-align: center;
+    line-height: 100px;
+    position: relative;
+    cursor: pointer;
+}
+.main .czqy .cztable .czmid ul li i {
+    position: absolute;
+    font-size: 12px;
+    top: -30px;
+    left: 20px;
+    text-align: left;
+    color: #BD7715;
+}
+.main .czqy .cztable .czmid ul li:nth-of-type(1) i {
+    left: 25px;
+}
+.main .czqy .cztable .czmid ul li:nth-of-type(5) {
+    text-indent: 40px;
+}
+.main .czqy .cztable .czmid ul li:nth-of-type(5) i{
+    text-indent: 0px;
+}
+.main .czqy .cztable .czmid ul li input {
+    position: absolute;
+    border: 1px solid #666;
+    width: 50px;
+    height: 20px;
+    top: 40px;
+    left: 5px;
+    font-size: 20px;
+    z-index: 10;
+
+}
+
+.main .czqy .cztable .czmid h2 {
+    position: absolute;
+    font-size: 16px;
+    top: 140px;
+    left: 40px;
+}
+.main .czqy .cztable .wxbox {
+    width: 90px;
+    height: 40px;
+    border: 1px solid #e6e6e6;
+    position: absolute;
+    top: 160px;
+    left: 150px;
+    text-align: center;
+    line-height: 40px;
+    color: #000;
+    font-size: 14px;
+    cursor: pointer;
+}
+.main .czqy .cztable .zfbbox {
+    width: 90px;
+    height: 40px;
+    border: 1px solid #e6e6e6;
+    position: absolute;
+    top: 160px;
+    left: 270px;
+    text-align: center;
+    line-height: 40px;
+    color: #000;
+    font-size: 14px;
+    cursor: pointer;
+}
+.main .czqy .bottom {
+    position: absolute;
+    top: 340px;
+    width: 100%;
+    height: 30px;
+    /* background-color: red; */
+    text-align: center;
+    font-size: 14px;
+}
+
+.active{
+    border: 3px solid greenyellow !important;
+}
+/* Restore the original recharge content within desktop viewport bounds. */
+.main{max-width:calc(100vw - 40px);box-sizing:border-box}.nav_top .mid{left:calc(50% - 150px)}
+.main{display:grid;grid-template-columns:minmax(240px,1fr) minmax(240px,1fr) minmax(300px,1fr);gap:20px;padding:70px 24px 24px;height:auto;min-height:690px}
+.main .vip_box,.main .svip_box{position:relative;left:auto;top:auto;width:100%;height:170px;box-sizing:border-box}
+.main .zfxt{position:relative;left:auto;right:auto;top:auto;width:100%;height:170px}
+.main .czqy{position:relative;left:auto;top:auto;grid-column:1/-1;width:100%;height:480px}

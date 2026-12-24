@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <title>个人主页</title>
+  
+  <link rel="icon" href="../img/index_logo.png">
+  <script src="../JS/alert.js"></script>
+  <script src="../JS/jquery_small.js"></script>
+  <script src="../JS/axios-0.18.0.js"></script>
+<script src="../JS/auth.js"></script>
+  <script src="../JS/vue.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../CSS/ui.css">
+<link rel="stylesheet" href="../CSS/ui-pages.css">
+<link rel="stylesheet" href="../CSS/platform-v2.css"><script src="../JS/v2-lucide.js"></script><script src="../JS/v2-icons.js"></script><link rel="stylesheet" href="../CSS/smart-volunteer.css"><script src="../JS/smart-profile-summary.js"></script></head>
+
+<body><div id="vue_data" v-cloak><main class="standalone account-main">
+<nav class="account-nav"><a class="brand" href="index.html"><img src="../img/index_logo.png">智报未来</a><div class="row"><a href="index.html">返回首页</a><button @click="signOut">退出登录</button></div></nav>
+<div class="heading"><h1>个人主页</h1><button class="primary" @click="openProfile">编辑资料</button></div>
+<section class="card profileBanner"><div class="profileCover"></div><div class="profileIdentity"><img :src="'../img/head_icon/'+(user_icon||'icon (1)')+'.png'" class="profileAvatar" alt="个人头像"><div><h1>{{user}}</h1><p>{{identify}} · {{sex||'未知'}}</p></div></div></section>
+<candidate-summary></candidate-summary><div class="profileLayout"><div><section class="card"><h2>基本资料</h2><dl class="profileFields"><dt>用户名</dt><dd>{{user}}</dd><dt>身份</dt><dd>{{identify}}</dd><dt>性别</dt><dd>{{sex||'未知'}}</dd><dt>注册时间</dt><dd>{{time}}</dd></dl></section><section class="card"><h2>联系方式</h2><dl class="profileFields"><dt>手机号码</dt><dd>{{phone||'未填写'}}</dd><dt>邮箱</dt><dd>{{email||'未填写'}}</dd></dl></section></div>
+<div><section class="card profileShortcuts"><h2>常用入口</h2><a href="smart.html?tab=profile"><span>档</span><div><b>高考档案与志愿偏好</b><small>选科、地区、专业及画像开关</small></div></a><a href="smart.html?tab=favorites"><span>藏</span><div><b>我的收藏</b><small>院校、专业及招生专业</small></div></a><a href="smart.html?tab=history"><span>迹</span><div><b>我的足迹</b><small>查询记录与清理</small></div></a><a href="smart.html?tab=plans"><span>案</span><div><b>我的方案</b><small>多方案编辑与比较</small></div></a><a v-for="s in shortcuts" :href="s[2]"><span><ico :n="s[0]"></ico></span><div><b>{{s[1]}}</b><small>{{s[3]}}</small></div><ico n="ChevronRight"></ico></a></section><section class="card profileResult"><ico n="ChartPie"></ico><div><h3>职业兴趣测评</h3><p>了解六维兴趣与学业倾向</p></div><a class="link" href="index.html?panel=assessment">开始测评 →</a></section></div></div>
+<p class="green" role="status">{{profileMessage}}</p><p class="red" role="alert">{{profileError}}</p>
+</main>
+<div class="veil" v-if="editing" @click.self="closeProfile"><section class="card dialog" role="dialog" aria-modal="true" aria-labelledby="profile-edit-title" @keydown.esc="closeProfile"><div class="between"><h2 id="profile-edit-title">编辑资料</h2><button @click="closeProfile" :disabled="saving"><ico n="X"></ico></button></div>
+<form class="profileEdit" @submit.prevent="saveProfile"><label>用户名<input :value="user" readonly></label><div class="cols2"><label>手机号<input v-model.trim="draft.phone" type="tel" maxlength="20"></label><label>性别<select v-model="draft.sex"><option>男</option><option>女</option><option>未知</option></select></label></div><label>邮箱<input v-model.trim="draft.email" type="email" maxlength="20"></label><fieldset><legend>头像</legend><div class="avatarOptions"><button v-for="i in 6" type="button" @click="draft.src='icon ('+i+')'" :class="{selected:draft.src==='icon ('+i+')'}" aria-label="选择头像"><img :src="'../img/head_icon/icon ('+i+').png'" alt=""></button></div></fieldset><p class="note">身份 {{identify}}</p><p class="red" role="alert">{{profileError}}</p><div class="row profileEditActions"><button type="button" class="secondary" @click="closeProfile" :disabled="saving">取消</button><button class="primary" :disabled="saving">{{saving?'保存中':'保存资料'}}</button></div></form>
+</section></div></div></body></html><script>
+  new Vue({
+    el: '#vue_data',
+    data: {shortcuts:[['ShoppingCart','购物车','shopcar.html','管理书籍与课程'],['Package','我的订单','orders.html','查看订单与余额支付'],['MessagesSquare','职业咨询','index.html?panel=team_plan','与规划老师沟通'],['Wallet','钱包','recharge.html','余额与充值']],user:'',identify:'',sex:'',phone:'',email:'',user_icon:'',time:'',
+      editing:false,saving:false,profileError:'',profileMessage:'',draft:{phone:'',email:'',sex:'未知',src:'icon (1)'}},
+    created() {
+      axios.post('/getusername').then(res=>this.applyProfile(res.data)).catch(error=>{
+        if(error.response&&error.response.status===401)window.location.replace('Login.html');
+        else { this.profileError='读取个人资料失败，请刷新重试';cocoMessage.error(this.profileError,2000); }
+      });
+    },
+    methods: {signOut(){CollegeAuth.logout()},
+      applyProfile(data){this.user=data.username;this.identify=data.identify;
+        this.sex=data.sex;this.phone=data.phone;this.email=data.email;this.user_icon=data.src;this.time=data.time;},
+      openProfile(){this.draft={phone:this.phone||'',email:this.email||'',sex:this.sex||'未知',src:this.user_icon||'icon (1)'};
+        this.profileError='';this.profileMessage='';this.editing=true;},
+      closeProfile(){if(!this.saving)this.editing=false;},
+      goTo(page){window.location.href=page;},
+      saveProfile(){
+        if(this.saving)return;
+        this.saving=true;this.profileError='';this.profileMessage='';
+        const payload={phone:this.draft.phone,email:this.draft.email,sex:this.draft.sex,src:this.draft.src};
+        return axios.put('/api/profile',payload).then(res=>{
+          if(res.data.code!==1)throw Error(res.data.msg||'保存失败');
+          this.applyProfile(res.data.data);this.editing=false;this.profileMessage='个人资料已保存';cocoMessage.success('个人资料已保存',2000);
+        }).catch(error=>{this.profileError=error.response&&error.response.data&&error.response.data.msg||error.message||'保存失败，请稍后重试';})
+          .finally(()=>{this.saving=false;});
+      }
+    }
+  });
+</script>

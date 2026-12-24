@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>用户管理系统 - 管理员端</title>
+    <link rel="icon" href="../img/index_logo.png">
+    <link rel="stylesheet" href="../CSS/admin.css">
+    <link rel="stylesheet" href="../CSS/ui.css">
+    <link rel="stylesheet" href="../CSS/ui-admin.css">
+    <script src="../JS/echarts.min.js"></script>
+    <script src="../JS/axios-0.18.0.js"></script>
+<script src="../JS/auth.js"></script>
+    <script src="../JS/vue.js"></script>
+    <script src="../JS/alert.js"></script>
+
+<link rel="stylesheet" href="../CSS/admin-v2.css"></head>
+
+<body class="admin-app">
+    <div id="vue_data">
+
+        <!-- 遮罩层 -->
+        <div v-if="overlyflag" class="overlay" id="overlay"></div>
+
+        <!-- 新增弹窗盒子 -->
+        <div v-if="addflag" class="add-user-box" id="addUserBox" role="dialog" aria-modal="true">
+            <p class="admin-form-error" role="alert" v-if="formError">{{formError}}</p>
+            <h2 v-if="addtype==1">新增用户</h2>
+            <h2 v-if="addtype==2">新增商品</h2>
+            <form v-if="addtype==1" class="addForm" @submit.prevent="adddata">
+                <img :src="'../img/head_icon/' + adduserdata.src + '.png'" alt="用户头像">
+                <label for="icon">用户头像</label>
+                <select id="icon" v-model="adduserdata.src" name="icon" required>
+                    <option v-for="n in 75" :value="'icon (' + n + ')'">头像{{ n }}</option>
+                </select>
+                <label for="username">用户账号</label>
+                <input v-model="adduserdata.username" type="text" id="username" name="username" required>
+                <label for="password">用户密码</label>
+                <input v-model="adduserdata.password" type="password" autocomplete="new-password" id="password" name="password" required>
+                <label for="identify">用户身份</label>
+                <select v-model="adduserdata.identify" id="identify" name="identify" required>
+                    <option value="管理员">管理员</option>
+                    <option value="教师">教师</option>
+                    <option value="家长">家长</option>
+                    <option value="学生">学生</option>
+                </select>
+                <label for="sex">用户性别</label>
+                <select v-model="adduserdata.sex" id="sex" name="sex" required>
+                    <option value="男">男</option>
+                    <option value="女">女</option>
+                </select>
+                <label for="phone">手机号码</label>
+                <input v-model="adduserdata.phone" type="text" id="phone" name="phone" required>
+                <label for="email">用户邮箱</label>
+                <input v-model="adduserdata.email" type="email" id="email" name="email" required>
+                <div class="button-group">
+                    <button type="button" @click="cancleadd()" class="cancel-btn">取消</button>
+                    <button type="button" @click="adddata()" :disabled="formBusy" class="add-btn">新增</button>
+                </div>
+            </form>
+            <form v-if="addtype==2" class="addForm" @submit.prevent="adddata">
+                <!-- 动态显示商品封面 -->
+                <img :src="'../img/book_img/' + addgoodsdata.src + '.png'" alt="商品封面">
+                <label for="goods_icon">商品封面</label>
+                <select id="goods_icon" v-model="addgoodsdata.src" name="goods_icon" required>
+                    <option v-for="n in 2" :value="'book_model'+n">封面{{ n }}</option>
+                </select>
+                <label for="goodsname">商品名称</label>
+                <input v-model="addgoodsdata.goodsname" type="text" id="goodsname" name="goodsname" required>
+                <label for="price">价格</label>
+                <input v-model="addgoodsdata.price" type="text" id="price" name="price" required>
+                <label for="resource">库存</label>
+                <input v-model="addgoodsdata.resource" type="text" id="resource" name="resource" required>
+                <label for="type">商品类型</label>
+                <select id="type" v-model="addgoodsdata.type" name="type" required>
+                    <option value="书籍">书籍</option>
+                    <option value="课程">课程</option>
+                    
+                </select>
+                <label for="category">商品范畴</label>
+                <select id="category" v-model="addgoodsdata.category" name="category" required>
+                    <option value="理学">理学</option>
+                    <option value="工学">工学</option>
+                    <option value="医学">医学</option>
+                    <option value="历史学">历史学</option>
+                    <option value="经济学">经济学</option>
+                    <option value="教育学">教育学</option>
+                    <option value="哲学">哲学</option>
+                    <option value="法学">法学</option>
+                    <option value="文学">文学</option>
+                    <option value="农学">农学</option>
+                    <option value="管理学">管理学</option>
+                    <option value="艺术学">艺术学</option>
+                    <option value="志愿填报">志愿填报</option>
+                </select>
+                <div class="button-group">
+                    <button type="button" @click="cancleadd()" class="cancel-btn">取消</button>
+                    <button type="button" @click="adddata()" :disabled="formBusy" class="add-btn">新增</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 编辑弹窗盒子 -->
+        <div v-if="editflag" class="editBox" id="editBox" role="dialog" aria-modal="true" @keydown.esc="canceledit">
+            <p class="admin-form-error" role="alert" v-if="formError">{{formError}}</p>
+            <h2 v-if="edittype==1">编辑用户</h2>
+            <h2 v-if="edittype==2">编辑评论</h2>
+            <h2 v-if="edittype==3">编辑商品</h2>
+
+            <!-- 用户编辑表单 -->
+            <form v-if="edittype==1" id="editForm" @submit.prevent="editdata">
+                <label for="username">用户名</label>
+                <input aria-label="用户名（不可修改）" v-model="edituserdata.newusername" readonly title="用户名作为关联标识，暂不支持修改" type="text" id="username" name="username" required>
+                <label for="identify">用户身份</label>
+                <select v-model="edituserdata.identify" id="identify" name="identify" required>
+                    <option value="管理员">管理员</option>
+                    <option value="教师">教师</option>
+                    <option value="家长">家长</option>
+                    <option value="学生">学生</option>
+                </select>
+                <label for="sex">用户性别</label>
+                <select v-model="edituserdata.sex" id="sex" name="sex" required>
+                    <option value="男">男</option>
+                    <option value="女">女</option>
+                </select>
+                <label for="phone">手机号码</label>
+                <input v-model="edituserdata.phone" type="text" id="phone" name="phone" required>
+                <label for="email">用户邮箱</label>
+                <input v-model="edituserdata.email" type="email" id="email" name="email" required>
+                <div class="button-group">
+                    <button @click="canceledit()" type="button" class="cancel-btn">取消</button>
+                    <button @click="editdata()" :disabled="formBusy" type="button" class="save-btn">保存</button>
+                </div>
+            </form>
+
+            <!-- 评论编辑表单 -->
+            <form v-if="edittype==2" id="editForm" @submit.prevent="editdata">
+                <label for="emotion">情感态度</label>
+                <select v-model="editcommentdata.emotion" id="emotion" name="emotion" required>
+                    <!--0负向 1正向 2中性 -->
+                    <option value="正向">正向</option>
+                    <option value="中性">中性</option>
+                    <option value="负向">负向</option>
+                </select>
+                <label for="major">评论范围</label>
+                <select v-model="editcommentdata.major" id="major" name="major" required>
+                    <option value="计算机">计算机</option>
+                    <option value="金融">金融</option>
+                    <option value="医学">医学</option>
+                    <option value="师范">师范</option>
+                    <option value="法学">法学</option>
+                    <option value="军事">军事</option>
+                </select>
+                <div class="button-group">
+                    <button @click="canceledit()" type="button" class="cancel-btn">取消</button>
+                    <button @click="editdata()" :disabled="formBusy" type="button" class="save-btn">保存</button>
+                </div>
+            </form>
+
+            <!-- 商品编辑表单 -->
+            <form v-if="edittype==3" id="editForm" @submit.prevent="editdata">
+                <label for="goodsname">商品名称</label>
+                <input v-model="editgoodsdata.goodsname" type="text" id="goodsname" name="goodsname" required>
+                <label for="price">价格</label>
+                <input v-model="editgoodsdata.money" type="text" id="price" name="price" required>
+                <label for="resource">库存</label>
+                <input v-model="editgoodsdata.resource" type="text" id="resource" name="resource" required>
+                <label for="type">商品类型</label>
+                <select v-model="editgoodsdata.type" id="type" name="type" required>
+                    <option value="书籍">书籍</option>
+                    <option value="课程">课程</option>
+                    
+                </select>
+                <label for="category">商品范畴</label>
+                <select v-model="editgoodsdata.category" id="category" name="category" required>
+                    <option value="理学">理学</option>
+                    <option value="工学">工学</option>
+                    <option value="医学">医学</option>
+                    <option value="历史学">历史学</option>
+                    <option value="经济学">经济学</option>
+                    <option value="教育学">教育学</option>
+                    <option value="哲学">哲学</option>
+                    <option value="法学">法学</option>
+                    <option value="文学">文学</option>
+                    <option value="农学">农学</option>
+                    <option value="管理学">管理学</option>
+                    <option value="艺术学">艺术学</option>
+                    <option value="志愿填报">志愿填报</option>
+                </select>
+                <div class="button-group">
+                    <button @click="canceledit()" type="button" class="cancel-btn">取消</button>
+                    <button @click="editdata()" :disabled="formBusy" type="button" class="save-btn">保存</button>
+                </div>
+            </form>
+
+        </div>
+
+        <!-- 确认删除弹窗 -->
+        <div v-if="delflag" class="confirm-box" id="confirmBox" role="dialog" aria-modal="true" @keydown.esc="canceldelete">
+            <h2>确认删除{{{1:"用户",2:"评论",3:"商品"}[type]}}</h2><p>记录 {{deletetarget}} 将从列表移除。</p>
+            <div class="button-group">
+                <button @click="canceldelete()" ref="cancelDelete" class="cancel-btn">取消</button>
+                <button @click="deleteprocess()" class="confirm-btn" id="confirmBtn">确定</button>
+            </div>
+        </div>
+
+        <!-- 批量确认删除弹窗 -->
+        <div v-if="manydelflag" class="confirm-box" id="manyconfirmBox" role="dialog" aria-modal="true" @keydown.esc="canclemanydelete">
+            <h2>确认批量删除</h2><p>已选 {{[selectedUsernames,selectedCommentIds,selectedGoodsIds][manydeltype-1].length}} 条{{{1:"用户",2:"评论",3:"商品"}[manydeltype]}}记录。</p>
+            <div class="button-group">
+                <button @click="canclemanydelete()" ref="cancelManyDelete" class="cancel-btn" id="manycancelBtn">取消</button>
+                <button @click="manydeleteprocess()" class="confirm-btn" id="manyconfirmBtn">确定</button>
+            </div>
+        </div>
+
+        <!-- 顶部导航栏 -->
+        <div class="top-bar">
+            <div class="logo"><img src="../img/index_logo.png" alt="">智报未来 · 管理后台</div>
+            <div class="admin-info">
+
+                <div class="admin-avatar"><img src="../img/head_icon/icon (1).png" alt=""></div>
+            </div>
+        </div>
+
+        <!-- 左下的总容器 -->
+        <div class="container">
+            <!-- 侧边导航 -->
+            <div class="sidebar"><a class="sidebar-item" href="recharge-admin.html">充值申请</a>
+                <button type="button" class="sidebar-item active" data-admin-panel="dashboard">统计报表</button>
+                <button type="button" class="sidebar-item" data-admin-panel="usermanage" @click="getuserdata()">用户管理</button>
+                <button type="button" class="sidebar-item" data-admin-panel="classmanage" @click="getcommentdata()">评论管理</button>
+                <button type="button" class="sidebar-item" data-admin-panel="goodsmanage" @click="getgoodsdata()">商品管理</button>
+                <a href="../HTML/index.html">
+                    <div class="sidebar-item" onclick="CollegeAuth.logout()">退出</div>
+                </a>
+            </div>
+
+            <!-- 仪表盘管理 -->
+            <div class="dashboard manage" style="display: block;">
+                <header class="page-heading"><h1>统计报表</h1><p>演示数据 · 真实业务记录请查看各管理列表。</p></header>
+                <!-- 统计卡片 -->
+                <div class="stats-container">
+                    <div class="card">
+                        <div class="card_title">
+                            <img style="background-color: #000000;" src="../img/admin_visitor.png" alt="">
+                            <p class="card_title_text">今日用户访问量</p>
+                        </div>
+                        <div class="data">
+                            <p style="color: rgb(255, 190, 97);">37</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card_title">
+                            <img style="background-color: #10B981;" src="../img/admin_money.png" alt="">
+                            <p class="card_title_text">本月销售额</p>
+                        </div>
+                        <div class="data">
+                            <p style="color: rgb(16, 185, 129);">4500</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card_title">
+                            <img style="background-color: #1097b9;" src="../img/admin_ai.png" alt="">
+                            <p class="card_title_text">今日AI提问次数</p>
+                        </div>
+                        <div class="data">
+                            <p style="color: rgb(7, 118, 241);">5</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card_title">
+                            <img style="background-color: #b910b3;" src="../img/admin_question.png" alt="">
+                            <p class="card_title_text">今日问卷预测次数</p>
+                        </div>
+                        <div class="data">
+                            <p style="color: rgb(185, 16, 179);">4</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- 数据表 -->
+                <div class="chart-container">
+                    <div id="memberChart" class="chart-box"></div>
+                    <div id="departmentChart" class="chart-box"></div>
+                    <div id="activityChart" class="chart-box"></div>
+                    <div id="taskChart" class="chart-box"></div>
+                </div>
+            </div>
+
+
+
+            <!-- 用户管理 -->
+            <div class="usermanage manage" style="display: none;">
+                <header class="page-heading"><h1>用户管理</h1></header>
+                <!-- 筛选区域 -->
+                <div class="filter-area">
+                    <div class="filter-item">
+                        <span>用户身份</span>
+                        <select v-model="userselectedValues.identify">
+                            <option>全部</option>
+                            <option>管理员</option>
+                            <option>教师</option>
+                            <option>家长</option>
+                            <option>学生</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <span>用户状态</span>
+                        <select v-model="userselectedValues.status">
+                            <option>全部</option>
+                            <option>正常</option>
+                            <option>禁用</option>
+                            <option>注销</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <span>排序方式</span>
+                        <select v-model="userselectedValues.sort">
+                            <option>默认</option>
+                            <option>按注册时间升序排序</option>
+                            <option>按注册时间降序排序</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <input type="text" placeholder="用户名" v-model="userselectedValues.findusername">
+                    </div>
+                    <button class="action-btn" @click="getuserdata()">查询</button>
+                    <button @click="ifadd(1)" class="action-btn">新增</button>
+                    <button @click="ifmanydeleteprocess(1)" class="action-btn batch-delete" :disabled="!selectedUsernames.length">批量删除</button>
+
+                </div>
+                <!-- 批量操作区域 -->
+                <!-- <div class="batch-operations">
+                                <input type="checkbox" id="selectAll" class="checkbox">
+                                <label for="selectAll">全选</label>
+                                <button class="action-btn" id="batchDelete">批量删除</button>
+                            </div> -->
+
+                <!-- 用户表格 -->
+                <div class="admin-table-wrap" tabindex="0" aria-label="管理数据表格"><table class="client-table">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="user_selectAllchecked" class="checkbox" :checked="user_pagedata.length>0 &amp;&amp; selectedUsernames.length===user_pagedata.length" @change="selectedUsernames=$event.target.checked ? user_pagedata.map(row=>row.username) : []"></th>
+                            <th>用户名</th>
+                            <th>用户身份</th>
+                            <th>用户性别</th>
+                            <th>手机号码</th>
+                            <th>用户邮箱</th>
+                            <th>注册时间</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- 示例数据 -->
+                        <tr v-for="(user, index) in user_pagedata" :key="index">
+                            <td><input type="checkbox" class="checkbox user_rowchecked" :value="user.username" v-model="selectedUsernames"></td>
+                            <td>{{ user.username }}</td>
+                            <td>{{ user.identify }}</td>
+                            <td>{{ user.sex }}</td>
+                            <td>{{ user.phone }}</td>
+                            <td class="admin-email"><details v-if="user.email &amp;&amp; user.email.length>16"><summary>{{user.email.slice(0,15)}}…</summary>{{user.email}}</details><span v-else>{{user.email}}</span></td>
+                            <td>{{ user.time }}</td>
+                            <td>{{ user.status }}</td>
+                            <td>
+                                <button @click="ifedit(user,1)" class="table-action-btn edit">编辑</button>
+                                <button class="table-action-btn delete" @click="ifdelete(user.username,1)">删除</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table></div>
+                <!-- 分页 -->
+                <div class="pagination">
+                    <span>当前页 {{user_pagedata.length}} 条</span>
+                    <span>每页{{pageSize}}条，共 {{userTotal}} 条</span>
+                    <button class="page-btn" @click="user_beforepage()" :disabled="user_page<=1">上一页</button>
+                    <span>第 {{userTotal ? user_page : 0}} / {{userPages}} 页</span>
+                    <button class="page-btn" @click="user_nextpage()" :disabled="user_page>=userPages">下一页</button>
+                </div>
+            </div>
+
+
+            <!-- 评论管理 -->
+            <div class="classmanage manage" style="display: none;">
+                <header class="page-heading"><h1>评论管理</h1></header>
+                <!-- 筛选区域 -->
+                <div class="filter-area">
+                    <div class="filter-item">
+                        <span>评论态度</span>
+                        <select v-model="commentselectedValues.emotion">
+                            <option>全部</option>
+                            <option value="1">正向</option>
+                            <option value="2">中性</option>
+                            <option value="0">负向</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <span>评论范围</span>
+                        <select v-model="commentselectedValues.range">
+                            <option>全部</option>
+                            <option>计算机</option>
+                            <option>医学</option>
+                            <option>金融</option>
+                            <option>师范</option>
+                            <option>法学</option>
+                            <option>军事</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <span>排序方式</span>
+                        <select v-model="commentselectedValues.sort">
+                            <option>默认</option>
+                            <option>按发布时间升序排序</option>
+                            <option>按发布时间降序排序</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <input type="text" placeholder="评论序号" v-model="commentselectedValues.findcomment">
+                    </div>
+                    <button class="action-btn" @click="getcommentdata()">查询</button>
+                    <!-- <button class="action-btn">新增</button> -->
+                    <button @click="ifmanydeleteprocess(2)" class="action-btn batch-delete" :disabled="!selectedCommentIds.length">批量删除</button>
+
+                </div>
+
+                <!-- 评论表格 -->
+                <div class="admin-table-wrap" tabindex="0" aria-label="管理数据表格"><table class="client-table">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="comment_selectAllchecked" class="checkbox" :checked="comment_pagedata.length>0 && selectedCommentIds.length===comment_pagedata.length" @change="toggleComments($event.target.checked)"></th>
+                            <th>评论序号</th>
+                            <th>评论内容</th>
+                            <th>情感态度</th>
+                            <th>点赞量</th>
+                            <th>踩评量</th>
+                            <th>发起人</th>
+                            <th>发起时间</th>
+                            <th>评论范围</th>
+
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- 示例数据 -->
+                        <tr v-for="(comment, index) in comment_pagedata" :key="comment.id">
+                            <td><input type="checkbox" class="checkbox comment_rowchecked" :value="comment.id" v-model="selectedCommentIds"></td>
+                            <td>{{ comment.id }}</td>
+                            <td class="admin-comment-text"><p v-if="!expandedCommentIds.includes(comment.id)">{{comment.comment}}</p><span v-else>{{comment.comment}}</span><button type="button" class="ui-link" v-if="comment.comment &amp;&amp; comment.comment.length>36" :aria-expanded="expandedCommentIds.includes(comment.id)" @click="toggleCommentText(comment.id)">{{expandedCommentIds.includes(comment.id) ? "收起" : "展开全文"}}</button></td>
+                            <td>
+                                {{ comment.emotion === 1 ? '正向' : (comment.emotion === 0 ? '负向' : (comment.emotion === 2
+                                ? '中性' : '未知')) }}
+                            </td>
+                            <td>{{ comment.good }}</td>
+                            <td>{{ comment.bad }}</td>
+                            <td>{{ comment.username }}</td>
+                            <td>{{ comment.time }}</td>
+                            <td>{{ comment.major }}</td>
+
+                            <td>
+                                <button @click="ifedit(comment,2)" class="table-action-btn edit">编辑</button>
+                                <button @click="ifdelete(comment.id,2)" class="table-action-btn delete">删除</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table></div>
+                <!-- 分页 -->
+                <div class="pagination">
+                    <span>当前页 {{comment_pagedata.length}} 条</span>
+                    <span>每页{{pageSize}}条，共 {{commentTotal}} 条</span>
+                    <button class="page-btn" @click="comment_beforepage()" :disabled="comment_page<=1">上一页</button>
+                    <span>第 {{commentTotal ? comment_page : 0}} / {{commentPages}} 页</span>
+                    <button class="page-btn" @click="comment_nextpage()" :disabled="comment_page>=commentPages">下一页</button>
+                </div>
+            </div>
+
+            <!-- 商品管理 -->
+            <div class="goodsmanage manage" style="display: none;">
+                <header class="page-heading"><h1>商品管理</h1></header>
+                <!-- 筛选区域 -->
+                <div class="filter-area">
+                    <div class="filter-item">
+                        <span>商品类型</span>
+                        <select v-model="goodsselectedValues.type">
+                            <option value="全部">全部</option>
+                            <option value="书籍">书籍</option>
+                            <option value="课程">课程</option>
+                            
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <span>商品范围</span>
+                        <select v-model="goodsselectedValues.category">
+                            <option value="全部">全部</option>
+                            <option value="理学">理学</option>
+                            <option value="工学">工学</option>
+                            <option value="医学">医学</option>
+                            <option value="历史学">历史学</option>
+                            <option value="经济学">经济学</option>
+                            <option value="教育学">教育学</option>
+                            <option value="哲学">哲学</option>
+                            <option value="法学">法学</option>
+                            <option value="文学">文学</option>
+                            <option value="农学">农学</option>
+                            <option value="管理学">管理学</option>
+                            <option value="艺术学">艺术学</option>
+                            <option value="志愿填报">志愿填报</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <span>排序方式</span>
+                        <select v-model="goodsselectedValues.sort">
+                            <option>默认</option>
+                            <option>按价格升序排序</option>
+                            <option>按价格降序排序</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <input type="text" placeholder="商品名称" v-model="goodsselectedValues.findgoods">
+                    </div>
+                    <button class="action-btn" @click="getgoodsdata()">查询</button>
+                    <button @click="ifadd(2)" class="action-btn">新增</button>
+                    <button @click="ifmanydeleteprocess(3)" class="action-btn batch-delete" :disabled="!selectedGoodsIds.length">批量删除</button>
+
+                </div>
+
+                <!-- 商品表格 -->
+                <div class="admin-table-wrap" tabindex="0" aria-label="管理数据表格"><table class="client-table">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="goods_selectAllchecked" class="checkbox" :checked="goods_pagedata.length>0 &amp;&amp; selectedGoodsIds.length===goods_pagedata.length" @change="selectedGoodsIds=$event.target.checked ? goods_pagedata.map(row=>row.id) : []"></th>
+                            <th>商品封面</th>
+                            <th>商品名称</th>
+                            <th>价格</th>
+                            <th>已售量</th>
+                            <th>库存</th>
+                            <th>类型</th>
+                            <th>范畴</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- 示例数据 -->
+                        <tr v-for="(goods, index) in goods_pagedata" :key="index">
+                            <td><input type="checkbox" class="checkbox goods_rowchecked" :value="goods.id" v-model="selectedGoodsIds"></td>
+                            <td><img class="admin-cover" :src="getImagePath(goods)" @error.once="$event.target.src='../img/cover-placeholder.svg'" alt=""></td>
+                            <td>{{ goods.name }}</td>
+                            <td class="admin-price">¥{{Number(goods.money).toFixed(2)}}</td>
+                            <td>{{ goods.sold}}</td>
+                            <td>{{ goods.resource}}</td>
+                            <td>{{ goods.type }}</td>
+                            <td>{{ goods.category }}</td>
+                            <td>
+                                <button @click="ifedit(goods,3)" class="table-action-btn edit">编辑</button>
+                                <button @click="ifdelete(goods.id,3)" class="table-action-btn delete ">删除</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table></div>
+                <!-- 分页 -->
+                <div class="pagination">
+                    <span>当前页 {{goods_pagedata.length}} 条</span>
+                    <span>每页{{pageSize}}条，共 {{goodsTotal}} 条</span>
+                    <button class="page-btn" @click="goods_beforepage()" :disabled="goods_page<=1">上一页</button>
+                    <span>第 {{goodsTotal ? goods_page : 0}} / {{goodsPages}} 页</span>
+                    <button class="page-btn" @click="goods_nextpage()" :disabled="goods_page>=goodsPages">下一页</button>
+                </div>
+            </div>
+
+
+
+            <!-- 退出 -->
+            <div class="quit manage" style="display: none;">
+
+            </div>
+        </div>
+    </div>
+
+</body>
+
+<script>
+    window.onload = () => {
+        const buttons = document.querySelectorAll('[data-admin-panel]');
+        const panels = document.querySelectorAll('.manage');
+        buttons.forEach(button => button.addEventListener('click', () => {
+            const active = button.dataset.adminPanel;
+            buttons.forEach(item => item.classList.toggle('active', item===button));
+            panels.forEach(panel => panel.style.display = panel.classList.contains(active) ? 'block' : 'none');
+            requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+        }));
+    };
+
+    new Vue({
+        el: "#vue_data",
+        data: {
+            formBusy:false,formError:'',selectedCommentIds:[],selectedUsernames:[],selectedGoodsIds:[],expandedCommentIds:[],
+            userselectedValues: {
+                identify: '全部',
+                status: '全部',
+                sort: '默认',
+                findusername: ''
+            },
+            commentselectedValues: {
+                emotion: '全部',
+                range: '全部',
+                sort: '默认',
+                findcomment: ''
+            },
+            goodsselectedValues: {
+                type: '全部',
+                category: '全部',
+                sort: '默认',
+                findgoods: ''
+            },
+            user_nowdata: [], //总数据
+            comment_nowdata: [],
+            goods_nowdata: [],
+            user_pagedata: [], //展示的十条数据
+            comment_pagedata: [],
+            goods_pagedata: [],
+            totalpage: 1,
+            pageSize: 10,
+            userPages: 0, commentPages: 0, goodsPages: 0,
+            userTotal: 0, commentTotal: 0, goodsTotal: 0,
+            userRequest: 0, commentRequest: 0, goodsRequest: 0,
+            user_page: 1,
+            comment_page: 1,
+            goods_page: 1,
+            delflag: 0, //开启确认删除盒子的标记
+            overlyflag: 0, //开启阴影层的标记
+            deltarget: 0, //要删除的对象名称
+            deltype: 0, //要删除的模式是什么  例如用户模式为1  评论2 商品3
+            manydelflag: 0, //开启批量删除的盒子标记
+            manydeltype: 0,  //要批量删除的模式是什么  例如用户模式为1  评论2 商品3
+            manydeltarget: [],  //要批量删除的对象  
+            addflag: 0, //开启新增盒子的标记
+            addtype: 0,//新增盒子的模式 1用户 2商品 评论无法进行新增!
+            adduserdata: { //新增的用户数据
+                src: 'icon (1)',
+                username: "",
+                password: "",
+                identify: "管理员",
+                sex: "男",
+                phone: "",
+                email: "",
+            },
+            addgoodsdata: {
+                src: 'book_model1',
+                goodsname: "",
+                price: "",
+                resource: "",
+                type: "书籍",
+                category: "理学"
+            },
+            editflag: 0, //开启编辑盒子的标记
+            edittype: 0,//编辑的模式 1用户 2评论 3商品
+            edituserdata: { // 绑定的用户数据 编辑对象赋值给其然后用于渲染到编辑框  也是发送请求的参数
+                newusername: "",   //通过编辑框获取 两者最开始是相同的 如果编辑框的改变提交后则不同了
+                oldusername: "",  //通过数据行传递
+                identify: "管理员",
+                sex: "男",
+                phone: "",
+                email: ""
+            },
+            editcommentdata: { // 绑定的评论数据 编辑对象赋值给其然后用于渲染到编辑框  也是发送请求的参数
+                id: "",
+                emotion: "正向",
+                major: "计算机"
+            },
+            editgoodsdata: { // 绑定的商品数据 编辑对象赋值给其然后用于渲染到编辑框  也是发送请求的参数
+                id: "",
+                goodsname: "",
+                money: "",
+                resource: "",
+                type: "书籍",
+                category: "理学"
+            }
+        },
+        methods: {
+            toggleCommentText(id) {
+                const index = this.expandedCommentIds.indexOf(id);
+                if (index<0) this.expandedCommentIds.push(id);
+                else this.expandedCommentIds.splice(index,1);
+            },
+
+            //初始化分页 思路:初始化为第一页 左边不满足不显示 无论是否有数据中间为初始的第一页 如果totalpage>1右边满足则显示
+            userinitpage() {
+                this.user_page = 1;
+            },
+            //分页管理 思路:聚焦到中间按钮 满足左边则显示左边 满足右边则显示
+            //点击左 要求不是第一页 判断左边是否满足 只要能点击右边应该是持续满足的
+            user_beforepage() {
+                if (this.user_page > 1) this.getuserdata(this.user_page - 1);
+            },
+            //点击右 要求不是最后一页 判断右边是否满足 只要能点击左边应该是持续满足的
+            user_nextpage() {
+                if (this.user_page < this.userPages) this.getuserdata(this.user_page + 1);
+            },
+            user_checkbox_function() { this.selectedUsernames=[]; },
+            //初始化分页 思路:初始化为第一页 左边不满足不显示 无论是否有数据中间为初始的第一页 如果totalpage>1右边满足则显示
+            comment_initpage() {
+                this.comment_page = 1;
+            },
+            //分页管理 思路:聚焦到中间按钮 满足左边则显示左边 满足右边则显示
+            //点击左 要求不是第一页 判断左边是否满足 只要能点击右边应该是持续满足的
+            comment_beforepage() {
+                if (this.comment_page > 1) this.getcommentdata(this.comment_page - 1);
+            },
+            //点击右 要求不是最后一页 判断右边是否满足 只要能点击左边应该是持续满足的
+            comment_nextpage() {
+                if (this.comment_page < this.commentPages) this.getcommentdata(this.comment_page + 1);
+            },
+            comment_checkbox_function(){this.selectedCommentIds=[];},
+            toggleComments(checked){this.selectedCommentIds=checked?this.comment_pagedata.map(row=>row.id):[];},
+            //初始化分页 思路:初始化为第一页 左边不满足不显示 无论是否有数据中间为初始的第一页 如果totalpage>1右边满足则显示
+            goods_initpage() {
+                this.goods_page = 1;
+            },
+            //分页管理 思路:聚焦到中间按钮 满足左边则显示左边 满足右边则显示
+            //点击左 要求不是第一页 判断左边是否满足 只要能点击右边应该是持续满足的
+            goods_beforepage() {
+                if (this.goods_page > 1) this.getgoodsdata(this.goods_page - 1);
+            },
+            //点击右 要求不是最后一页 判断右边是否满足 只要能点击左边应该是持续满足的
+            goods_nextpage() {
+                if (this.goods_page < this.goodsPages) this.getgoodsdata(this.goods_page + 1);
+            },
+            goods_checkbox_function() { this.selectedGoodsIds=[]; },
+            //获取用户管理的函数 第一次点击用户管理是无限制的全部查询 相当于返回全部数据
+            getuserdata(page = 1) {
+                const requestedPage = typeof page === 'number' ? Math.max(1, page) : 1;
+                const request = ++this.userRequest;
+                const payload = Object.assign({}, this.userselectedValues, {pageNum: requestedPage, pageSize: this.pageSize});
+                return axios.post('/admin_getusers', payload).then(res => {
+                    if (request !== this.userRequest) return;
+                    this.user_nowdata = res.data.records; this.user_pagedata = res.data.records;
+                    this.user_page = res.data.pageNum; this.userPages = res.data.pages; this.userTotal = res.data.total;
+                    this.$nextTick(() => {
+                        document.getElementById('user_selectAllchecked').checked = false;
+                        document.querySelectorAll('.user_rowchecked').forEach(box => { box.checked = false; });
+                    });
+                    this.user_checkbox_function();
+                }).catch(() => { if (request === this.userRequest) cocoMessage.error('获取数据失败', 1500); });
+            },
+            //获取评论管理的函数 第一次点击评论管理是无限制的全部查询 相当于返回全部数据
+            getcommentdata(page = 1) {
+                const requestedPage = typeof page === 'number' ? Math.max(1, page) : 1;
+                const request = ++this.commentRequest;
+                const payload = Object.assign({}, this.commentselectedValues, {pageNum: requestedPage, pageSize: this.pageSize});
+                return axios.post('/admin_getcomments', payload).then(res => {
+                    if (request !== this.commentRequest) return;
+                    this.comment_nowdata = res.data.records; this.comment_pagedata = res.data.records;
+                    this.comment_page = res.data.pageNum; this.commentPages = res.data.pages; this.commentTotal = res.data.total;
+                    this.$nextTick(() => {
+                        document.getElementById('comment_selectAllchecked').checked = false;
+                        document.querySelectorAll('.comment_rowchecked').forEach(box => { box.checked = false; });
+                    });
+                    this.comment_checkbox_function();
+                }).catch(() => { if (request === this.commentRequest) cocoMessage.error('获取数据失败', 1500); });
+            },
+            //获取商品管理的函数 第一次点击商品管理是无限制的全部查询 相当于返回全部数据
+            getgoodsdata(page = 1) {
+                const requestedPage = typeof page === 'number' ? Math.max(1, page) : 1;
+                const request = ++this.goodsRequest;
+                const payload = Object.assign({}, this.goodsselectedValues, {pageNum: requestedPage, pageSize: this.pageSize});
+                return axios.post('/admin_getgoods', payload).then(res => {
+                    if (request !== this.goodsRequest) return;
+                    this.goods_nowdata = res.data.records; this.goods_pagedata = res.data.records;
+                    this.goods_page = res.data.pageNum; this.goodsPages = res.data.pages; this.goodsTotal = res.data.total;
+                    this.$nextTick(() => {
+                        document.getElementById('goods_selectAllchecked').checked = false;
+                        document.querySelectorAll('.goods_rowchecked').forEach(box => { box.checked = false; });
+                    });
+                    this.goods_checkbox_function();
+                }).catch(() => { if (request === this.goodsRequest) cocoMessage.error('获取数据失败', 1500); });
+            },
+            getImagePath(item) {  //获取封面
+                //如果为书籍则是 book_img 反之为课程则是class_img 如果有多种类别那么这里要重新修改
+                return item.type === '书籍' ? `../img/book_img/${item.src}` : `../img/class_img/${item.src}`;
+            },
+            ifdelete(deletetarget, type) {  //这里确定删除的对象和删除模式是用户/评论/商品..
+                this.delflag = 1
+                this.$nextTick(() => this.$refs.cancelDelete && this.$refs.cancelDelete.focus());
+                this.overlyflag = 1
+                this.deletetarget = deletetarget
+                this.type = type
+            },
+            canceldelete() {
+                this.delflag = 0
+                this.overlyflag = 0
+                this.deletetarget = ""
+            },
+            deleteprocess() {
+                if (this.type == 1) {  //用户模式删除
+                    axios.post('/admin_deleteuser', { username: this.deletetarget })
+                        .then(res => {
+                            console.log(res);
+
+                            if (res.data == 1) {
+                                cocoMessage.success("删除成功!");
+                                this.getuserdata()
+                            }
+                        })
+                        .catch(error => {
+                            cocoMessage.error("删除失败!", 1000);
+                            console.error('Error fetching data:', error);
+
+                        });
+                }
+                if (this.type == 2) {  //评论模式删除
+                    axios.post('/admin_deletecomment', { id: this.deletetarget })
+                        .then(res => {
+                            if (res.data == 1) {
+                                cocoMessage.success("删除成功!");
+                                this.getcommentdata()
+                            }
+                        })
+                        .catch(error => {
+                            cocoMessage.error("删除失败!", 1000);
+                            console.error('Error fetching data:', error);
+                        });
+                }
+                if (this.type == 3) {  //商品模式删除  
+                    // admin查询goods表 这里商品只删除了goods表 而实际的book表和class表未删除 所以index的商品页面不会删除
+                    axios.post('/admin_deletegoods', { id: this.deletetarget })
+                        .then(res => {
+                            if (res.data == 1) {
+                                cocoMessage.success("删除成功!");
+                                this.getgoodsdata()
+                            }
+                        })
+                        .catch(error => {
+                            cocoMessage.error("删除失败!", 1000);
+                            console.error('Error fetching data:', error);
+                        });
+                }
+                this.delflag = 0
+                this.overlyflag = 0
+                this.type = 0
+            },
+            ifmanydeleteprocess(type) {  //是否批量删除
+                this.overlyflag = 1
+                this.manydelflag = 1
+                this.manydeltype = type;
+                this.$nextTick(() => this.$refs.cancelManyDelete && this.$refs.cancelManyDelete.focus());
+            },
+            manydeleteprocess() { // 批量删除
+                this.manydeltarget = []; // 清空目标数组
+                if (this.manydeltype == 1) { // 用户模式删除
+                    this.manydeltarget = this.selectedUsernames.slice();
+                    if (!this.manydeltarget.length) return;
+                    axios.post('/admin_manydeleteuser', { manydeltarget: this.manydeltarget })
+                        .then(res => {
+                            console.log(res);
+                            if (res.data >= 1) {
+                                cocoMessage.success("删除成功!");
+                                this.getuserdata();
+                            }
+                        })
+                        .catch(error => {
+                            cocoMessage.error("删除失败!", 1000);
+                            console.error('Error fetching data:', error);
+                        });
+                }
+                if (this.manydeltype == 2) {
+                    const ids=this.selectedCommentIds.slice();
+                    if(!ids.length){cocoMessage.info('请先选择评论',1500);return;}
+                    axios.post('/admin_manydeletecomment',{ids:ids}).then(res=>{
+                        if(res.data>=1){cocoMessage.success('删除成功!');this.getcommentdata();}
+                    }).catch(error=>cocoMessage.error(error.response&&error.response.data&&error.response.data.msg||'删除失败',2000));
+                }
+                if (this.manydeltype == 3) { // 商品模式删除
+                    this.manydeltarget = this.selectedGoodsIds.map(String);
+                    if (!this.manydeltarget.length) return;
+                    axios.post('/admin_manydeletegoods', { manydeltarget: this.manydeltarget })
+                        .then(res => {
+                            console.log(res);
+                            if (res.data >= 1) {
+                                cocoMessage.success("删除成功!");
+                                this.getgoodsdata();
+                            }
+                        })
+                        .catch(error => {
+                            cocoMessage.error("删除失败!", 1000);
+                            console.error('Error fetching data:', error);
+                        });
+                }
+                this.manydelflag = 0;
+                this.manydeltype = 0;
+                this.overlyflag = 0
+                this.manydeltarget = [];
+            },
+            canclemanydelete() { //取消批量删除
+                this.manydelflag = 0
+                this.overlyflag = 0
+                this.manydeltype = 0
+            },
+            ifadd(type) {  //是否进行新增
+                this.formError='';
+                this.addflag = 1
+                this.addtype = type
+                this.overlyflag = 1
+                console.log(this.addtype);
+            },
+            saveAdmin(kind,type,payload){
+                if(this.formBusy)return;
+                const urls=kind==='add'?{1:'/admin_adduser',2:'/admin_addgoods'}:{1:'/admin_edituser',2:'/admin_editcomment',3:'/admin_editgoods'};
+                const refresh=kind==='add'?{1:'getuserdata',2:'getgoodsdata'}:{1:'getuserdata',2:'getcommentdata',3:'getgoodsdata'};
+                this.formBusy=true;this.formError='';
+                return axios.post(urls[type],Object.assign({},payload)).then(res=>{
+                    if(res.data!==1)throw Error('没有更新记录，请刷新后重试');
+                    if(kind==='add'){this.addflag=0;this.addtype=0;}else{this.editflag=0;this.edittype=0;}
+                    this.overlyflag=0;cocoMessage.success('保存成功!',1500);return this[refresh[type]]();
+                }).catch(error=>{
+                    this.formError=error.response&&error.response.data&&error.response.data.msg||error.message||'保存失败，请稍后重试';
+                    cocoMessage.error(this.formError,3000);
+                }).finally(()=>{this.formBusy=false;});
+            },
+            adddata(){return this.saveAdmin('add',this.addtype,this.addtype===1?this.adduserdata:this.addgoodsdata);},
+            cancleadd() {  //取消进行新增
+                if(this.formBusy)return;
+                this.addflag = 0
+                this.addtype = 0
+                this.overlyflag = 0
+
+            },
+            ifedit(target, type) {
+                this.formError='';
+                this.editflag = true;
+                this.edittype = type;
+                this.overlyflag = true;
+
+                // 根据编辑类型初始化对应的编辑数据对象  也就是点击某一行后弹出的编辑框上已经填充好了这一行的数据
+                if (this.edittype == 1) { // 用户编辑   
+                    this.edituserdata = {
+                        newusername: target.username || "",  //最开始都是相同的 编辑框如果修改用户名 则会改变其值
+                        oldusername: target.username || "",  //由于用户名可以更改 所以要保存一个原始用户名进行查找再修改为新用户名 由于用户表没有id所以只能这样
+                        identify: target.identify || "管理员",
+                        sex: target.sex || "男",
+                        phone: target.phone || "",
+                        email: target.email || ""
+                    };
+                } else if (this.edittype == 2) { // 评论编辑
+                    this.editcommentdata = {
+                        id: target.id || 0,
+                        emotion: target.emotion === 1 ? '正向' : (target.emotion === 0 ? '负向' : (target.emotion === 2 ? '中性' : '未知')),
+                        major: target.major || "计算机"
+                    };
+                } else if (this.edittype == 3) { // 商品编辑
+                    this.editgoodsdata = {
+                        id: target.id || 0,
+                        goodsname: target.name || "",
+                        version: target.version,
+                        money: target.money || "",
+                        resource: target.resource || "",
+                        type: target.type || "书籍",
+                        category: target.category || "理学"
+                    };
+                }
+            },
+            editdata(){const data={1:this.edituserdata,2:this.editcommentdata,3:this.editgoodsdata};return this.saveAdmin('edit',this.edittype,data[this.edittype]);},
+            canceledit() {
+                if(this.formBusy)return;
+                this.editflag = 0
+                this.edittype = 0
+                this.overlyflag = 0
+            }
+        }
+
+    })
+
+    const mockData = {
+        memberGrowth: [50, 22, 17, 43, 30, 56],
+        departments: [
+            { name: '文学', value: 56 },
+            { name: '法学', value: 45 },
+            { name: '哲学', value: 38 },
+            { name: '理学', value: 42 },
+            { name: '艺术类', value: 28 },
+            { name: '工学', value: 42 }
+        ],
+        activityTypes: [
+            { name: '实践型', value: 27 },
+            { name: '研究型', value: 29 },
+            { name: '社会型', value: 23 },
+            { name: '艺术类', value: 21 },
+            { name: '常规型', value: 21 },
+
+        ],
+        activeTrend: [65, 78, 86, 72, 80, 92, 85]
+    };
+
+
+
+
+    // 成员增长柱状图
+    const memberChart = echarts.init(document.getElementById('memberChart'));
+    memberChart.setOption({
+        animation: false,
+        color: ['#2359cc','#7096e0','#487b8c','#a8bee9','#837eb4','#85b3aa'],
+        title: { text: '月度访问量趋势', left: 'center' },
+        xAxis: {
+            type: 'category',
+            data: ['1月', '2月', '3月', '4月', '5月', '6月']
+        },
+        yAxis: { type: 'value' },
+        series: [{
+            data: mockData.memberGrowth,
+            type: 'bar',
+            itemStyle: { color: '#409eff' },
+            label: { show: true }
+        }]
+    });
+
+    // 部门分布饼图
+    const departmentChart = echarts.init(document.getElementById('departmentChart'));
+    departmentChart.setOption({
+        animation: false,
+        color: ['#2359cc','#7096e0','#487b8c','#a8bee9','#837eb4','#85b3aa'],
+        title: { text: '商品范畴比例', left: 'center' },
+        tooltip: { trigger: 'item' },
+        series: [{
+            type: 'pie',
+            radius: '60%',
+            data: mockData.departments,
+            emphasis: { itemStyle: { shadowBlur: 10 } },
+            label: { formatter: '{b}: {c}个' }
+        }]
+    });
+
+    // 活动类型饼图
+    const taskChart = echarts.init(document.getElementById('taskChart'));
+    taskChart.setOption({
+        animation: false,
+        color: ['#2359cc','#7096e0','#487b8c','#a8bee9','#837eb4','#85b3aa'],
+        title: { text: '用户问卷调查类型分布', left: 'center' },
+        tooltip: { trigger: 'item' },
+        series: [{
+            type: 'pie',
+            radius: [20, '60%'],
+            roseType: 'radius',
+            data: mockData.activityTypes,
+            label: { formatter: '{b}: {c}%' }
+        }]
+    });
+
+    // 活跃趋势折线图
+    const activityChart = echarts.init(document.getElementById('activityChart'));
+    activityChart.setOption({
+        animation: false,
+        color: ['#2359cc','#7096e0','#487b8c','#a8bee9','#837eb4','#85b3aa'],
+        title: { text: '本周用户活跃趋势', left: 'center' },
+        xAxis: {
+            type: 'category',
+            data: ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
+        },
+        yAxis: { type: 'value' },
+        series: [{
+            data: mockData.activeTrend,
+            type: 'line',
+            smooth: true,
+            areaStyle: { color: '#409eff20' },
+            lineStyle: { color: '#409eff' },
+            itemStyle: { color: '#409eff' }
+        }]
+    });
+
+    // 窗口变化时自适应
+    window.addEventListener('resize', () => {
+        memberChart.resize();
+        departmentChart.resize();
+        activityChart.resize();
+        taskChart.resize();
+    });
+</script>
+
+</html>
