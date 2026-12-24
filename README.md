@@ -1,232 +1,304 @@
-# 智能高考志愿填报平台（College Navigation）
+# 智报未来 · College Navigation
 
-基于 Spring Boot 的 Java 后端实习项目：以真实 2025 年高考录取历史数据为基础，提供院校/专业查询、3+1+2 选科匹配、智能志愿推荐、AI 志愿助手（Function Calling + Memory + RAG）、情感分析与演示商城。
+基于 Spring Boot 与 AI Agent 的智能高考志愿填报平台，融合高考数据检索、个性化推荐、智能志愿规划、职业兴趣测评与大模型辅助决策，为考生提供从院校专业探索到志愿方案生成的一站式服务。
 
-> 数据口径：除特别说明外，录取与政策数据均为 2025 年（含少量 2026 补充）历史资料，仅用于技术演示，不作为实时填报依据。
+系统以 Java 后端为核心，结合 MySQL、Redis、RabbitMQ 构建业务服务，通过 Tool Calling、Memory 与 RAG 实现具备业务查询、政策检索和志愿规划能力的 AI 升学助手。
 
-## 1. 项目简介
+## 1. 技术栈
 
-- 单体 Spring Boot 应用，后端 + Vue 2 静态前端打包为一个可执行 JAR。
-- 核心模块：用户/认证、高考数据查询、智能志愿（推荐、方案、锁定/替换、多方案）、AI 志愿助手（SSE、工具调用、会话与长期偏好、RAG 政策问答）、专业测评、评论与情感分析、商城/购物车/订单/钱包/充值演示。
-- 当前最终版本（V2）位于项目根目录；在线推理只依赖 Java + ONNX Runtime + 云端大模型 API，不需要额外 Python 服务或 GPU。
+| 技术领域 | 技术选型 |
+| --- | --- |
+| 后端框架 | Java 8、Spring Boot 2.7.11、Spring MVC |
+| 数据持久化 | MyBatis、PageHelper、MySQL 8.0 |
+| 缓存与限流 | Redis、Lua、Cache Aside、滑动窗口 |
+| 消息队列 | RabbitMQ、Transactional Outbox、TTL、DLX、Publisher Confirm |
+| 认证授权 | Spring Security、JWT、BCrypt |
+| 并发与通信 | ThreadPoolExecutor、WebSocket、SSE |
+| AI Agent | GLM-4-Flash、Tool Calling、Memory、RAG |
+| 混合检索 | BGE-small-zh-v1.5、BM25、RRF、ONNX Runtime |
+| 推荐算法 | 多条件过滤、多维加权评分、Top-K、分档配额 |
+| 前端  | Vue 2、Axios、ECharts |
+| 数据处理 | Python、数据清洗、知识库构建、模型导出 |
+| 工程与部署 | Maven、Git、Linux、systemd、Docker Compose |
 
-## 2. 技术栈
+## 2. 核心功能
 
-- Java 8、Spring Boot 2.7.11、Maven 3.6.1
-- Spring Security + JWT + BCrypt、Spring WebSocket/SSE
-- MyBatis、PageHelper、MySQL 8.0
-- Redis（缓存、AI 滑动窗口限流，失败时降级）
-- RabbitMQ（Outbox/TTL/死信/确认，当前本地默认关闭）
-- Vue 2 静态页面（无独立构建服务）
-- ONNX Runtime 1.20 + BGE `bge-small-zh-v1.5`（512 维）
-- 智谱 GLM-4-Flash（`glm-4-flash-250414`）
+| 功能模块 | 功能介绍 |
+| --- | --- |
+| 院校与专业查询 | 院校信息、专业目录、历年录取分数、多条件筛选及分页查询 |
+| 智能选科匹配 | 支持新高考 3+1+2 模式，根据首选科目与再选科目匹配专业要求 |
+| 个性化推荐 | 结合成绩、兴趣、专业偏好、地域偏好、收藏及查询足迹生成推荐结果 |
+| 智能志愿规划 | 冲稳保分档、多套方案、志愿锁定、调序、替换、重算及方案对比 |
+| AI 升学助手 | 多轮对话、政策问答、业务工具调用、推荐解释及志愿方案预览 |
+| 用户画像 | 成绩档案、兴趣偏好、收藏管理、查询足迹及长期记忆 |
+| 职业兴趣测评 | 霍兰德职业兴趣测评与六维兴趣画像分析 |
+| 评论与情感分析 | 专业评论、点赞及基于机器学习模型的情感预测 |
+| 商城与订单 | 商品管理、购物车、模拟钱包支付、订单管理及超时库存回补 |
+| 后台管理 | 用户、院校、专业及业务数据管理 |
 
-## 3. 核心架构及目录结构
+## 3. 系统架构
+
+```mermaid
+flowchart TD
+    U[Vue 2 / Axios / ECharts] -->|HTTP / WebSocket| S[Spring Security / JWT]
+    S --> C[Controller]
+    C --> B[Service 业务层]
+    B --> M[MyBatis Mapper]
+    M --> DB[(MySQL)]
+    B --> R[(Redis)]
+    B --> O[Outbox / RabbitMQ]
+    O --> B
+    B --> REC[智能志愿推荐引擎]
+    B --> A[AI Agent]
+    A --> T[Tool Calling]
+    T --> B
+    A --> MEM[Memory]
+    MEM --> R
+    MEM --> DB
+    A --> K[RAG 混合检索]
+    K --> DB
+    K --> E[BGE / BM25 / RRF]
+    A --> L[GLM API]
+```
+
+采用 Spring Boot 单体分层架构，按照 Controller、Service、Mapper、Entity、DTO 组织核心业务，并将认证、缓存、消息队列、推荐引擎和 AI Agent 划分为独立功能模块。前后端资源统一打包为可执行 JAR，支持 Windows 与 Linux 环境运行。
+
+## 4. 核心技术亮点
+
+### 4.1 MySQL 查询优化
+
+- 基于联合索引、查询执行计划与分页 SQL 优化高考录取数据检索。
+- 优化 UNION 分页计数逻辑，减少临时表物化开销。
+- 通过联合索引优化评论排序及分页查询。
+- 使用参数化 IN 查询实现购物车商品批量读取，减少数据库交互次数。
+
+### 4.2 Redis 高性能缓存与限流
+
+- 采用 Cache Aside 模式缓存录取查询及统计结果。
+- 结合空值缓存、TTL 随机化、互斥锁与 Lua 原子操作处理缓存穿透、击穿及集中失效。
+- 基于缓存版本控制与 Outbox 失效机制处理数据库更新后的缓存一致性。
+- 使用 Redis ZSet、Redis TIME 与 Lua 实现用户级滑动窗口限流。
+- 提供缓存异常降级及本地限流机制，维持核心业务可用性。
+
+### 4.3 RabbitMQ 与订单一致性
+
+- 使用数据库事务与条件更新实现库存原子扣减。
+- 基于 Transactional Outbox 与 Publisher Confirm 实现可靠消息投递。
+- 通过 TTL 与死信交换机实现订单延迟关闭及库存回补。
+- 使用幂等键、订单状态校验与事务控制处理重复下单、重复支付及重复消费。
+- 支持消息失败重试与数据库定时补偿机制。
+
+### 4.4 用户认证与权限管理
+
+- Spring Security 统一认证与接口权限管理。
+- JWT 实现令牌认证，BCrypt 实现密码哈希存储与校验。
+- 支持 HTTP 与 WebSocket 会话认证、角色授权及业务数据归属校验。
+- 通过全局异常处理与统一响应结构规范接口交互。
+
+### 4.5 AI 并发处理与流式通信
+
+- 基于 ThreadPoolExecutor 构建独立 AI 任务执行器，管理核心线程、最大线程、任务队列及拒绝策略。
+- 通过 Semaphore 控制模型请求并发，结合 Redis 滑动窗口实现用户级流量管理。
+- 解析模型 SSE 流式响应，通过 WebSocket 实时推送生成内容及工具执行状态。
+- 支持任务取消、请求超时及连接生命周期管理。
+
+## 5. 智能志愿推荐引擎
+
+推荐引擎采用“条件过滤 → 多维评分 → 分档排序 → Top-K 推荐 → 志愿方案生成”的处理流程。
+
+```mermaid
+flowchart LR
+    A[成绩与用户画像] --> B[省份 / 年份 / 选科过滤]
+    B --> C[八维加权评分]
+    C --> D[冲稳保分档]
+    D --> E[Top-K 与同校配额]
+    E --> F[个性化志愿方案]
+```
+
+### 多维评分
+
+| 评分维度 | 综合推荐权重 |
+| --- | --- |
+| 专业偏好 | 30% |
+| 地域偏好 | 15% |
+| 院校层次 | 15% |
+| 历史分差 | 15% |
+| 职业兴趣 | 10% |
+| 院校性质 | 5%  |
+| 收藏行为 | 7%  |
+| 查询足迹 | 3%  |
+
+系统根据有效画像维度动态归一化权重，结合近 30 天查询行为的时间衰减机制，实现个性化排序。支持综合优先、专业优先、院校优先及地域优先等推荐策略。
+
+以 2025 年历史录取记录为基础，根据考生分数与历史最低分的差值进行冲、稳、保分档，并结合档位配额、同校数量约束和稳定排序生成志愿方案。
+
+## 6. AI Agent 与 RAG
+
+### Agent 工作流程
+
+```mermaid
+flowchart TD
+    A[用户自然语言请求] --> B[上下文与用户画像]
+    B --> C[GLM Agent]
+    C --> D{Tool Calling}
+    D --> E[院校与录取查询]
+    D --> F[智能志愿推荐]
+    D --> G[志愿预览与方案诊断]
+    D --> H[政策知识检索]
+    D --> I[长期偏好管理]
+    E --> J[工具结果]
+    F --> J
+    G --> J
+    H --> J
+    I --> J
+    J --> C
+    C --> K[流式回答与业务结果展示]
+```
+
+Agent 通过 Function Calling 将自然语言需求转换为结构化业务工具调用，复用 Java 服务层完成真实数据查询、推荐计算、志愿预览及政策检索。志愿方案通过预览与确认机制完成持久化。
+
+### Memory 记忆机制
+
+- **短期记忆：** Redis 保存最近 10 轮对话及当前任务上下文，支持连续追问和多轮志愿调整。
+- **长期记忆：** MySQL 持久化历史会话、消息及用户确认的长期偏好。
+- **业务画像：** 结合成绩档案、职业兴趣、收藏及查询足迹提供个性化服务。
+
+### RAG 混合检索
+
+```mermaid
+flowchart LR
+    A[用户问题] --> B[BM25 关键词检索]
+    A --> C[BGE 语义向量检索]
+    B --> D[RRF 融合排序]
+    C --> D
+    D --> E[省份 / 批次 / 类别匹配]
+    E --> F[知识片段与来源]
+    F --> G[GLM 生成回答]
+```
+
+知识库收录 2025 年高考政策、招生章程及相关公开资料。使用 BGE-small-zh-v1.5 生成 512 维语义向量，结合 BM25 关键词检索与 RRF 排名融合，并通过省份、批次及类别匹配提升政策检索相关性。
+
+BGE 模型通过 ONNX Runtime 在 Java 进程内完成推理，支持官方来源引用及知识卡片展示，无需独立 Python 在线推理服务。
+
+## 7. 数据规模
+
+| 数据类型 | 数量  |
+| --- | --- |
+| 高考录取记录 | 32,320 条 |
+| 2025 年录取记录 | 29,527 条 |
+| 2026 年补充记录 | 2,793 条 |
+| 院校  | 1,193 所 |
+| 专业  | 1,275 个 |
+| 院校专业关系 | 19,302 条 |
+| 学校档案 | 481 份 |
+| 数据库基表 / 视图 | 52 / 2 |
+| RAG 知识文档 | 51 篇 |
+| RAG 知识片段 | 701 个 |
+
+## 8. 性能优化与测试
+
+### 代表性优化结果
+
+| 优化项目 | 优化前 | 优化后 | 收益  |
+| --- | --- | --- | --- |
+| 指定年份分页计数 P50 | 13.520 ms | 10.248 ms | 降低 24.2% |
+| 购物车商品读取 P50 | 2.155 ms | 0.515 ms | 降低 76.1% |
+| 购物车商品读取 SQL 次数 | 6   | 1   | 减少 83.3% |
+| 评论分页检查行数 | 205 | 10  | 减少 95.1% |
+| 院校地区筛选检查行数 | 1,193 | 174 | 减少 85.4% |
+
+### Redis 缓存收益
+
+| 并发数 | 吞吐量提升至 | P95 延迟下降 |
+| --- | --- | --- |
+| 10  | 6.49 倍 | 84.6% |
+| 50  | 5.23 倍 | 87.6% |
+| 100 | 4.37 倍 | 84.9% |
+
+以上为本地真实 MySQL / Redis 环境的优化对比结果，Redis 使用 2 秒 × 2 次短时闭环测试。
+
+### 推荐、检索与业务测试
+
+| 测试项目 | 结果  |
+| --- | --- |
+| 智能志愿推荐 | 20 次预览 P95 为 23.1 ms |
+| RAG 文档级离线检索（30 题） | Recall@3 93.3%，Recall@5 96.7%，MRR 0.925 |
+| 并发库存扣减 | 20 并发竞争 5 件库存，5 单成功，无超卖 |
+| RabbitMQ 集成测试 | 2/2 通过，覆盖 Confirm、TTL、死信及库存回补 |
+| Java 自动化测试 | 132 项通过 |
+| 前端自动化测试 | 9/9 通过 |
+
+## 9. 工程目录
 
 ```text
 College_Navigation/
-├─ src/main/java/com/lyh/collegenavigation/
-│  ├─ CollegeNavigationApplication.java
-│  ├─ controller/        Controller（薄控制层）
-│  ├─ service/           Service（业务逻辑）
-│  ├─ mapper/            MyBatis Mapper / SQL
-│  ├─ entity/            数据实体
-│  ├─ dto/               请求 DTO
-│  ├─ common/            Result/PageResult/DbRows/ProfileValidator
-│  ├─ exception/         全局异常处理
-│  ├─ config/            AiSettings、BackendJobs、SmartRules、WebSocketConfig
-│  ├─ security/          SecurityConfig、JWT、BCrypt、认证过滤器
-│  ├─ cache/             Redis 缓存与限流存储
-│  ├─ mq/                RabbitMQ Outbox 消息配置
-│  ├─ recommendation/    智能志愿推荐引擎
-│  ├─ agent/             Agent + tool/ + memory/ + rag/
-│  ├─ ai/                云端模型流式客户端与 AI 执行器
-│  └─ websocket/         WebSocket 聊天/AI 端点
-├─ src/main/resources/
-│  ├─ application.yml / application-dev.yml / application-prod.yml
-│  ├─ sentiment/         情感模型与词典（classpath）
-│  ├─ statistics/        薪资/能力统计
-│  ├─ ai/                Redis 限流 Lua
-│  └─ static/            前端静态资源与校徽/封面
-├─ src/test/              Java 自动化测试 + 前端 Node 测试
-├─ python/
-│  ├─ data_processing/   采集、清洗、导入、种子脚本
-│  ├─ knowledge/         知识库构建
-│  ├─ sentiment/         情感模型离线导出
-│  ├─ evaluation/        性能/推荐/RAG/Agent 评估与回归
-│  └─ requirements.txt
-├─ data/
-│  ├─ models/bge-small-zh-v1.5/
-│  ├─ models/legacy/     trained_bayes_classifier.pkl
-│  ├─ agent_knowledge/   corpus.jsonl、embedding-index.npz、来源清单
-│  ├─ gaokao/            归一化数据集、补充数据集、来源与许可
-│  ├─ smart_volunteer/   专业目录来源与映射
-│  └─ school-logos/      校徽映射与许可元数据
-├─ database/
-│  ├─ init/schema.sql
-│  ├─ migration/         V20261208_02 ～ V20261222_08
-│  └─ backup/            V2 / 历史 Agent / staging 备份
-├─ scripts/              start.ps1 / stop.ps1 / start.sh / stop.sh、benchmarks/
-├─ deploy/               compose.yaml、.env.example
-├─ runtime/              College_Navigation.jar、redis/、config/、logs/（不进 Git）
-├─ archive/
-│  ├─ V0-original/       原始未优化版本最小源码
-│  └─ V1-stable/         V1 完整可执行 JAR 与配置模板
-├─ pom.xml
-├─ .gitignore
-└─ README.md
+├── src/
+│   ├── main/
+│   │   ├── java/com/lyh/collegenavigation/
+│   │   │   ├── controller/       # 接口层
+│   │   │   ├── service/          # 业务层
+│   │   │   ├── mapper/           # 数据访问层
+│   │   │   ├── entity/           # 数据实体
+│   │   │   ├── dto/              # 数据传输对象
+│   │   │   ├── common/           # 公共组件
+│   │   │   ├── exception/        # 全局异常处理
+│   │   │   ├── config/           # 系统配置
+│   │   │   ├── security/         # 认证与授权
+│   │   │   ├── cache/            # 缓存与限流
+│   │   │   ├── mq/               # 消息队列
+│   │   │   ├── recommendation/   # 推荐引擎
+│   │   │   ├── agent/            # Tool / Memory / RAG
+│   │   │   ├── ai/               # 模型客户端与任务执行器
+│   │   │   └── websocket/        # 实时通信
+│   │   └── resources/            # 配置、模型与前端资源
+│   └── test/                     # 自动化测试
+├── python/                       # 数据处理、知识库构建与模型导出
+├── data/                         # 数据及模型资源
+├── database/                     # 数据库初始化与迁移
+├── scripts/                      # 启停与性能测试脚本
+├── deploy/                       # 部署配置模板
+├── pom.xml
+└── README.md
 ```
 
-- 统一包名：`com.lyh.collegenavigation`。
-- Controller 不直接操作数据库；原 `Admin`、`index`、`Major_trend`、`Major_predict`、`Major_navigation`、`UserLogin` 的业务逻辑已下沉到 Service（`AdminService`、`HomeStatisticsService`、`MajorTrendService`、`AssessmentService`、`QuestionnaireService`、`UserAccountService`）。
-- 配置统一在 `application.yml`，本地/生产差异在 `application-dev.yml`、`application-prod.yml`；私有配置在 `runtime/config/`（不进 Git）。
-- 所有项目专属路径通过 `--college.home=<项目根目录>` 解析，兼容 Windows/Linux，不再硬编码用户目录或盘符。
-- 工程整理结果：项目相关占用由约 3.29 GiB 精简至项目文件约 885 MiB（本地 `.git` 基线另约 148 MiB）；历史 reports、历史 MD、旧发布包、重复 JAR、临时中间件环境已清理；4 个 staging 数据库已备份并删除；本地 Redis 6389、正式数据库与 8080 正式服务保持可用。
+## 10. 快速启动
 
-## 4. MySQL 优化
+### 环境准备
 
-- 两分支 UNION 分页计数改为 `select_COUNT` 标量计数，减少临时表物化。
-- 院校地区筛选将小表 `province.id` 转为 CHAR，恢复 `school` 索引范围扫描。
-- 评论表新增 `(major, good DESC, id DESC, emotion)` 联合索引，分页检查行数 205→10。
-- 购物车多商品下单由逐条读取改为参数化 `IN` 批量读取（6 条 SQL→1 条）。
-- 删除与主键重复的 `idx_username_unique`。
-- 历史优化结果（规范化前实测，真实 MySQL 8.0.32）：
-  - 指定年计数 P50 `13.520 → 10.248 ms`
-  - 购物车读取 P50 `2.155 → 0.515 ms`
-  - 院校地区独立谓词检查行数 `1,193 → 174`
-  - 最终只读复测样例：`year_asc` 平均 10.76 ms、`deep`（OFFSET 200）平均 14.75 ms、`catalog_filter` 平均 0.49 ms。
-- 口径：本机回环、短时采样；当前重构未重跑性能专项。
+- JDK 8、Maven 3.6+、MySQL 8.0、Redis
+- RabbitMQ（消息队列模块）
+- GLM API Key 与 BGE ONNX 模型（AI 助手模块）
 
-## 5. Redis 缓存及限流
+```bash
+git clone https://github.com/Ccfly666/College_Navigation.git
+cd College_Navigation
+mvn clean package
+```
 
-- `QueryCache` 缓存列表/统计查询，缓存失败 fail-open，不阻塞业务。
-- 用户维度 AI 请求使用 Redis Lua 滑动窗口限流；Redis 不可用时使用有界本地降级窗口。
-- 历史对比（真实 Redis 5.0.14.1 / 6389，本机短时 2s×2 次闭环，含客户端开销）：并发 10/50/100 时 `/start_select` 缓存开启相对关闭吞吐约提升至 6.5 / 5.2 / 4.4 倍，P95 分别下降约 84.6% / 87.6% / 84.9%（约为关闭时的 1/6.5、1/8.0、1/6.6）。数字仅表示本机缓存收益，不代表生产容量。
-- 本次规范化后已恢复本地 Redis 6389 便携服务并验证真实连接与缓存写入。
+使用 `database/init/schema.sql` 及 `database/migration/` 初始化数据库，按项目配置准备业务数据、知识库与模型资源。通过 `application-dev.yml`、`application-prod.yml` 及环境变量配置数据库、中间件和模型服务。
 
-## 6. RabbitMQ、Outbox 与库存一致性
+BGE 模型来源：[BAAI/bge-small-zh-v1.5](https://huggingface.co/BAAI/bge-small-zh-v1.5)。运行时使用与项目检索实现匹配的 ONNX 模型、Tokenizer、词表及 manifest，存放于 `data/models/bge-small-zh-v1.5/`。
 
-- 订单/超时等使用 Outbox 表持久化，RabbitMQ 使用 Publisher Confirm、消息 TTL、死信 `x-death` 与失败重试；数据库定时兜底处理过期订单。
-- 生产/默认配置 `backend.rabbit.enabled=false`；Compose 模板在 `deploy/compose.yaml`。
-- 历史真实 RabbitMQ 4.4.1（隔离端口 5673、H2 隔离库）验证 2/2 通过：Confirm、TTL/死信、Outbox 消费、过期回补、重复/失败消息安全。
-- 真实 MySQL 并发下单验证（staging 一次性测试库）：20 并发 5 成功、15 个 409，库存不为负；同幂等键只生成一单、重复取消只回补一次、重复支付只记一次销售。
-- 本次整理已按授权删除临时 RabbitMQ/Erlang 测试环境；`RabbitLiveTest` 仍保留，启用 `COLLEGE_RABBIT_TEST=true` 和外部 broker 后可运行。
-- 当前云服务器演示实例未安装 RabbitMQ（无 Docker，约 1.8 GiB 内存且无 Swap），为不影响其他服务保持 `backend.rabbit.enabled=false`，订单超时使用数据库定时兜底；这不是 RabbitMQ 云端运行验收。
-
-## 7. Spring Security、JWT、BCrypt
-
-- Spring Security 过滤器支持 Session 与 `Authorization: Bearer <JWT>`；JWT HS256 密钥从 `runtime/config/jwt-secret.key` 或环境变量读取。
-- 登录使用 BCrypt 校验，支持会话固定防护与 WebSocket 会话撤销；管理员/用户接口按角色与归属校验。
-- 本次验证：匿名访问需登录接口 401；JWT 有效通过、非法 token 401；四个 `demo_*` 账号登录并读取资料成功。
-
-## 8. 智能推荐算法
-
-- 只使用 2025 年、本省、本人物理/历史类的真实录取记录；严格校验 12 位选科掩码。
-- 分差 `d = 分数 - 历史最低分`：冲 `[-15,-1]`、稳 `[0,14]`、保 `[15,35]`。
-- 基础六维（专业、地区、院校层次、分差、兴趣、性质）+ 收藏 + 足迹（按北京时间自然日衰减，近 30 天），策略支持 `COMPOSITE` 等；同校上限默认 3、按档配额与稳定排序。
-- 支持锁定/移动/替换/删除/重算、多方案保存/复制/比较/删除；所有写操作从认证获取本人身份，版本冲突返回 409。
-- 历史 A/B/C/D 评估（5 个画像平均值）：专业偏好命中率 `0.00/0.58/0.64/0.70`，兴趣维度均分 `0/0/75.05/76.35`，收藏关联命中率 `0/0/0/0.46`；地区偏好命中率并非单调（`0.00/0.48/0.40/0.34`），未调数据制造全指标提升；所有组选科违规 0、重复 0。20 次预览 P95 23.1 ms（历史 staging 实测）。
-
-## 9. AI Agent、Tool Calling、Memory 与 RAG
-
-- 云端 GLM Function Calling + SSE 流式输出；每轮最多 4 次模型调用、6 次工具执行，复用线程池、并发上限与 Redis 滑动窗口限流。
-- 工具范围：已知/未知分数查询、2025 录取查询、政策知识检索、智能推荐预览、当前预览调序/锁定、方案诊断、长期偏好预览/确认；模型只操作预览，不持有直接写已存方案的工具。
-- 服务端校验未调用修改/诊断工具时不得声称成功；方案保存需显式确认 + 预览令牌幂等 + 归属校验。
-- Memory：Redis 保存最近 10 轮上下文与当前任务条件（30 分钟），MySQL 保存会话、消息、已确认长期偏好与工具日志；用户可查看/删除。
-- RAG：51 份 2025 公开资料、701 个片段；BM25 + BGE 向量 + RRF + 省份/批次/类别/数量条款匹配规则；来源卡片带官方链接。BGE 模型通过 ONNX Runtime 在 Java 进程内加载（默认 `data/models/bge-small-zh-v1.5`）。
-- 离线检索评估（30 题、文档级，不调用真实生成模型）：完整方案 Recall@3 `0.933`、Recall@5 `0.967`、MRR `0.925`、P95 `60.62 ms`；BM25 Recall@5 `1.000`、MRR `0.891`；BGE Recall@5 `0.833`。该结果不等同于真实 LLM 端到端答案准确率。
-- 历史 Agent 评估（真实 GLM-4-Flash）：19 项 15 项通过（78.9%），16 个真实模型任务 12 通过（75%），平均 4.57 s、平均工具调用 0.68 次；曾观察到的失败包括模型未调用工具、院校对比 `AI_INVALID_RESPONSE`、个别政策检索偏差，属于已记录限制。
-
-## 10. 情感预测
-
-- 线上推理使用 Java 读取 classpath `sentiment/model.json`、词表和停用词，不依赖 Python 或 Spark；`SentimentParityTest` 与历史 263 条参考输入保持一致。
-- `trained_bayes_classifier.pkl` 为离线训练来源材料，存放在 `data/models/legacy/`；离线导出脚本在 `python/sentiment/`。
-- 本次验证：`/init_emotionmodel` 返回 1，模型加载正常。
-
-## 11. 数据库及知识库规模
-
-- MySQL 正式库 `college_navigation`：52 张基表 + 2 个视图（信息架构统计共 54），逻辑体积约 46 MiB。
-- 录取事实 32,320 条（2025 年 29,527 + 2026 年补充 2,793）；院校 1,193；院校专业关系 19,302；学校档案 481；专业 1,275。
-- 知识库：51 份文档、701 个片段。
-- 用户 33 个，其中包含 5 个演示账号（`cc` 管理员，`demo_med`、`demo_law`、`demo_biz`、`demo_skill` 学生画像账号）；演示数据、AI 会话/记忆、方案、收藏与足迹均保留。
-- 规范化后已删除 4 个 staging 测试库；备份在 `database/backup/`（V2 完整逻辑备份、Agent 上线前备份、staging/早期参考备份）。原始早期 schema 另存于 `archive/V0-original/database/`。
-
-## 12. 关键性能指标及测试口径
-
-> 下表除“本次规范化后测试”外，均为工程整理前在本机实测的历史数据，用于简历/面试回顾；本次包名与配置重构后未重新运行性能压测与全量评估。
-
-| 项目 | 结果 | 口径与环境 |
-| --- | --- | --- |
-| 自动化测试（本次重构后） | `mvn -o clean package`：124 项，0 失败/错误，3 跳过；开启真实 Redis 后 `mvn -o test`：**133 项，0 失败/错误，1 跳过（Rabbit 可选）** | Windows 11、JDK 1.8.0_212、Maven 3.6.1、MySQL/Redis 实际测试 |
-| 前端测试 | 9 个 `.test.cjs` 文件全部通过 | Node 24，`node --test src/test/frontend/*.test.cjs` |
-| HTTP 接口性能（历史） | `/start_select` 开缓存 10/50/100 并发 QPS 743.6/839.2/846.5，P95 20.1/93.2/186.3 ms；`/api/catalog/schools` 约 998–1123 QPS；登录 bcrypt 约 114–121 QPS；0% 错误 | 本机回环，短时闭环 1.5–2 s × 2 次，非生产容量承诺 |
-| MySQL 优化（历史） | 见第 4 节 | 真实 staging MySQL 8.0.32，30 次采样/5 次预热或配对测试 |
-| Redis 缓存（历史） | 见第 5 节：并发 10/50/100 吞吐 ×6.5/×5.2/×4.4 | 本机真实 Redis 6389，2 s × 2 次 |
-| RabbitMQ/并发（历史） | RabbitLiveTest 2/2；20 并发下单 5 成功/15 409、不超卖 | 隔离 5673 broker + H2；真实 MySQL staging 并发脚本 |
-| RAG 离线评估（历史） | 完整方案 Recall@3 0.933、Recall@5 0.967、MRR 0.925 | Python 离线复现检索，不是 LLM 答案评估 |
-| Agent（历史） | 19 项 15 通过；真实模型任务 12/16；平均 4.57 s | 免费 GLM，本机 staging，样组非全量 |
-
-本次规范化后的实际冒烟（2026-12-24）：
-
-- 8080 静态页面（Login/index/smart/JS/CSS）200；4 个 `demo_*` 账号登录成功（`cc` 保持原密码，未在自动化中重置或猜测）；JWT 有效/非法 token 行为正确；目录分页正常。
-- 智能志愿：正式库只读预览成功；在临时恢复库上完成预览、保存方案、删除方案；临时库随后删除。
-- 商城：在临时恢复库上完成 20 并发下单、幂等、取消、钱包支付、超时回补脚本，退出码 0。
-- 情感模型加载返回 1；Redis 6389 `PONG` 且 DB1 有真实缓存键；计划任务 `CollegeNavigation-LocalProduction` 停止再启动后 8080 返回 200。
-- 真实 GLM 政策问答通过：加载 51 文档/701 片段，调用 `searchKnowledge` 工具，回答“2025年贵州省普通类本科批可以填报96个专业（类）平行志愿”，引用 `gz-rules-4`，临时会话已清理。
-
-## 13. 本地启动及云部署方法
-
-### 本地（Windows）
+### Windows
 
 ```powershell
-Set-Location <项目根目录>
-# 方式一：脚本（自动启动项目内 Redis 6389 与 8080 服务）
-.\scripts\start.ps1
-# 停止
-.\scripts\stop.ps1
-# 方式二：手工构建/运行（Maven 产物在 target，需复制到 runtime 后才与运行 JAR 一致）
-mvn -o clean package
-Copy-Item target\College_Navigation-0.0.1-SNAPSHOT.jar runtime\College_Navigation.jar
-java -jar runtime\College_Navigation.jar --college.home="$PWD" --spring.profiles.active=dev
+New-Item -ItemType Directory -Force runtime | Out-Null
+Copy-Item target/College_Navigation-0.0.1-SNAPSHOT.jar runtime/College_Navigation.jar
+java -jar runtime/College_Navigation.jar --college.home="$PWD" --spring.profiles.active=dev
 ```
 
-- 本地地址：`http://127.0.0.1:8080/CN_Web/HTML/Login.html`
-- 本地计划任务：`CollegeNavigation-LocalProduction`（项目根目录 JAR + `runtime/config`）；`CollegeNavigation-StagingAudit` 已停用。
-- 私有配置：`runtime/config/local.properties`（数据库密码等）、`runtime/config/jwt-secret.key`、`runtime/config/ai-api-key.txt`；以上文件与 `runtime/`、`archive/` 均被 `.gitignore` 排除。
+本地入口：`http://127.0.0.1:8080/CN_Web/HTML/Login.html`
 
-### Linux / 云服务器（JAR + systemd，通用说明）
+### Linux
 
-- 目标运行结构：独立项目目录（例如 `<deploy-root>`）内放置 `runtime/College_Navigation.jar`、`data/models/bge-small-zh-v1.5/`、`runtime/config/`（私有配置，权限 600）及 `runtime/logs/`；MySQL 使用独立数据库和最小权限应用账号，Redis 使用独立逻辑数据库，禁止清空共享 Redis。
-- 生产 profile：`--spring.profiles.active=prod`，默认端口 **8070**、`server.address=0.0.0.0`；`--college.home=<deploy-root>` 解析模型、日志与私有配置。
-- systemd 参考：`User=collegenav`，`ExecStart=/usr/bin/java -Xms96m -Xmx288m -XX:MaxMetaspaceSize=112m -XX:ReservedCodeCacheSize=48m -XX:+UseSerialGC -XX:MaxDirectMemorySize=64m -jar <deploy-root>/runtime/College_Navigation.jar --college.home=<deploy-root> --spring.profiles.active=prod`；`Restart=on-failure`、`SuccessExitStatus=143`。实际资源参数按服务器内存调整。
-- 运维：`systemctl start|stop|restart college-navigation`，日志在 `runtime/logs/application.log`（或 `journalctl -u college-navigation`）。`scripts/start.sh`/`stop.sh` 可作为无 systemd 环境的替代方式。
-- AI/RAG 依赖：`data/models/bge-small-zh-v1.5/`（ONNX、Tokenizer、词表、manifest）与 MySQL 中 51 份知识文档/701 片段；无需 Python 在线服务或 GPU。
-- RabbitMQ 为可选增强：当前云端因内存/组件限制默认关闭并使用数据库兜底；资源充足时可复用 broker 或 `deploy/compose.yaml`，启用后需单独验收订单超时、死信与库存回补。
-- 云服务器最小部署文件：`runtime/College_Navigation.jar`、`data/models/bge-small-zh-v1.5/`、MySQL 初始化/迁移 SQL 或数据库备份、必要的私有配置、启动脚本/systemd 单元与 `README.md`。
-- 不需要上传：`archive/`、历史版本 JAR、原始采集数据、私有 `runtime/config/`、数据库备份、Windows Redis 可执行文件、Python 缓存和评估输出；`data/agent_knowledge` 仅在重建知识库时需要，数据库备份已包含已导入知识库。
+```bash
+mkdir -p runtime
+cp target/College_Navigation-0.0.1-SNAPSHOT.jar runtime/College_Navigation.jar
+java -jar runtime/College_Navigation.jar --college.home="$PWD" --spring.profiles.active=prod
+```
 
-## 14. 演示账号用途
+项目支持 JAR + systemd 服务化部署，并提供 Docker Compose 配置模板。当前云端实例采用 JAR + systemd、MySQL、Redis 及数据库订单补偿机制，应用端口为 8070。
 
-- `cc`：管理员演示账号，保留原密码、余额与订单（不在仓库/README 记录密码）。
-- `demo_med`：贵州物理类医学方向画像演示。
-- `demo_law`：贵州历史类法律/公共管理方向画像演示。
-- `demo_biz`：贵州历史类财经方向画像演示。
-- `demo_skill`：贵州物理类技能应用方向画像演示。
-- 演示账号用于受控本机演示；密码保存在私有配置 `runtime/config/demo-accounts.md`（已加入 `.gitignore`），公开 GitHub 版本不写入明文口令。初始化脚本 `python/data_processing/seed_demo_candidates.py` 可重建演示画像与足迹，不会删除其他历史行为。
+## 11. 项目地址
 
-## 15. V0、V1、V2 版本说明
-
-| 版本 | 位置 | 大小/校验 | 说明 |
-| --- | --- | --- | --- |
-| V0 原始未优化版本 | `archive/V0-original/` | 约 130 MiB；1,690 个原始 src/pom/pkl 文件与源 zip SHA-256 一致 | 来自 `College_Navigation_backup_20261208_153040.zip`（解压校验后原 zip 已删除）；保留完整原始 `src/`、`pom.xml`（含 Spark/Hadoop/Hive/Kafka/Flume 依赖）、原始 `trained_bayes_classifier.pkl`；已删除旧 target/out/旧 JAR/venv/IDE。**原 zip 无完整数据库备份**；`archive/V0-original/database/` 是两个 2026-12-08 staging 的 schema 参考，不冒充原始数据库。 |
-| V1 最终优化前稳定版本 | `archive/V1-stable/College_Navigation.jar` | 完整 JAR；SHA-256 `a3163a877ea67d1dfb51a3768f0e692995335deebaf359919b5c3c8bed8f1da9` | 2026-12-23 21:50 的 `release-ui-20261223-215021` 完整可执行 JAR；保留 `application.properties.example`；未采用差异归档。项目没有 Git 历史，也无 V1 独立源码快照。 |
-| V2 当前最终版本 | 项目根目录 + `runtime/College_Navigation.jar` | 当前重构后 JAR；SHA-256 `c9c0ddf4a77b422533674b92487059b2a16b382fd4b901b10bb145c222f8a171`（约 263 MiB） | 唯一当前运行版本；包名与目录规范化后重新构建，获 `CollegeNavigation-LocalProduction` 任务运行。 |
-
-## 16. 当前已知限制
-
-- 免费 GLM 偶尔不主动调用工具或出现院校对比 `AI_INVALID_RESPONSE`；已对未调用工具的“声称修改/诊断”做服务端兜底，但上游工具协议异常仍可能偶发。
-- 政策知识库固定为 2025 年公开资料，非实时招生政策；RAG 离线检索评估不等于真实 LLM 生成答案准确率。
-- 性能数据为历史本机短时观测（非 JMeter/非生产长稳压测），重构后只做功能与连接回归。
-- RabbitMQ 当前本地与云服务器默认关闭（云端资源不足，保留数据库定时兜底）；历史 RabbitMQ 验收在隔离 broker/H2 完成，需要时使用 Docker Compose 或重新准备 broker。
-- 本地 `cc` 演示账号保持原密码，未在整理中重置；如忘记密码需通过受控方式重置。
-- 历史版本 V1 只有编译 JAR，没有独立源码快照；项目自 2026-12-24 起建立本地 Git 基线（不包含远程）。
+GitHub：[Ccfly666/College_Navigation](https://github.com/Ccfly666/College_Navigation)
