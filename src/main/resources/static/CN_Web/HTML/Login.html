@@ -12,10 +12,13 @@
   <script src="../JS/axios-0.18.0.js"></script>
 <script src="../JS/auth.js"></script>
   <script src="../JS/Login.js"></script>
+  <script src="../JS/three.r1234.min.js"></script>
+  <script src="../JS/vanta_clouds.min.js"></script>
 </head>
 
 <body class="auth-page standalone"><div class="auth">
-  <aside id="clouds_backgound" class="auth-brand promo">
+  <div id="clouds_backgound" class="auth-bg" aria-hidden="true"></div>
+  <aside class="auth-brand promo">
     <div><a class="brand" href="index.html"><img src="../img/index_logo.png" alt="">智报未来</a><div class="motto"><h1>探索适合你的<br>院校与专业</h1><p>从兴趣出发，为志愿选择多一份把握。</p></div></div>
   </aside>
   <main class="auth-body loginSide">
@@ -29,10 +32,25 @@
       <fieldset class="signin_need"><legend>身份</legend><div class="auth-options"><label><input type="radio" name="identify" value="高考生" checked>高考生</label><label><input type="radio" name="identify" value="本科生">本科生</label><label><input type="radio" name="identify" value="教师">教师</label></div></fieldset>
       <p id="login-error" class="form-error" role="alert"></p>
       <button class="ui-button primary" type="submit" id="enter">登录</button>
-      <div class="links"><span class="forgot-password" title="密码找回功能暂未开放">忘记密码</span><button type="button" id="type" class="ui-link">切换注册</button></div>
+      <div class="links"><span title="密码找回暂未开放">忘记密码</span><button type="button" id="type" class="ui-link">切换注册</button></div>
 
     </form>
   </main></div>
 </body>
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+  if (!matchMedia("(min-width:768px) and (prefers-reduced-motion:no-preference)").matches) return;
+  try { VANTA.CLOUDS({
+    el: "#clouds_backgound",
+    mouseControls: false,
+    touchControls: false,
+    gyroControls: false,
+    minHeight: 200.00,
+    minWidth: 200.00,
+    skyColor: 0x41b0ca
+
+  }); } catch(error) { console.warn('登录背景动画暂不可用'); }
+  });
+</script>
 
 </html>

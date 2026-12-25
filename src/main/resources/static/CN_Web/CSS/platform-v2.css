@@ -311,28 +311,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:12px;text-align:left;bor
 @media(max-height:650px) and (min-width:791px){#nav_left{--nav-row:30px;--nav-gap:5px;padding-block:8px}#nav_left>nav>button,#nav_left>.foot>button{font-size:13px}}
 
 
-/* Final UI closure: continuous login backdrop, profile and major-trend refinements */
-.auth-page.standalone{background:#dfeaf8;min-height:100dvh}
-.auth-page.standalone .auth{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);min-height:100dvh!important;width:100%;background:linear-gradient(118deg,rgba(9,35,72,.66) 0%,rgba(18,61,112,.40) 45%,rgba(215,235,255,.14) 100%),url('../img/background_sky.png') center center/cover no-repeat!important;background-attachment:fixed!important;color:#fff!important;isolation:isolate}
-.auth-page.standalone .auth-brand,.auth-page.standalone .promo{background:transparent!important;box-shadow:none!important;min-height:100%!important;padding:clamp(24px,5vw,72px)!important;color:#fff!important;position:relative!important;inset:auto!important;opacity:1!important}
-.auth-page.standalone .promo:after{content:none!important;display:none!important}
-.auth-page.standalone .brand{color:#fff!important;text-shadow:0 2px 12px rgba(5,25,55,.25);font-size:26px!important}
-.auth-page.standalone .brand img{width:42px!important;height:42px!important}
-.auth-page.standalone .motto h1{color:#fff!important;text-shadow:0 4px 24px rgba(5,25,55,.24);letter-spacing:.02em!important}
-.auth-page.standalone .motto p{color:#e3efff!important;max-width:420px}
-.auth-page.standalone .auth-body{background:transparent!important;display:grid;align-items:center;justify-items:center;padding:clamp(20px,4vw,56px)!important;min-width:0}
-.auth-page.standalone .auth form{background:rgba(255,255,255,.72)!important;backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);border:1px solid rgba(255,255,255,.72)!important;border-radius:24px!important;box-shadow:0 24px 65px rgba(8,33,72,.24),inset 0 1px 0 rgba(255,255,255,.78)!important;max-width:430px!important;width:100%;padding:30px!important;color:#172b45!important;background-clip:padding-box!important}
-.auth-page.standalone .auth form h2{color:#172b45!important}
-.auth-page.standalone .auth form .inputBx,.auth-page.standalone .auth form legend{color:#263e5b!important}
-.auth-page.standalone .auth form input:not([type=radio]){background:rgba(255,255,255,.88)!important;border:1px solid #b8cde8!important;color:#172b45!important;border-radius:10px!important;min-height:44px;box-shadow:inset 0 1px 2px rgba(15,40,75,.05)}
-.auth-page.standalone .auth form input:not([type=radio]):focus{outline:2px solid #2563eb;outline-offset:1px;border-color:#2563eb!important}
-.auth-page.standalone .auth form .ui-button.primary,.auth-page.standalone .auth form #enter{background:#2563eb!important;color:#fff!important;border:0!important;border-radius:10px!important;min-height:44px;font-weight:650;box-shadow:0 7px 16px rgba(37,99,235,.26)}
-.auth-page.standalone .auth form .ui-button.primary:hover{background:#1d4ed8!important}
-.auth-page.standalone .auth form .links{color:#425a78}
-.auth-page.standalone .auth form .forgot-password{color:#536a87!important;cursor:default}
-.auth-page.standalone .auth form .ui-link{color:#1d4ed8!important;font-weight:650}
-@media(max-width:767px){.auth-page.standalone .auth{display:flex!important;flex-direction:column;background-attachment:scroll!important}.auth-page.standalone .auth-brand{padding:22px 18px 0!important;min-height:auto!important}.auth-page.standalone .motto h1,.auth-page.standalone .motto p{display:none}.auth-page.standalone .auth-body{padding:18px 16px 30px!important;align-items:flex-start}.auth-page.standalone .auth form{padding:22px!important}}
-
+/* Final UI closure: profile and major-trend refinements */
 /* Personal homepage */
 .account-main.standalone{max-width:1180px!important;padding:24px 26px 42px!important}
 .account-nav{display:flex;flex-direction:row!important;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:16px;padding:11px 16px;margin-bottom:18px;background:#fff;border:1px solid #dbe5f1;border-radius:15px;box-shadow:0 4px 16px rgba(25,55,100,.05)}
@@ -404,3 +383,13 @@ table{width:100%;border-collapse:collapse}td,th{padding:12px;text-align:left;bor
 .majorFavModal footer .primary{border:1px solid #2563eb;background:#2563eb;color:#fff}
 .majorFavModal footer .primary:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:520px){.majorFavOptions{grid-template-columns:1fr}.majorTitleRow{align-items:flex-start}.majorFavoriteBtn{padding:8px 10px;font-size:13px}}
+
+/* Original Vanta animation fills one shared full-page login background. */
+.auth-page.standalone .auth{position:relative;isolation:isolate;overflow:hidden}
+.auth-page.standalone .auth > .auth-bg{position:absolute;inset:0;z-index:0;overflow:hidden;background:transparent;pointer-events:none}
+.auth-page.standalone .auth-bg > .vanta-canvas{position:absolute!important;inset:0;width:100%!important;height:100%!important;z-index:0!important;pointer-events:none;display:block}
+.auth-page.standalone .auth > .auth-brand,
+.auth-page.standalone .auth > .auth-brand > div,
+.auth-page.standalone .auth > .auth-body{position:relative;z-index:2}
+.auth-page.standalone .auth > .auth-brand,
+.auth-page.standalone .auth > .auth-body{background:transparent!important}
