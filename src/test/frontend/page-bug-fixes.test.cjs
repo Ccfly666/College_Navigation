@@ -24,6 +24,7 @@ const tick=()=>new Promise(setImmediate);
  assert.match(index,/class_book_focus: bookorclass===1/);assert.match(index,/:value="majorSort"[^>]+setVolunteerSort/);assert.ok(!script.includes('resource_type[now_type]'));assert.ok(!script.includes('year.reverse()'));
  const loginHtml=fs.readFileSync(path.join(base,'HTML/Login.html'),'utf8'),platformCss=fs.readFileSync(path.join(base,'CSS/platform-v2.css'),'utf8');
  assert.equal((loginHtml.match(/VANTA\.CLOUDS\(/g)||[]).length,1,'original Vanta dynamic background must be preserved');
+ assert.ok(loginHtml.includes('<span>忘记密码</span>') && !loginHtml.includes('暂未开放'),'forgot-password text is cleaned');
  assert.match(loginHtml,/<div id="clouds_backgound" class="auth-bg" aria-hidden="true"><\/div>/,'the single Vanta canvas targets a shared full-page background layer, not a left column');
  assert.match(loginHtml,/el: "#clouds_backgound"[\s\S]*mouseControls: false[\s\S]*skyColor: 0x41b0ca/);
  assert.ok(loginHtml.includes('three.r1234.min.js') && loginHtml.includes('vanta_clouds.min.js'));
