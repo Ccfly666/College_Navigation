@@ -13,8 +13,8 @@ function state(){const s=config.data();s.$set=(o,k,v)=>o[k]=v;for(const[k,f]of O
  s.dirty=true;await s.save(false);assert.equal(calls.length,0,'unsaved profile may not submit plans');assert.ok(s.error.includes('档案'));
  s.dirty=false;s.stale=true;await s.save(false);assert.equal(calls.length,0,'stale draft requires an accepted preview');
  const html=fs.readFileSync(path.join(base,'HTML/index.html'),'utf8');
- assert.ok(html.includes('recordIntent = false'));assert.ok(html.includes('loadMajorPage(1,true,true)'));
- assert.equal((html.match(/loadMajorPage\(1,true,true\)/g)||[]).length,1,'only the explicit submit entry may request intent tracking');
+ assert.ok(html.includes('recordIntent = false'));assert.ok(html.includes('runVolunteerQuery(false, false)'),'default initialization uses the real query without footprint tracking');
+ assert.equal((html.match(/runVolunteerQuery\(true, true\)/g)||[]).length,1,'only the explicit submit entry may request intent tracking');
  assert.ok(html.includes('get_comment(trend_major,undefined,commentPage+1,true)'));
  assert.ok(html.includes("scrollIntoView({block:'start',behavior:'smooth'})"));
  assert.ok(!fs.readFileSync(path.join(base,'JS/platform-v2.js'),'utf8').includes("this.user.username==='yzy'"));

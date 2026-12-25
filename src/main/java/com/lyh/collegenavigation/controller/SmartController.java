@@ -4,13 +4,25 @@ import com.lyh.collegenavigation.recommendation.SmartTypes;
 import static com.lyh.collegenavigation.recommendation.SmartTypes.*;
 import com.lyh.collegenavigation.common.Result;
 import com.lyh.collegenavigation.security.CurrentUser;
+import com.lyh.collegenavigation.dto.UserChoice;
+import com.lyh.collegenavigation.entity.PredictContent;
+import com.lyh.collegenavigation.service.AssessmentService;
 import javax.servlet.http.HttpSession;
 import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/smart")
 public class SmartController {
- private final SmartService service;private final CurrentUser users;
- public SmartController(SmartService service,CurrentUser users){this.service=service;this.users=users;}
+ private final SmartService service;private final CurrentUser users;private final AssessmentService assessmentService;
+ public SmartController(SmartService service,CurrentUser users,AssessmentService assessmentService){this.service=service;this.users=users;this.assessmentService=assessmentService;}
+ @PostMapping("/assessment/preview") public PredictContent assessmentPreview(HttpSession s){
+  users.admin(s);
+  int[] answers=new int[124];
+  int[] counts={16,18,8,10,8,12};
+  for(int i=0;i<120;i++)answers[i]=i%20<counts[i/20]?1:2;
+  answers[120]=1;answers[121]=2;answers[122]=1;answers[123]=2;
+  UserChoice choice=new UserChoice();choice.setAnswer_choose(answers);
+  return assessmentService.evaluate(choice);
+ }
  @GetMapping("/catalog") public Result catalog(){return Result.success(service.catalog());}
  @GetMapping("/profile") public Result profile(HttpSession s){return Result.success(service.profileView(users.require(s)));}
  @PutMapping("/profile") public Result profile(@RequestBody Profile p,HttpSession s){return Result.success(service.saveProfile(users.require(s),p));}

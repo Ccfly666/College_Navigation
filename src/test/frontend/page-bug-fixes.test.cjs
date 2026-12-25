@@ -22,6 +22,9 @@ const tick=()=>new Promise(setImmediate);
  for(const name of ['shopcar','orders']){const page=view(name,{});page.state.message({response:{status:401}});assert.equal(page.state.unauthenticated,true);assert.match(page.html,/!unauthenticated && !rows.length/);assert.ok(page.html.includes('前往登录'));}
  const index=fs.readFileSync(path.join(base,'HTML/index.html'),'utf8'),script=fs.readFileSync(path.join(base,'JS/index.js'),'utf8');
  assert.match(index,/class_book_focus: bookorclass===1/);assert.match(index,/:value="majorSort"[^>]+setVolunteerSort/);assert.ok(!script.includes('resource_type[now_type]'));assert.ok(!script.includes('year.reverse()'));
- assert.equal((fs.readFileSync(path.join(base,'HTML/Login.html'),'utf8').match(/VANTA.CLOUDS\(/g)||[]).length,1);
+ const loginHtml=fs.readFileSync(path.join(base,'HTML/Login.html'),'utf8');
+ assert.equal((loginHtml.match(/VANTA.CLOUDS\(/g)||[]).length,0,'login uses one continuous CSS background, not a split canvas');
+ assert.ok(!loginHtml.includes('three.r1234.min.js'));
+ assert.ok(fs.readFileSync(path.join(base,'CSS/platform-v2.css'),'utf8').includes('.auth-page.standalone .auth{display:grid;'));
  console.log('PASS: retained failed forms, double-submit guard, profile whitelist, identity read-only, comment IDs, login guidance, independent selection states, aligned year axis and preserved animation');
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -29,7 +29,7 @@ Vue.component('smart-volunteer',{
  async init(){try{
   await axios.post('/getusername');this.logged=true;
   const [cat,p,plans,f,h,policy]=await Promise.all([api('get','catalog'),api('get','profile'),api('get','plans'),api('get','favorites'),api('get','history'),axios.get('/data/volunteer-312-policy.json')]);
-  this.catalog=cat;this.assignProfile(p);this.plans=plans;this.favorites=f;this.history=h;this.provinces=Object.keys(policy.data.firstExamYears).filter(x=>policy.data.firstExamYears[x]<=2025);
+  this.catalog=cat;this.assignProfile(p);this.plans=plans;this.favorites=f;this.history=h;this.provinces=Object.keys(policy.data.firstExamYears).filter(x=>policy.data.firstExamYears[x]<=2025);this.loadFavoriteMetadata();
   const query=new URLSearchParams(location.search);if(query.get('admissionId'))await this.resolve(Number(query.get('admissionId')));else if(this.profile.demoData&&this.tab==='recommend'&&!this.missing.length)await this.generate();
  }catch(e){if(e.response&&e.response.status===401)this.logged=false;else this.fail(e)}finally{this.loading=false}},
  fail(e){this.error=e.response&&e.response.data&&e.response.data.msg||e.message||'操作失败，请重试'},
@@ -44,17 +44,21 @@ Vue.component('smart-volunteer',{
  generate(){return this.action(async()=>{this.preview=await api('post','preview',this.payload());this.riskFilter='';this.pending=this.preview})},
  accept(){if(!this.pending||this.pending.invalid.length)return;this.draft=clone(this.pending.items);this.settings=Object.assign({},this.settings,this.pending.settings||{});delete this.settings.items;delete this.settings.excluded;this.pending=null;this.preview=null;this.stale=false;this.tab='draft';this.notice='预览已应用，保存后写入数据库'},
  add(c){if(this.draft.some(i=>i.id===c.id)){this.error='已在当前草稿';return}if(this.draft.length>=100){this.error='最多100项';return}this.draft.push(Object.assign(clone(c),{manual:true,locked:false}));this.excluded=this.excluded.filter(id=>id!==c.id);this.notice='已加入草稿，请保存方案'},
- async refreshLists(){[this.plans,this.favorites,this.history]=await Promise.all([api('get','plans'),api('get','favorites'),api('get','history')])},
- favorite(type,id){return this.action(async()=>{const exists=this.favorites.some(f=>f.object_type===type&&Number(f.object_id)===Number(id));if(exists){this.notice='该对象已收藏';return}await api('post','favorites',{type,objectId:id});this.favorites=await api('get','favorites');this.stale=true;this.notice='已收藏'})},
+ async refreshLists(){[this.plans,this.favorites,this.history]=await Promise.all([api('get','plans'),api('get','favorites'),api('get','history')]);this.loadFavoriteMetadata()},
+ isFavorite(type,id){return this.favorites.some(f=>f.object_type===type&&Number(f.object_id)===Number(id))},
+ toggleFavorite(type,id,label){return this.action(async()=>{const exists=this.isFavorite(type,id);if(exists){await api('delete','favorites',{type,objectId:id});this.notice='已取消收藏'+(label?'：'+label:'')}else{await api('post','favorites',{type,objectId:id});this.notice='已收藏'+(label?' '+label:'')}this.favorites=await api('get','favorites');this.stale=true;this.loadFavoriteMetadata()})},
+ loadFavoriteMetadata(){(this.favorites||[]).filter(f=>f.object_type==='relation'&&!this.favoriteDetails[f.id]).slice(0,20).forEach(f=>api('get','favorites/'+f.id+'/details').then(rows=>this.$set(this.favoriteDetails,f.id,rows)).catch(()=>{}))},
+ riskPercent(risk){const p=this.preview;if(!p)return 0;const a=p.actual||{};const total=(a.REACH||0)+(a.MATCH||0)+(a.SAFE||0);return total?Math.round((a[risk]||0)/total*100):0},
+ favorite(type,id){return this.action(async()=>{const exists=this.favorites.some(f=>f.object_type===type&&Number(f.object_id)===Number(id));if(exists){this.notice='该对象已收藏';return}await api('post','favorites',{type,objectId:id});this.favorites=await api('get','favorites');this.stale=true;this.loadFavoriteMetadata();this.notice='已收藏'})},
  unfavorite(f){return this.action(async()=>{await api('delete','favorites',{type:f.object_type,objectId:f.object_id});this.favorites=await api('get','favorites');this.stale=true})},
- remove(i){const item=this.draft.splice(i,1)[0];this.undo.push({item,index:i});this.excluded.push(item.id)},
+ remove(i){const item=this.draft.splice(i,1)[0];this.undo.push({item,index:i});this.excluded.push(item.id);if(!this.draft.length)this.pending=null},
  restore(){const old=this.undo.pop();if(!old)return;this.excluded=this.excluded.filter(id=>id!==old.item.id);this.draft.splice(Math.min(old.index,this.draft.length),0,old.item)},
  move(i,delta){const target=i+delta;if(target<0||target>=this.draft.length)return;const c=this.draft.splice(i,1)[0];this.draft.splice(target,0,c)},
  drop(i){if(this.dragIndex==null)return;const c=this.draft.splice(this.dragIndex,1)[0];this.draft.splice(i,0,c);this.dragIndex=null},
- replace(c){return this.action(async()=>{this.pending=await api('post','preview',Object.assign(this.payload(),{replaceId:c.id}));this.notice='请确认单项替换预览，其他位置不变'})},
+ replace(c){if(!this.draft.length||!c||c.locked)return;return this.action(async()=>{this.pending=await api('post','preview',Object.assign(this.payload(),{replaceId:c.id}));this.notice='请确认单项替换预览，其他位置不变'})},
  async adoptPlan(id){const p=await api('get','plans/'+id);this.selected=p.id;this.planVersion=p.version;this.name=p.name;this.draft=clone(p.snapshot.items);this.excluded=p.excluded;const old=p.snapshot.settings||{};for(const k of ['k','strategy','risk','schoolCap','crossFill'])if(old[k]!=null)this.settings[k]=old[k];this.undo=[];this.preview=null;this.pending=null;this.stale=p.snapshot.profileVersion!==this.profile.version;return p},
  loadPlan(id){return this.action(async()=>{await this.adoptPlan(id);this.tab='draft';this.notice='已载入保存时的方案快照；档案偏好不会被覆盖'})},
- newPlan(){if(this.draft.length&&!confirm('放弃当前未保存的草稿？'))return;this.selected=null;this.planVersion=0;this.draft=[];this.excluded=[];this.undo=[];this.name='我的志愿方案';this.tab='draft'},
+ newPlan(){if(this.draft.length&&!confirm('放弃当前未保存的草稿？'))return;this.selected=null;this.planVersion=0;this.draft=[];this.excluded=[];this.undo=[];this.pending=null;this.preview=null;this.name='我的志愿方案';this.tab='draft'},
  save(asNew){return this.action(async()=>{if(this.dirty)throw Error('请先保存修改后的档案');if(this.stale)throw Error('档案或策略已变化，请先重新推荐并确认预览');const result=await api('post','plans',Object.assign(this.payload(),{id:asNew?null:this.selected,version:this.planVersion,name:this.name}));this.selected=result.id;this.planVersion=result.version;this.draft=result.snapshot.items;this.plans=await api('get','plans');this.notice='方案已保存，版本 '+result.version})},
  rename(p){const name=prompt('新的方案名称',p.name);if(!name)return;return this.action(async()=>{const old=await api('get','plans/'+p.id);await api('patch','plans/'+p.id,{name,version:old.version});this.plans=await api('get','plans');if(this.selected===p.id){this.name=name;this.planVersion=old.version+1}})},
  copyPlan(p){return this.action(async()=>{await api('post','plans/'+p.id+'/copy');this.plans=await api('get','plans');this.notice='副本已创建，原方案保持不变'})},

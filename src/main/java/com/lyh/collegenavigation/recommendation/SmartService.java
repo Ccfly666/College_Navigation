@@ -85,7 +85,7 @@ public class SmartService {
   });return result;
  }
  public List<Map<String,Object>> favorites(String owner){
-  return db.queryForList("SELECT f.*,CASE f.object_type WHEN 'school' THEN s.school_name WHEN 'major' THEN m.major_name ELSE CONCAT(rs.school_name,' · ',sm.admission_name) END name,mi.category,p.city FROM user_favorite f LEFT JOIN school s ON f.object_type='school' AND s.id=f.object_id LEFT JOIN major m ON f.object_type='major' AND m.id=f.object_id LEFT JOIN school_major sm ON f.object_type='relation' AND sm.id=f.object_id LEFT JOIN school rs ON rs.id=sm.school_id LEFT JOIN major_interest_mapping mi ON mi.major_id=COALESCE(m.id,sm.major_id) LEFT JOIN gaokao_school_profile p ON p.school_id=COALESCE(s.id,rs.id) WHERE f.owner=? ORDER BY f.id DESC",owner);
+  return db.queryForList("SELECT f.*,CASE f.object_type WHEN 'school' THEN s.school_name WHEN 'major' THEN m.major_name ELSE CONCAT(rs.school_name,' · ',sm.admission_name) END name,mi.category,p.city,sm.notes AS admission_note FROM user_favorite f LEFT JOIN school s ON f.object_type='school' AND s.id=f.object_id LEFT JOIN major m ON f.object_type='major' AND m.id=f.object_id LEFT JOIN school_major sm ON f.object_type='relation' AND sm.id=f.object_id LEFT JOIN school rs ON rs.id=sm.school_id LEFT JOIN major_interest_mapping mi ON mi.major_id=COALESCE(m.id,sm.major_id) LEFT JOIN gaokao_school_profile p ON p.school_id=COALESCE(s.id,rs.id) WHERE f.owner=? ORDER BY f.id DESC",owner);
  }
  public void favorite(String owner,Favorite f,boolean add){
   String table="school".equals(f.type)?"school":"major".equals(f.type)?"major":"relation".equals(f.type)?"school_major":null;

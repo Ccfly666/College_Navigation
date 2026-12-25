@@ -50,7 +50,7 @@ const PlatformUI={
  },
  methods:{
  favoriteManual(type,id){if(!this.username){cocoMessage.error('请先登录',1800);return}return axios.get('/api/smart/favorites').then(r=>{const exists=r.data.data.some(f=>f.object_type===type&&Number(f.object_id)===Number(id));return axios({method:exists?'delete':'post',url:'/api/smart/favorites',data:{type,objectId:Number(id)}}).then(()=>cocoMessage.success(exists?'已取消收藏':'已收藏，可在个人主页查看',1800))}).catch(e=>cocoMessage.error(e.response&&e.response.data&&e.response.data.msg||'收藏失败',1800))},
- addManualPlan(r){if(r.data_origin!=='verified_312'){cocoMessage.error('历史记录没有可确认的2025对应关系，可先收藏院校或专业',2200);return}location.href='smart.html?admissionId='+r.admission_id},
+ addManualPlan(r){if(r.data_origin!=='verified_312'){cocoMessage.error('历史记录没有可确认的2025对应关系，可先收藏院校或专业',2200);return}location.href='index.html?panel=smart_volunteer&admissionId='+r.admission_id},
  recordVolunteerIntent(){if(!this.username)return;const objects={};if(this.school_province&&this.school_province!=='全部')objects.province=[this.school_province];const tag={'11':'双一流','985':'985','211':'211','本科':'本科','专科':'专科'}[this.school_level];if(tag)objects.tags=[tag];if(!Object.keys(objects).length)return;return axios.post('/api/smart/history',{requestKey:'query_'+Date.now()+'_'+Math.random().toString(36).slice(2),objects}).catch(e=>console.warn('查询足迹未保存',e.response&&e.response.status))},
 
  loadUI(){this.uiError='';return axios.get('/data/ui-2025.json').then(r=>{Object.keys(r.data).forEach(k=>this.$set(D,k,r.data[k]));this.uiLoaded=true}).catch(()=>{this.uiError='页面资料加载失败，请重试'})},
@@ -60,7 +60,7 @@ const PlatformUI={
  close(){this.article=null;this.pop=''},
  openTool(i){if(i===0)this.visit('recharge.html');else if(i===1)this.visit('shopcar.html');else this.notificationsOpen=!this.notificationsOpen},
  showLine(){this.dt=2;this.lineProv=this.quickProv;this.lineYear='2025';this.go('data')},
- resetVolunteerForm(){this.main_subject='';this.second_subject=[];this.school_province='全部';this.school_level='全部';this.select_score=600;this.majorYear=2025;this.resetVolunteerResults()},
+ resetVolunteerForm(){this.student_province='贵州';this.majorYear=2025;this.select_score=600;this.main_subject='物理';this.second_subject=['化学','生物'];this.school_province='全部';this.school_level='全部';this.resetVolunteerResults();this.volunteerAutoDone=false;this.volunteerAutoPending=true;if(this.autoVolunteerQuery)this.$nextTick(()=>this.autoVolunteerQuery())},
  rank(r){const n=r.min_rank||(r.admission_track==='PHYSICS'?r.since_minrank:r.literature_minrank);return n>0?Number(n).toLocaleString('zh-CN'):'—'},
  schoolTags(r){return [r.is_985||r.school_level===985?'985':'',r.is_211||r.school_level===211?'211':'',r.is_double_first_class||r.school_level===11?'双一流':'',r.education_level||''].filter(Boolean)},
  difference(r){const n=Number(r.min_score)-this.majorQuery.score;return [n>2?'red':n< -2?'green':'neutral',n>2?'TrendingUp':n< -2?'TrendingDown':'Minus',n>0?'高 '+n+' 分':n<0?'低 '+(-n)+' 分':'同分']},

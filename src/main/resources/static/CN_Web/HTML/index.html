@@ -85,7 +85,7 @@
  <div class="heading"><h1>专业趋势</h1><small>热门专业 · 06 个领域</small></div>
  <div class="majorGrid"><div class="majorLeft"><section class="card"><h2>热门专业</h2><div class="majorNav"><button v-for="(n,i) in majors" @click="selectMajor(i)" :class="{selected:i==mi}"><span>{{n}}类专业</span><img :src="majorImg(i)" alt=""><span class="mobileMajor">{{n}}</span></button></div></section>
  <section class="card"><h2>男女比例 <small>项目样例</small></h2><div class="gender"><div><img src="../img/v2/man.png" alt="">男生</div><div><div class="between"><b>{{sexRate}}%</b><b>{{100-sexRate}}%</b></div><div class="sex"><i :style="{width:sexRate+'%'}"></i></div></div><div><img src="../img/v2/woman.png" alt="">女生</div></div></section></div>
- <section class="card majorContent" :key="mi"><h1>{{majors[mi]}}类</h1><a class="link" :href="'smart.html?tab=favorites&majorSearch='+encodeURIComponent(majors[mi])">选择并收藏标准专业 →</a>
+ <section class="card majorContent" :key="mi"><div class="majorTitleRow"><div><span class="majorKicker">专业趋势 · {{majors[mi]}}类</span><h1>{{majors[mi]}}类</h1></div><button type="button" class="majorFavoriteBtn" :class="{on:trendFavoriteCount()>0}" @click="openTrendFavorite" :aria-label="trendFavoriteCount()>0?'已收藏专业，点击查看':'收藏专业'"><span class="star">{{trendFavoriteCount()>0?'★':'☆'}}</span>{{trendFavoriteCount()>0?'已收藏':'收藏专业'}}</button></div><div class="majorFavoriteNotice" v-if="trendFavoriteNotice" role="status"><span>★ {{trendFavoriteNotice}}</span><a href="index.html?panel=smart_volunteer&tab=favorites">查看收藏 <ico n="ArrowRight"></ico></a><button type="button" @click="trendFavoriteNotice=''" aria-label="关闭提示"><ico n="X"></ico></button></div>
  <div class="tabs"><button v-for="(t,i) in ['专业概况','必备能力','相关就业','用户评价']" :class="{chosen:mt==i}" @click="selectTrendTab(i)">{{t}}</button></div>
  <div :key="mt" class="majorPane" tabindex="0" :aria-label="['专业概况','必备能力','相关就业','用户评价'][mt]">
  <div class="reading" v-if="mt==0"><h2>专业简介</h2><p v-for="p in paras">{{p}}</p></div>
@@ -100,9 +100,10 @@
  <div class="row"><button :class="{link:numflag[i]===1}" :disabled="reactionBusy[comment_id[i]]" @click="zanadd(i)"><ico n="ThumbsUp"></ico>{{comment_goodnum[i]}}</button><button :class="{link:numflag[i]===-1}" :disabled="reactionBusy[comment_id[i]]" @click="caiadd(i)"><ico n="ThumbsDown"></ico>{{comment_badnum[i]}}</button></div></div></div>
  <div class="paginate"><button :disabled="commentPage<=1" @click="get_comment(trend_major,undefined,commentPage-1,true)">上一页</button>第 {{commentTotal?commentPage:0}} / {{commentPages}} 页<button :disabled="commentPage>=commentPages" @click="get_comment(trend_major,undefined,commentPage+1,true)">下一页</button></div></template>
  </div></section></div>
+ <div v-if="trendFavoriteOpen" class="majorFavBackdrop" @click.self="trendFavoriteOpen=false"><section class="majorFavModal" role="dialog" aria-modal="true" aria-label="收藏标准专业"><header><div><h2>收藏{{majors[mi]}}类专业</h2><p>选择一个标准专业加入收藏，推荐会更了解你的方向。</p></div><button type="button" class="majorFavClose" @click="trendFavoriteOpen=false" aria-label="关闭"><ico n="X"></ico></button></header><label class="majorFavSearch"><ico n="Search"></ico><input v-model.trim="trendFavoriteSearch" placeholder="搜索标准专业，例如：软件工程"></label><div class="majorFavOptions"><button v-for="m in trendFavoriteOptions()" :key="m.id" type="button" :class="{selected:trendFavoriteSelected===m.id, faved:isFavoriteMajor(m.id)}" @click="trendFavoriteSelected=m.id" :disabled="isFavoriteMajor(m.id)"><span><b>{{m.name}}</b><small>{{m.category||'专业'}}</small></span><em>{{isFavoriteMajor(m.id)?'★ 已收藏':'☆ 选择'}}</em></button><p v-if="!trendFavoriteOptions().length" class="majorFavEmpty">没有匹配的专业，请换个关键词。</p></div><footer><button type="button" class="secondary" @click="trendFavoriteOpen=false">取消</button><button type="button" class="primary" :disabled="!trendFavoriteSelected||trendFavoriteBusy" @click="confirmTrendFavorite">{{trendFavoriteBusy?'正在收藏…':'确认收藏'}}</button></footer></section></div>
 </template>
 <template v-else-if="page=='quiz'">
- <div class="heading"><h1>志愿测评</h1><button v-if="identify==='管理员'" class="link admin-assessment-test" @click="test_submit_questiones()"><ico n="FileChartColumn"></ico>管理员测试 · 一键查看结果</button></div>
+ <div class="heading"><h1>志愿测评</h1><button v-if="identify==='管理员'" class="link admin-assessment-test" @click="test_submit_questiones()"><ico n="Zap"></ico>快速查看测评结果</button></div>
  <div class="feature"><div><span class="pretit">霍兰德职业兴趣测评</span><h1>从兴趣出发，找到专业方向</h1><p>124 道选择题 · 6 项职业兴趣 · 4 项学业倾向</p><div class="progress"><i :style="{width:question_finish_num/1.24+'%'}"></i></div><small>已完成 {{question_finish_num}} / 124 题</small><br><button class="cta" @click="go('question')">{{question_finish_num?'继续测评':'开始测评'}} <ico n="ArrowRight"></ico></button><button v-if="question_finish_num==124" @click="sumbit_questiones">查看结果</button></div><div class="scene" v-html="art.campus"></div></div>
  <div class="cols2"><section class="card hold" v-for="(a,i) in [['MBTI 人格测评','了解你的思维与决策偏好','compass'],['贝尔宾团队角色测评','探索你在团队中擅长的角色','summit']]"><div v-html="art[a[2]]"></div><div><h2>{{a[0]}}</h2><p>{{a[1]}}</p><small>暂未开放</small></div></section></div>
 </template>
@@ -152,6 +153,8 @@
         data: {
             majorPage: 1, majorPages: 0, majorTotal: 0, majorSort: 'default', majorQuery: null, majorYear: 2025,
             volunteerPolicy: null, volunteerPolicyLoaded: false, volunteerNotice: "", volunteerFailed: false,
+            volunteerAutoDone: false, volunteerAutoPending: false,
+            trendFavorites: [], trendCatalogMajors: [], trendFavoriteOpen: false, trendFavoriteSearch: "", trendFavoriteSelected: null, trendFavoriteBusy: false, trendFavoriteNotice: "",
             majorRequest: 0, resourcePage: 1, resourcePages: 0, resourceTotal: 0, resourceRequest: 0,
             commentPage: 1, commentPages: 0, commentTotal: 0, commentRequest: 0,
             user: [],
@@ -160,10 +163,10 @@
             sex: "",
             user_icon: "",
             student_province: "贵州",
-            main_subject: "",
+            main_subject: "物理",
             school_province: "全部",
             school_level: "全部",
-            second_subject: [],
+            second_subject: ["化学", "生物"],
             select_score: 600,
             majorlist: [],
             major_leghth: 0,
@@ -308,6 +311,7 @@
                 this.identify = res.data.identify;
                 this.sex = res.data.sex;
                 this.user_icon = res.data.src;
+                if (this.activePanel === 'major_trend' && this.loadTrendFavorites) this.loadTrendFavorites();
                 if (new URLSearchParams(window.location.search).get('panel')==='team_plan') {
                     this.openPanel('team_plan');
                     this.openTeamChat();
@@ -347,12 +351,14 @@
             },
 
             openPanel(panel) {
+                if (panel === 'major_select' && this.activePanel !== 'major_select' && this.prepareVolunteerEntry) this.prepareVolunteerEntry();
                 if (this.activePanel !== panel) {
                     this.activePanel = panel;
-                    if (panel === 'major_trend') this.get_comment(this.trend_major, this.now_job_ten);
+                    if (panel === 'major_trend') { this.get_comment(this.trend_major, this.now_job_ten); if (this.loadTrendFavorites) this.loadTrendFavorites(); if (this.loadTrendCatalog) this.loadTrendCatalog(); }
                     if (panel === 'assessment') this.get_question();
                     if (panel === 'resource') this.get_first_book_index();
                 }
+                if (panel === 'major_select' && this.autoVolunteerQuery) this.$nextTick(() => this.autoVolunteerQuery());
                 const wasMenuOpen = this.menuOpen;
                 this.menuOpen = false;
                 this.$nextTick(() => {
@@ -540,6 +546,9 @@
                     .catch(() => cocoMessage.error('提交测评失败，请重试',2000));
             },
             test_submit_questiones() {
+                return axios.post("/api/smart/assessment/preview").then(result => this.showAssessmentResult(result,true)).catch(error => cocoMessage.error(error.response && error.response.status===403 ? '仅管理员可快速查看测评结果' : '快速测评加载失败，请重试', 2200));
+            },
+            _legacy_unused_test_submit_questiones() {
                 var user_choose2 = [2, 1, 1, 1, 1, 1, 2, 1, 2, 1, 1, 2, 1, 2, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 2, 1, 1, 2, 1, 2, 2, 2, 2, 2, 2, 1, 1, 2, 2, 2, 2, 2, 1, 2, 1, 1, 1, 2, 2, 1, 1, 1, 1, 2, 2, 2, 1, 2, 1, 1, 1, 1, 1, 2, 1, 2, 2, 1, 2, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1, 2, 2, 2, 1, 2, 1, 2]
                 return axios.post("/sumbit_questiones", {answer_choose:user_choose2})
                     .then(result => this.showAssessmentResult(result,true))
@@ -784,7 +793,7 @@
             },
             loadVolunteerPolicy() {
                 return axios.get('/data/volunteer-312-policy.json').then(response => {
-                    this.volunteerPolicy = response.data; this.volunteerPolicyLoaded = true;
+                    this.volunteerPolicy = response.data; this.volunteerPolicyLoaded = true; if (this.activePanel === 'major_select' && this.volunteerAutoPending) this.$nextTick(() => this.autoVolunteerQuery());
                 }).catch(() => { this.volunteerPolicyLoaded = false; this.volunteerNotice = '选科规则加载失败，请刷新页面再试'; });
             },
             volunteerSupported() {
@@ -826,6 +835,9 @@
                 if (!event.target.src.endsWith('/placeholder.svg')) event.target.src = '../img/school_icon/placeholder.svg';
             },
             start_select() {
+                return this.runVolunteerQuery(true, true);
+            },
+            runVolunteerQuery(recordIntent, scrollToResults) {
                 if (!this.volunteerSupported()) { cocoMessage.error(this.volunteerProvinceNotice(), 2000); return; }
                 if (!this.canSubmitVolunteer()) { cocoMessage.error('请选择首选一科、再选两科，并填写正确分数', 2000); return; }
                 this.resetVolunteerResults();
@@ -833,8 +845,68 @@
                     firstSubject: this.main_subject, secondarySubjects: this.second_subject.slice(),
                     school_province: this.school_province, school_level: this.school_level, score: Number(this.select_score), dataYear: this.majorYear ? Number(this.majorYear) : null};
                 this.majorSort = 'default';
-                
-                return this.loadMajorPage(1,true,true);
+                return this.loadMajorPage(1, scrollToResults, recordIntent);
+            },
+            prepareVolunteerEntry() {
+                const q = new URLSearchParams(window.location.search);
+                const explicit = ['province','score_province','score','year','firstSubject','secondarySubjects','schoolProvince','schoolLevel'].some(k => q.has(k));
+                this.student_province = explicit && (q.get('province') || q.get('score_province')) ? (q.get('province') || q.get('score_province')) : '贵州';
+                this.majorYear = explicit && q.has('year') ? (q.get('year') === '' ? '' : Number(q.get('year'))) : 2025;
+                this.select_score = explicit && q.get('score') ? Number(q.get('score')) : 600;
+                this.main_subject = explicit && q.get('firstSubject') ? q.get('firstSubject') : '物理';
+                this.second_subject = explicit && q.get('secondarySubjects') ? q.get('secondarySubjects').split(',').filter(Boolean).slice(0,2) : ['化学','生物'];
+                this.school_province = explicit && q.get('schoolProvince') ? q.get('schoolProvince') : '全部';
+                this.school_level = explicit && q.get('schoolLevel') ? q.get('schoolLevel') : '全部';
+                this.majorSort = 'default'; this.detail = null;
+                this.resetVolunteerResults();
+                this.volunteerAutoDone = false; this.volunteerAutoPending = true;
+            },
+            autoVolunteerQuery() {
+                if (this.activePanel !== 'major_select' || !this.volunteerAutoPending || this.volunteerAutoDone || !this.volunteerPolicyLoaded) return;
+                this.volunteerAutoDone = true; this.volunteerAutoPending = false;
+                return this.runVolunteerQuery(false, false);
+            },
+            loadTrendFavorites() {
+                if (!this.username) { this.trendFavorites = []; return Promise.resolve(); }
+                return axios.get('/api/smart/favorites').then(r => { if (r.data.code === 1) this.trendFavorites = r.data.data || []; }).catch(() => {});
+            },
+            loadTrendCatalog() {
+                if (this.trendCatalogMajors.length) return Promise.resolve(this.trendCatalogMajors);
+                return axios.get('/api/smart/catalog').then(r => { if (r.data.code === 1) this.trendCatalogMajors = (r.data.data && r.data.data.majors) || []; return this.trendCatalogMajors; }).catch(() => this.trendCatalogMajors);
+            },
+            trendFavoriteOptions() {
+                const key = this.majors[this.mi] || '';
+                let list = this.trendCatalogMajors.filter(m => (m.category || '').includes(key) || (m.name || '').includes(key));
+                if (!list.length) list = this.trendCatalogMajors;
+                const q = (this.trendFavoriteSearch || '').trim();
+                return (q ? list.filter(m => (m.name || '').includes(q) || (m.category || '').includes(q)) : list).slice(0, 40);
+            },
+            isFavoriteMajor(id) {
+                return this.trendFavorites.some(f => f.object_type === 'major' && String(f.object_id) === String(id));
+            },
+            trendFavoriteCount() {
+                const key = this.majors[this.mi] || '';
+                return this.trendFavorites.filter(f => f.object_type === 'major' && this.trendCatalogMajors.some(m => String(m.id) === String(f.object_id) && ((m.category || '').includes(key) || (m.name || '').includes(key)))).length;
+            },
+            async openTrendFavorite() {
+                if (!this.username) { cocoMessage.info('请先登录后收藏专业', 1800); return; }
+                this.trendFavoriteNotice = ''; this.trendFavoriteSearch = ''; this.trendFavoriteSelected = null;
+                await Promise.all([this.loadTrendCatalog(), this.loadTrendFavorites()]);
+                this.trendFavoriteOpen = true;
+            },
+            async confirmTrendFavorite() {
+                const m = this.trendCatalogMajors.find(x => x.id === this.trendFavoriteSelected);
+                if (!m || this.trendFavoriteBusy) return;
+                this.trendFavoriteBusy = true;
+                try {
+                    const r = await axios.post('/api/smart/favorites', {type:'major', objectId:m.id});
+                    if (r.data.code !== 1) throw Error(r.data.msg || '收藏失败');
+                    await this.loadTrendFavorites();
+                    this.trendFavoriteOpen = false; this.trendFavoriteNotice = '已收藏 ' + m.name;
+                    cocoMessage.success('已收藏 ' + m.name, 1800);
+                } catch (e) {
+                    cocoMessage.error((e.response && e.response.data && e.response.data.msg) || e.message || '收藏失败，请稍后重试', 2000);
+                } finally { this.trendFavoriteBusy = false; }
             },
             loadMajorPage(page, scrollToResults, recordIntent = false) {
                 if (!this.majorQuery) return;

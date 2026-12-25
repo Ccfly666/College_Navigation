@@ -32,7 +32,7 @@ class SmartPersistenceTest {
   db.execute("CREATE TABLE wallet_transaction(id BIGINT AUTO_INCREMENT PRIMARY KEY,username VARCHAR(100),transaction_type VARCHAR(30),amount DECIMAL(14,2),balance_before DECIMAL(14,2),balance_after DECIMAL(14,2),business_id VARCHAR(100),request_key VARCHAR(80),note VARCHAR(200),created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,UNIQUE(username,transaction_type,request_key))");
   db.execute("CREATE TABLE major(id INT PRIMARY KEY,major_name VARCHAR(100))");db.update("INSERT INTO major VALUES(1,'软件工程')");
   db.execute("CREATE TABLE school(id INT PRIMARY KEY,school_name VARCHAR(100))");
-  db.execute("CREATE TABLE school_major(id INT PRIMARY KEY,school_id INT,major_id INT,admission_name VARCHAR(100))");
+  db.execute("CREATE TABLE school_major(id INT PRIMARY KEY,school_id INT,major_id INT,admission_name VARCHAR(100),notes VARCHAR(512))");
   db.execute("CREATE TABLE gaokao_school_profile(school_id INT PRIMARY KEY,city VARCHAR(100))");
   SmartRepository repo=spy(new SmartRepository(db));Map<String,Object> cat=new HashMap<>();cat.put("provinces",Arrays.asList("贵州","四川"));cat.put("cities",Arrays.asList("成都市"));cat.put("categories",Arrays.asList("计算机类"));cat.put("majors",Collections.singletonList(Collections.singletonMap("id",1)));
   doReturn(cat).when(repo).catalog();candidates=new ArrayList<>();for(int i=1;i<=90;i++){Candidate c=new Candidate();c.id=i;c.schoolId=(i-1)/3;c.majorId=1;c.relationId=i;c.identity="r"+i;c.year=2025;c.batch="本科批";c.major="软件工程";c.track="PHYSICS";c.mask=4095;c.minScore=new int[]{585,573,560}[(i-1)%3];candidates.add(c);}
